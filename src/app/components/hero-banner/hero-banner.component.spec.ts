@@ -64,7 +64,8 @@ describe('HeroBannerComponent', () => {
     const html = root.innerHTML;
 
     expect(html).not.toContain('bg-gradient');
-    expect(html).not.toContain('scale-');
+    // Decorative scales stay banned; the press-feedback scale is not a decoration.
+    expect(html).not.toMatch(/scale-(?!\[0\.97\])/);
     expect(html).not.toMatch(/\b(?:text|bg|border)-pink|\b(?:white|black)\/\d/);
   });
 });

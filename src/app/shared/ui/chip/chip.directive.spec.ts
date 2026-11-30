@@ -66,6 +66,7 @@ describe('UiChipDirective', () => {
       expect(classes).not.toContain('hover:bg-fg/5');
       expect(classes).not.toContain('cursor-pointer');
       expect(classes).not.toContain('focus-visible:ring-2');
+      expect(classes).not.toContain('motion-safe:active:scale-[0.97]');
     });
 
     it('does not announce a pressed state', () => {
@@ -118,6 +119,10 @@ describe('UiChipDirective', () => {
     it('treats the bare attribute as selected', () => {
       expect(el('attribute').getAttribute('aria-pressed')).toBe('true');
       expect(el('attribute').classList).toContain('bg-accent-fill');
+    });
+
+    it('gives press feedback to a toggle chip', () => {
+      expect(el('toggle').classList).toContain('motion-safe:active:scale-[0.97]');
     });
   });
 

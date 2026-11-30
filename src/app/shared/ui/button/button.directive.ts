@@ -1,11 +1,11 @@
 import { Directive, ElementRef, computed, inject, input } from '@angular/core';
-import { COLOR_TRANSITION, FOCUS_RING } from '../ui-classes';
+import { COLOR_TRANSITION, FOCUS_RING, PRESS_FEEDBACK } from '../ui-classes';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'icon';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
-const BASE = `inline-flex items-center justify-center gap-2 rounded-control font-semibold select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${COLOR_TRANSITION}`;
+const BASE = `inline-flex items-center justify-center gap-2 rounded-control font-semibold select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${COLOR_TRANSITION} ${PRESS_FEEDBACK}`;
 
 const SIZES: Record<ButtonSize, string> = {
   sm: 'h-9 px-3 text-sm',

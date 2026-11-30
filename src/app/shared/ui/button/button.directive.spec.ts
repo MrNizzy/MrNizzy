@@ -142,8 +142,10 @@ describe('UiButtonDirective', () => {
       expect(classes).toContain('focus-visible:ring-offset-canvas');
     });
 
-    it('only animates for users who accept motion', () => {
-      expect(el('default').classList).toContain('motion-safe:transition-colors');
+    it('gives press feedback only for users who accept motion', () => {
+      const classes = el('default').classList;
+      expect(classes).toContain('motion-safe:active:scale-[0.97]');
+      expect(classes).toContain('ease-standard');
     });
 
     it('dims disabled buttons', () => {

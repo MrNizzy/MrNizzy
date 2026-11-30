@@ -176,7 +176,7 @@ describe('UiCardDirective', () => {
       // Below the (non-positioned) content, above the card background.
       expect(band.zIndex).toBe('-1');
       expect(band.opacity).toBe('0');
-      expect(band.transitionDuration).toBe('0.7s, 0.7s');
+      expect(band.transitionDuration).toBe('0.45s, 0.45s');
     });
 
     it('draws nothing on a non-interactive card', () => {

@@ -7,18 +7,18 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { COLOR_TRANSITION, FOCUS_RING } from '../ui-classes';
+import { COLOR_TRANSITION, FOCUS_RING, PRESS_FEEDBACK } from '../ui-classes';
 
 const BASE =
   'inline-flex items-center gap-1.5 rounded-chip border border-line px-2.5 py-1 text-xs font-medium';
 
 const STATIC = 'text-fg-muted';
 
-const INTERACTIVE = `cursor-pointer text-fg-muted hover:border-line-strong hover:text-fg hover:bg-fg/5 ${FOCUS_RING} ${COLOR_TRANSITION}`;
+const INTERACTIVE = `cursor-pointer text-fg-muted hover:border-line-strong hover:text-fg hover:bg-fg/5 ${FOCUS_RING} ${COLOR_TRANSITION} ${PRESS_FEEDBACK}`;
 
 const SELECTED = 'bg-accent-fill text-white border-transparent';
 
-const SELECTED_INTERACTIVE = `cursor-pointer hover:bg-accent-fill-hover ${FOCUS_RING} ${COLOR_TRANSITION}`;
+const SELECTED_INTERACTIVE = `cursor-pointer hover:bg-accent-fill-hover ${FOCUS_RING} ${COLOR_TRANSITION} ${PRESS_FEEDBACK}`;
 
 /**
  * Small label for tags and filters.

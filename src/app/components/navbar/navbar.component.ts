@@ -16,7 +16,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PROFILE_PHOTO } from '@shared/profile-photo';
 import { UiIconComponent } from '@shared/ui/icon/icon.component';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
-import { COLOR_TRANSITION, FOCUS_RING } from '@shared/ui/ui-classes';
+import { COLOR_TRANSITION, FOCUS_RING, PRESS_FEEDBACK } from '@shared/ui/ui-classes';
 
 interface NavLink {
   readonly path: string;
@@ -28,7 +28,7 @@ const CLOSE_ANIMATION_MS = 250;
 
 const BRAND = `flex items-center gap-2 rounded-control ${FOCUS_RING}`;
 
-const ICON_BUTTON = `inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted hover:bg-fg/5 hover:text-fg ${FOCUS_RING} ${COLOR_TRANSITION}`;
+const ICON_BUTTON = `inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted hover:bg-fg/5 hover:text-fg ${FOCUS_RING} ${COLOR_TRANSITION} ${PRESS_FEEDBACK}`;
 
 // The active route is styled from `aria-current`, which RouterLinkActive sets,
 // so the same utility order works whatever the hover state.

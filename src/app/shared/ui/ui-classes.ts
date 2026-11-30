@@ -9,8 +9,22 @@
 export const FOCUS_RING =
   'outline-hidden focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas';
 
-/** Colour transitions, disabled automatically for reduced-motion users. */
-export const COLOR_TRANSITION = 'motion-safe:transition-colors duration-150';
+/**
+ * Interaction transitions: colour changes and press feedback, disabled for
+ * users who ask for reduced motion.
+ *
+ * The property list is explicit on purpose:
+ * - `transition-colors` and `transition-transform` cannot be combined: both set
+ *   `transition-property` and the later utility wins.
+ * - `transition-all` would animate layout properties off the compositor.
+ * - Tailwind 4 renders `scale-*` as the standalone `scale` property (not as
+ *   `transform`), so `scale` must be in the list.
+ */
+export const COLOR_TRANSITION =
+  'motion-safe:transition-[color,background-color,border-color,transform,translate,scale,rotate] ease-standard duration-150';
+
+/** The surface gives slightly under the pointer. Pair with COLOR_TRANSITION. */
+export const PRESS_FEEDBACK = 'motion-safe:active:scale-[0.97]';
 
 /**
  * Surface shared by text fields and the select trigger. The invalid state

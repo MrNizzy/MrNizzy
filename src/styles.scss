@@ -347,6 +347,9 @@
    *   is left behind while the pointer rests on the card.
    * - It also plays on keyboard focus, on the card or inside it
    *   (:focus-visible / :has(:focus-visible)), but not after a mouse click.
+   * - The pointer path is gated to devices that can really hover. Touch
+   *   browsers fire :hover on tap, which would flash the band while the
+   *   link navigates.
    */
   .ui-sheen {
     position: relative;
@@ -371,11 +374,22 @@
       opacity: 0;
       transform: translateX(-120%) skewX(-12deg);
       transition:
-        transform 700ms var(--ease-standard),
-        opacity 700ms var(--ease-standard);
+        transform 450ms var(--ease-standard),
+        opacity 450ms var(--ease-standard);
     }
 
-    &:hover::after,
+    /*
+     * Pointer path: only devices that can really hover. Touch browsers fire
+     * :hover on tap, which would flash the band while the link navigates.
+     */
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::after {
+        opacity: 1;
+        transform: translateX(320%) skewX(-12deg);
+      }
+    }
+
+    /* Keyboard path: focus exists regardless of the pointing device. */
     &:focus-visible::after,
     &:has(:focus-visible)::after {
       opacity: 1;

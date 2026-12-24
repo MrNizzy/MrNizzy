@@ -1,18 +1,45 @@
+import { localized, type Localized } from '../i18n/types';
+
+export const RESOURCE_TYPE_LABELS = {
+  Library: localized('Library', 'Biblioteca'),
+  Tool: localized('Tool', 'Herramienta'),
+  Blog: localized('Blog', 'Blog'),
+  Reference: localized('Reference', 'Referencia'),
+  Gallery: localized('Gallery', 'Galería'),
+} as const satisfies Record<string, Localized<string>>;
+
+export type ResourceType = keyof typeof RESOURCE_TYPE_LABELS;
+
+export const RESOURCE_CATEGORY_LABELS = {
+  Icons: localized('Icons', 'Íconos'),
+  'UI components': localized('UI components', 'Componentes UI'),
+  CSS: localized('CSS', 'CSS'),
+  'Browser support': localized('Browser support', 'Soporte de navegadores'),
+  AI: localized('AI', 'IA'),
+  Hardware: localized('Hardware', 'Hardware'),
+  Design: localized('Design', 'Diseño'),
+  Accessibility: localized('Accessibility', 'Accesibilidad'),
+  Performance: localized('Performance', 'Rendimiento'),
+  Debugging: localized('Debugging', 'Depuración'),
+} as const satisfies Record<string, Localized<string>>;
+
+export type ResourceCategory = keyof typeof RESOURCE_CATEGORY_LABELS;
+
 export interface Resource {
   /** Stable slug, unique across the catalog. */
   readonly id: string;
   readonly name: string;
   readonly url: string;
-  readonly description: string;
-  readonly type: string;
-  readonly category: string;
+  readonly description: Localized<string>;
+  readonly type: ResourceType;
+  readonly category: ResourceCategory;
   /**
    * Date the resource was added to the catalog, ISO `YYYY-MM-DD`. Drives the
    * Newest/Oldest order; on equal dates the entry later in the catalog counts
    * as newer, so appending a resource makes it the newest.
    */
   readonly added: string;
-  readonly tags?: readonly string[];
+  readonly tags?: readonly Localized<string>[];
   /** Preview image URL. */
   readonly image?: string;
   /** Source code URL. */
@@ -26,11 +53,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Iconify',
     url: 'https://icon-sets.iconify.design/',
-    description:
+    description: localized(
       'Searchable catalog of open source vector icons from many icon sets, usable in web projects through one unified API.',
+      'Catálogo con búsqueda de íconos vectoriales de código abierto de muchos sets, usable en proyectos web mediante una API unificada.',
+    ),
     type: 'Library',
     category: 'Icons',
-    tags: ['icons', 'svg', 'open source'],
+    tags: [
+      localized('icons', 'íconos'),
+      localized('svg', 'svg'),
+      localized('open source', 'código abierto'),
+    ],
     repository: 'https://github.com/iconify/iconify',
   },
   {
@@ -38,11 +71,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'React Bits',
     url: 'https://www.reactbits.dev/',
-    description:
+    description: localized(
       'Free, open source animated and interactive React components for building creative websites.',
+      'Componentes React animados e interactivos, gratuitos y de código abierto, para construir sitios web creativos.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['react', 'animation', 'components'],
+    tags: [
+      localized('react', 'react'),
+      localized('animation', 'animación'),
+      localized('components', 'componentes'),
+    ],
     repository: 'https://github.com/DavidHDev/react-bits',
   },
   {
@@ -50,11 +89,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Angular Material',
     url: 'https://material.angular.dev/',
-    description:
+    description: localized(
       'Material Design UI components and component infrastructure for Angular applications, by the Angular team.',
+      'Componentes UI de Material Design e infraestructura de componentes para aplicaciones Angular, del equipo de Angular.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['angular', 'material design', 'components'],
+    tags: [
+      localized('angular', 'angular'),
+      localized('material design', 'material design'),
+      localized('components', 'componentes'),
+    ],
     repository: 'https://github.com/angular/components',
   },
   {
@@ -62,11 +107,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'daisyUI',
     url: 'https://daisyui.com/components/',
-    description:
+    description: localized(
       'Tailwind CSS component library with semantic class names, so UI does not need long lists of utilities.',
+      'Librería de componentes de Tailwind CSS con nombres de clase semánticos, sin largas listas de utilidades en la UI.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['tailwindcss', 'css', 'components'],
+    tags: [
+      localized('tailwindcss', 'tailwindcss'),
+      localized('css', 'css'),
+      localized('components', 'componentes'),
+    ],
     repository: 'https://github.com/saadeghi/daisyui',
   },
   {
@@ -74,11 +125,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'PrimeNG',
     url: 'https://primeng.dev/',
-    description:
+    description: localized(
       'Collection of accessible, design-agnostic UI components and themes for Angular.',
+      'Colección de componentes UI y temas accesibles e independientes del diseño para Angular.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['angular', 'components', 'themes'],
+    tags: [
+      localized('angular', 'angular'),
+      localized('components', 'componentes'),
+      localized('themes', 'temas'),
+    ],
     repository: 'https://github.com/primefaces/primeng',
   },
   {
@@ -86,22 +143,34 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Carmen Ansio’s articles',
     url: 'https://www.carmenansio.com/articles/',
-    description:
+    description: localized(
       'Articles on CSS, animation, design systems and frontend engineering by Carmen Ansio.',
+      'Artículos sobre CSS, animación, sistemas de diseño e ingeniería frontend de Carmen Ansio.',
+    ),
     type: 'Blog',
     category: 'CSS',
-    tags: ['css', 'animation', 'design systems'],
+    tags: [
+      localized('css', 'css'),
+      localized('animation', 'animación'),
+      localized('design systems', 'sistemas de diseño'),
+    ],
   },
   {
     id: 'chrome-carousel-gallery',
     added: '2026-11-04',
     name: 'Carousel Gallery',
     url: 'https://chrome.dev/carousel/',
-    description:
+    description: localized(
       'Gallery of carousel demos built with CSS alone, no JavaScript, by Adam Argyle from the Chrome team.',
+      'Galería de demos de carrusel hechas solo con CSS, sin JavaScript, por Adam Argyle del equipo de Chrome.',
+    ),
     type: 'Gallery',
     category: 'CSS',
-    tags: ['css', 'carousel', 'demos'],
+    tags: [
+      localized('css', 'css'),
+      localized('carousel', 'carrusel'),
+      localized('demos', 'demos'),
+    ],
     repository:
       'https://github.com/GoogleChromeLabs/css-web-ui-demos/tree/main/carousels-gallery',
   },
@@ -110,11 +179,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Can I use',
     url: 'https://caniuse.com/',
-    description:
+    description: localized(
       'Browser support tables for HTML, CSS and JavaScript features across desktop and mobile browsers.',
+      'Tablas de compatibilidad de HTML, CSS y JavaScript en navegadores de escritorio y móviles.',
+    ),
     type: 'Reference',
     category: 'Browser support',
-    tags: ['compatibility', 'css', 'html'],
+    tags: [
+      localized('compatibility', 'compatibilidad'),
+      localized('css', 'css'),
+      localized('html', 'html'),
+    ],
     repository: 'https://github.com/Fyrd/caniuse',
   },
   {
@@ -122,11 +197,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'CanIRun.ai',
     url: 'https://canirun.ai/',
-    description:
+    description: localized(
       'Detects your hardware in the browser and shows which open AI models can run locally on it.',
+      'Detecta tu hardware en el navegador y muestra qué modelos de IA abiertos pueden ejecutarse localmente.',
+    ),
     type: 'Tool',
     category: 'AI',
-    tags: ['ai', 'llm', 'hardware'],
+    tags: [
+      localized('ai', 'ia'),
+      localized('llm', 'llm'),
+      localized('hardware', 'hardware'),
+    ],
     repository: 'https://github.com/midudev/canirun.ai',
   },
   {
@@ -134,22 +215,34 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Can You RUN It',
     url: 'https://www.systemrequirementslab.com/cyri',
-    description:
+    description: localized(
       'Checks your PC against the system requirements of a game to tell whether it will run.',
+      'Revisa tu PC frente a los requisitos del sistema de un juego para decirte si podrá ejecutarse.',
+    ),
     type: 'Tool',
     category: 'Hardware',
-    tags: ['gaming', 'pc', 'system requirements'],
+    tags: [
+      localized('gaming', 'videojuegos'),
+      localized('pc', 'pc'),
+      localized('system requirements', 'requisitos del sistema'),
+    ],
   },
   {
     id: 'spartan',
     added: '2026-11-04',
     name: 'spartan',
     url: 'https://spartan.ng/',
-    description:
+    description: localized(
       'Accessible Angular UI primitives with styles you copy in and customize to build your own component library.',
+      'Primitivos UI accesibles para Angular con estilos que copias y personalizas para crear tu propia librería de componentes.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['angular', 'components', 'accessibility'],
+    tags: [
+      localized('angular', 'angular'),
+      localized('components', 'componentes'),
+      localized('accessibility', 'accesibilidad'),
+    ],
     repository: 'https://github.com/spartan-ng/spartan',
   },
   {
@@ -157,11 +250,17 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'shadcn/ui',
     url: 'https://ui.shadcn.com/',
-    description:
+    description: localized(
       'Accessible React components you copy into your project and customize, with a CLI to add them.',
+      'Componentes React accesibles que copias en tu proyecto y personalizas, con una CLI para agregarlos.',
+    ),
     type: 'Library',
     category: 'UI components',
-    tags: ['react', 'components', 'accessibility'],
+    tags: [
+      localized('react', 'react'),
+      localized('components', 'componentes'),
+      localized('accessibility', 'accesibilidad'),
+    ],
     repository: 'https://github.com/shadcn-ui/ui',
   },
   {
@@ -169,33 +268,51 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Modern CSS Solutions',
     url: 'https://moderncss.dev/',
-    description:
+    description: localized(
       'Articles by Stephanie Eckles on modern CSS techniques that replace old workarounds.',
+      'Artículos de Stephanie Eckles sobre técnicas modernas de CSS que reemplazan viejos trucos.',
+    ),
     type: 'Blog',
     category: 'CSS',
-    tags: ['css', 'layout', 'tutorials'],
+    tags: [
+      localized('css', 'css'),
+      localized('layout', 'maquetación'),
+      localized('tutorials', 'tutoriales'),
+    ],
   },
   {
     id: 'josh-w-comeau',
     added: '2026-11-04',
     name: 'Josh W. Comeau’s blog',
     url: 'https://www.joshwcomeau.com/',
-    description:
+    description: localized(
       'In-depth, interactive tutorials on CSS, animation, React, JavaScript and SVG.',
+      'Tutoriales interactivos y a fondo sobre CSS, animación, React, JavaScript y SVG.',
+    ),
     type: 'Blog',
     category: 'CSS',
-    tags: ['css', 'animation', 'react'],
+    tags: [
+      localized('css', 'css'),
+      localized('animation', 'animación'),
+      localized('react', 'react'),
+    ],
   },
   {
     id: 'oklch-color-picker',
     added: '2026-11-04',
     name: 'OKLCH Color Picker',
     url: 'https://oklch.com/',
-    description:
+    description: localized(
       'Picks colors in the OKLCH color space and converts HEX, RGB or HSL values to OKLCH, by Evil Martians.',
+      'Elige colores en el espacio de color OKLCH y convierte valores HEX, RGB o HSL a OKLCH, de Evil Martians.',
+    ),
     type: 'Tool',
     category: 'Design',
-    tags: ['color', 'oklch', 'css'],
+    tags: [
+      localized('color', 'color'),
+      localized('oklch', 'oklch'),
+      localized('css', 'css'),
+    ],
     repository: 'https://github.com/evilmartians/oklch-picker',
   },
   {
@@ -203,22 +320,34 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'Utopia',
     url: 'https://utopia.fyi/',
-    description:
+    description: localized(
       'Calculators for fluid type, space and grid scales that grow smoothly with the viewport width.',
+      'Calculadoras de escalas fluidas de tipografía, espacio y grilla que crecen suavemente con el ancho del viewport.',
+    ),
     type: 'Tool',
     category: 'Design',
-    tags: ['fluid design', 'typography', 'spacing'],
+    tags: [
+      localized('fluid design', 'diseño fluido'),
+      localized('typography', 'tipografía'),
+      localized('spacing', 'espaciado'),
+    ],
   },
   {
     id: 'aria-apg',
     added: '2026-11-04',
     name: 'ARIA Authoring Practices Guide',
     url: 'https://www.w3.org/WAI/ARIA/apg/',
-    description:
+    description: localized(
       'W3C guide to building accessible widgets and design patterns with ARIA, with working examples.',
+      'Guía del W3C para construir widgets accesibles y patrones de diseño con ARIA, con ejemplos funcionales.',
+    ),
     type: 'Reference',
     category: 'Accessibility',
-    tags: ['accessibility', 'aria', 'patterns'],
+    tags: [
+      localized('accessibility', 'accesibilidad'),
+      localized('aria', 'aria'),
+      localized('patterns', 'patrones'),
+    ],
     repository: 'https://github.com/w3c/aria-practices',
   },
   {
@@ -226,22 +355,34 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'PageSpeed Insights',
     url: 'https://pagespeed.web.dev/',
-    description:
+    description: localized(
       'Google tool that analyzes the performance of a web page and suggests how to make it faster.',
+      'Herramienta de Google que analiza el rendimiento de una página web y sugiere cómo hacerla más rápida.',
+    ),
     type: 'Tool',
     category: 'Performance',
-    tags: ['performance', 'web vitals', 'lighthouse'],
+    tags: [
+      localized('performance', 'rendimiento'),
+      localized('web vitals', 'web vitals'),
+      localized('lighthouse', 'lighthouse'),
+    ],
   },
   {
     id: 'squoosh',
     added: '2026-11-04',
     name: 'Squoosh',
     url: 'https://squoosh.app/',
-    description:
+    description: localized(
       'Compresses and converts images in the browser, without uploading them, with a side-by-side comparison.',
+      'Comprime y convierte imágenes en el navegador, sin subirlas, con comparación lado a lado.',
+    ),
     type: 'Tool',
     category: 'Performance',
-    tags: ['images', 'compression', 'webp'],
+    tags: [
+      localized('images', 'imágenes'),
+      localized('compression', 'compresión'),
+      localized('webp', 'webp'),
+    ],
     repository: 'https://github.com/GoogleChromeLabs/squoosh',
   },
   {
@@ -249,22 +390,34 @@ export const RESOURCES: readonly Resource[] = [
     added: '2026-11-04',
     name: 'regex101',
     url: 'https://regex101.com/',
-    description:
+    description: localized(
       'Tests, explains and debugs regular expressions across several flavors, and generates code for them.',
+      'Prueba, explica y depura expresiones regulares de varios sabores y genera código para ellas.',
+    ),
     type: 'Tool',
     category: 'Debugging',
-    tags: ['regex', 'debugging', 'testing'],
+    tags: [
+      localized('regex', 'regex'),
+      localized('debugging', 'depuración'),
+      localized('testing', 'pruebas'),
+    ],
   },
   {
     id: 'ollama',
     added: '2026-11-04',
     name: 'Ollama',
     url: 'https://ollama.com/',
-    description:
+    description: localized(
       'Runs open AI models locally on your own machine from the command line or an API.',
+      'Ejecuta modelos de IA abiertos localmente en tu propia máquina desde la línea de comandos o una API.',
+    ),
     type: 'Tool',
     category: 'AI',
-    tags: ['ai', 'local models', 'cli'],
+    tags: [
+      localized('ai', 'ia'),
+      localized('local models', 'modelos locales'),
+      localized('cli', 'cli'),
+    ],
     repository: 'https://github.com/ollama/ollama',
   },
 ];
@@ -273,6 +426,13 @@ export const RESOURCES: readonly Resource[] = [
 export const SORT_ORDERS = ['A–Z', 'Z–A', 'Newest', 'Oldest'] as const;
 
 export type SortOrder = (typeof SORT_ORDERS)[number];
+
+export const SORT_ORDER_LABELS: Record<SortOrder, Localized<string>> = {
+  'A–Z': localized('A–Z', 'A–Z'),
+  'Z–A': localized('Z–A', 'Z–A'),
+  Newest: localized('Newest', 'Más recientes'),
+  Oldest: localized('Oldest', 'Más antiguos'),
+};
 
 const collator = new Intl.Collator('en', {
   sensitivity: 'base',

@@ -4,10 +4,13 @@ import { ArrowUpRightIcon, GithubIcon } from '../components/Icons';
 import { SpotlightPanel } from '../components/SpotlightPanel';
 import {
   PROJECTS,
+  PROJECT_CATEGORY_LABELS,
   SCREENSHOT_SIZES,
   screenshotSources,
   type Project,
+  type ProjectCategory,
 } from '../data/projects';
+import { localized, useI18n } from '../i18n';
 
 const GITHUB_HOSTS: ReadonlySet<string> = new Set([
   'github.com',
@@ -22,6 +25,45 @@ function isGithubUrl(url: string) {
   }
 }
 
+const ALL = 'All' as const;
+
+type CategoryFilter = typeof ALL | ProjectCategory;
+
+const PROJECTS_COPY = {
+  eyebrow: localized('02 / Archive', '02 / Archivo'),
+  title: localized('Projects', 'Proyectos'),
+  tagline: localized(
+    "Things I've built for clients, courses and fun.",
+    'Cosas que he construido para clientes, cursos y diversión.',
+  ),
+  filterGroup: localized('Filter by category', 'Filtrar por categoría'),
+  all: localized('All', 'Todos'),
+  clearFilter: localized('Clear filter', 'Limpiar filtro'),
+  clearCategoryFilter: localized(
+    'Clear category filter',
+    'Quitar filtro de categoría',
+  ),
+  noProjects: localized(
+    'No projects in this category yet.',
+    'Aún no hay proyectos en esta categoría.',
+  ),
+  projectSingular: localized('project', 'proyecto'),
+  projectPlural: localized('projects', 'proyectos'),
+  showing: localized('Showing', 'Mostrando'),
+  of: localized('of', 'de'),
+  forItem: localized('for', 'para'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+  screenshotOf: localized('Screenshot of', 'Captura de pantalla de'),
+  technologiesUsedIn: localized(
+    'Technologies used in',
+    'Tecnologías usadas en',
+  ),
+  more: localized('more', 'más'),
+};
+
 function ProjectScreenshot({
   project,
   eager,
@@ -29,18 +71,20 @@ function ProjectScreenshot({
   project: Project;
   eager: boolean;
 }) {
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   const sources = screenshotSources(project);
   const hasHover = Boolean(project.hoverImage);
   const objectPosition = hasHover ? 'object-center' : 'object-top';
   const imageClassName = `size-full object-cover ${objectPosition} motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]`;
+  const alt = `${t(PROJECTS_COPY.screenshotOf)} ${project.title}`;
 
   return (
     <div className="group relative aspect-video overflow-hidden rounded-xl border border-line bg-canvas">
       {failed || !sources.srcset ? (
         <img
           src={sources.src}
-          alt={`Screenshot of ${project.title}`}
+          alt={alt}
           width={1280}
           height={720}
           loading={eager ? 'eager' : 'lazy'}
@@ -56,7 +100,7 @@ function ProjectScreenshot({
           />
           <img
             src={sources.src}
-            alt={`Screenshot of ${project.title}`}
+            alt={alt}
             width={1280}
             height={720}
             loading={eager ? 'eager' : 'lazy'}
@@ -95,12 +139,16 @@ function ProjectCard({
   eager: boolean;
   index: number;
 }) {
-  const tags = project.tags ?? [];
+  const { t } = useI18n();
+  const tags = (project.tags ?? []).map((tag) => t(tag));
   const visibleTags = tags.slice(0, 4);
   const hiddenTags = tags.slice(4);
   const hasLinks = project.links.length > 0;
   const indexLabel = String(index + 1).padStart(2, '0');
-  const categories = (project.categories ?? []).join(' · ');
+  const categories = (project.categories ?? [])
+    .map((category) => t(PROJECT_CATEGORY_LABELS[category]))
+    .join(' · ');
+  const description = project.description ? t(project.description) : '';
 
   return (
     <li className="grid min-w-0">
@@ -121,17 +169,17 @@ function ProjectCard({
         </h2>
 
         <p
-          title={project.description}
+          title={description}
           className="line-clamp-4 min-h-[5.7rem] text-sm leading-relaxed break-words text-fg-muted"
         >
-          {project.description ?? ''}
+          {description}
         </p>
 
         <ProjectScreenshot project={project} eager={eager} />
 
         <ul
           role="list"
-          aria-label={`Technologies used in ${project.title}`}
+          aria-label={`${t(PROJECTS_COPY.technologiesUsedIn)} ${project.title}`}
           className="flex min-h-[1.9rem] flex-wrap content-start gap-1.5 overflow-hidden"
         >
           {visibleTags.map((tag) => (
@@ -143,7 +191,7 @@ function ProjectCard({
             <li
               className={TAG_CHIP_CLASS}
               title={hiddenTags.join(', ')}
-              aria-label={`${hiddenTags.length} more: ${hiddenTags.join(', ')}`}
+              aria-label={`${hiddenTags.length} ${t(PROJECTS_COPY.more)}: ${hiddenTags.join(', ')}`}
             >
               +{hiddenTags.length}
             </li>
@@ -158,7 +206,7 @@ function ProjectCard({
 
                 return (
                   <a
-                    key={`${link.text}-${link.url}`}
+                    key={`${link.url}`}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -171,13 +219,14 @@ function ProjectCard({
                     {isGithub ? (
                       <GithubIcon className="size-4 shrink-0" />
                     ) : null}
-                    {link.text}
+                    {t(link.text)}
                     {!isGithub ? (
                       <ArrowUpRightIcon className="size-4 shrink-0" />
                     ) : null}
                     <span className="sr-only">
                       {' '}
-                      for {project.title} (opens in a new tab)
+                      {t(PROJECTS_COPY.forItem)} {project.title}
+                      {t(PROJECTS_COPY.opensNewTab)}
                     </span>
                   </a>
                 );
@@ -189,7 +238,7 @@ function ProjectCard({
                       aria-hidden="true"
                       className="size-1.5 shrink-0 rounded-[2px] bg-accent"
                     />
-                    {project.status}
+                    {t(project.status)}
                   </span>
                 )
               : null}
@@ -200,37 +249,57 @@ function ProjectCard({
 }
 
 export function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const { language, t } = useI18n();
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryFilter>(ALL);
 
-  const categories = useMemo(() => {
-    const set = new Set<string>();
+  const categoryKeys = useMemo(() => {
+    const set = new Set<ProjectCategory>();
     for (const project of PROJECTS) {
       for (const category of project.categories ?? []) {
         set.add(category);
       }
     }
-    return ['All', ...Array.from(set).sort()];
-  }, []);
+    const locale = language === 'es' ? 'es' : 'en';
+    return Array.from(set).sort((a, b) =>
+      t(PROJECT_CATEGORY_LABELS[a]).localeCompare(
+        t(PROJECT_CATEGORY_LABELS[b]),
+        locale,
+      ),
+    );
+  }, [language, t]);
+
+  const categories = useMemo<CategoryFilter[]>(
+    () => [ALL, ...categoryKeys],
+    [categoryKeys],
+  );
 
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: PROJECTS.length };
-    for (const category of categories) {
-      if (category === 'All') continue;
+    const counts: Record<string, number> = { [ALL]: PROJECTS.length };
+    for (const category of categoryKeys) {
       counts[category] = PROJECTS.filter((project) =>
-        (project.categories ?? []).includes(category)
+        (project.categories ?? []).includes(category),
       ).length;
     }
     return counts;
-  }, [categories]);
+  }, [categoryKeys]);
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return PROJECTS;
+    if (selectedCategory === ALL) return PROJECTS;
     return PROJECTS.filter((project) =>
-      (project.categories ?? []).includes(selectedCategory)
+      (project.categories ?? []).includes(selectedCategory),
     );
   }, [selectedCategory]);
 
   const count = filteredProjects.length;
+  const projectNoun =
+    count === 1 ? t(PROJECTS_COPY.projectSingular) : t(PROJECTS_COPY.projectPlural);
+  const resultsLabel =
+    selectedCategory === ALL
+      ? `${t(PROJECTS_COPY.showing)} ${count} ${projectNoun}`
+      : language === 'es'
+        ? `${t(PROJECTS_COPY.showing)} ${count} ${projectNoun} ${t(PROJECTS_COPY.of)} ${t(PROJECT_CATEGORY_LABELS[selectedCategory])}`
+        : `${t(PROJECTS_COPY.showing)} ${count} ${t(PROJECT_CATEGORY_LABELS[selectedCategory])} ${projectNoun}`;
 
   return (
     <section
@@ -245,17 +314,17 @@ export function ProjectsPage() {
             <span className="size-2 rounded-[2px] bg-accent/50" />
           </span>
           <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-            02 / Archive
+            {t(PROJECTS_COPY.eyebrow)}
           </span>
         </div>
         <div className="grid gap-4">
           <h1
             id="projects-title"
             className="font-display text-fg pb-[0.16em]"
-            aria-label="Projects"
+            aria-label={t(PROJECTS_COPY.title)}
           >
             <GlyphLottery
-              text="Projects"
+              text={t(PROJECTS_COPY.title)}
               color="#f4f4f5"
               accentColor="#f472b6"
               spinSpeed={16}
@@ -274,11 +343,11 @@ export function ProjectsPage() {
               lineHeight={1}
               align="left"
               className="max-w-full"
-              ariaLabel="Projects"
+              ariaLabel={t(PROJECTS_COPY.title)}
             />
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            Things I've built for clients, courses and fun.
+            {t(PROJECTS_COPY.tagline)}
           </p>
         </div>
       </header>
@@ -286,19 +355,27 @@ export function ProjectsPage() {
       <div className="mt-10 grid gap-3 sm:mt-12">
         <div
           role="group"
-          aria-label="Filter by category"
+          aria-label={t(PROJECTS_COPY.filterGroup)}
           className="flex flex-wrap gap-2"
         >
           {categories.map((category) => {
             const active = selectedCategory === category;
             const categoryCount = categoryCounts[category] ?? 0;
+            const categoryLabel =
+              category === ALL
+                ? t(PROJECTS_COPY.all)
+                : t(PROJECT_CATEGORY_LABELS[category]);
+            const categoryNoun =
+              categoryCount === 1
+                ? t(PROJECTS_COPY.projectSingular)
+                : t(PROJECTS_COPY.projectPlural);
 
             return (
               <button
                 key={category}
                 type="button"
                 aria-pressed={active}
-                aria-label={`${category}, ${categoryCount} ${categoryCount === 1 ? 'project' : 'projects'}`}
+                aria-label={`${categoryLabel}, ${categoryCount} ${categoryNoun}`}
                 onClick={() => setSelectedCategory(category)}
                 className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent ${
                   active
@@ -306,7 +383,7 @@ export function ProjectsPage() {
                     : 'glass-control border-line text-fg-muted hover:border-line-strong hover:bg-white/5 hover:text-fg'
                 }`}
               >
-                {category}
+                {categoryLabel}
                 <span
                   aria-hidden="true"
                   className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold leading-none tabular-nums ${
@@ -328,18 +405,16 @@ export function ProjectsPage() {
             aria-atomic="true"
             className="text-sm text-fg-subtle"
           >
-            {selectedCategory === 'All'
-              ? `Showing ${count} ${count === 1 ? 'project' : 'projects'}`
-              : `Showing ${count} ${selectedCategory} ${count === 1 ? 'project' : 'projects'}`}
+            {resultsLabel}
           </p>
-          {selectedCategory !== 'All' ? (
+          {selectedCategory !== ALL ? (
             <button
               type="button"
-              onClick={() => setSelectedCategory('All')}
-              aria-label="Clear category filter"
+              onClick={() => setSelectedCategory(ALL)}
+              aria-label={t(PROJECTS_COPY.clearCategoryFilter)}
               className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              Clear filter
+              {t(PROJECTS_COPY.clearFilter)}
               <span aria-hidden="true" className="leading-none">
                 ×
               </span>
@@ -365,7 +440,7 @@ export function ProjectsPage() {
           </ul>
         ) : (
           <div className="glass-panel rounded-card p-6 sm:p-8">
-            <p className="text-fg-muted">No projects in this category yet.</p>
+            <p className="text-fg-muted">{t(PROJECTS_COPY.noProjects)}</p>
           </div>
         )}
       </div>

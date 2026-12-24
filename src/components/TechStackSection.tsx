@@ -1,7 +1,21 @@
 import type { CSSProperties } from 'react';
 import { TOOL_GROUPS } from '../data/home';
+import { localized, useI18n } from '../i18n';
 import { SectionHeading } from './SectionHeading';
 import { SpotlightPanel } from './SpotlightPanel';
+
+const STACK_COPY = {
+  index: localized('03 / Cargo', '03 / Equipaje'),
+  title: localized('Tech Stack', 'Tecnologías y herramientas'),
+  description: localized(
+    'The core stack I ship with, plus the rest of the toolbox.',
+    'El stack principal con el que construyo, además del resto de la caja de herramientas.',
+  ),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
 
 function iconMaskStyle(icon: string): CSSProperties {
   const value = `url("${icon}")`;
@@ -12,18 +26,20 @@ function iconMaskStyle(icon: string): CSSProperties {
 }
 
 export function TechStackSection() {
+  const { t } = useI18n();
+
   return (
     <section id="stack" aria-labelledby="stack-title" className="scroll-mt-24">
       <div className="grid gap-8">
         <SectionHeading
           id="stack-title"
-          index="03 / Cargo"
-          title="Tech Stack"
-          description="The core stack I ship with, plus the rest of the toolbox."
+          index={t(STACK_COPY.index)}
+          title={t(STACK_COPY.title)}
+          description={t(STACK_COPY.description)}
         />
 
         {TOOL_GROUPS.map((group, groupIndex) => (
-          <div key={group.label} className="grid gap-4">
+          <div key={group.id} className="grid gap-4">
             <h3 className="flex items-center gap-2 font-display text-lg font-bold tracking-[-0.02em] text-fg sm:text-xl">
               <span
                 aria-hidden="true"
@@ -32,7 +48,7 @@ export function TechStackSection() {
                   groupIndex === 0 ? 'bg-accent' : 'bg-iris',
                 ].join(' ')}
               />
-              {group.label}
+              {t(group.label)}
             </h3>
 
             {groupIndex === 0 ? (
@@ -73,7 +89,7 @@ export function TechStackSection() {
                         )}
                         <span className="text-sm font-medium text-balance text-fg-muted">
                           {tool.name}
-                          <span className="sr-only"> (opens in a new tab)</span>
+                          <span className="sr-only">{t(STACK_COPY.opensNewTab)}</span>
                         </span>
                       </a>
                     </SpotlightPanel>
@@ -108,7 +124,7 @@ export function TechStackSection() {
                         />
                       )}
                       {tool.name}
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      <span className="sr-only">{t(STACK_COPY.opensNewTab)}</span>
                     </a>
                   </li>
                 ))}

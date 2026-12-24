@@ -4,26 +4,46 @@ import ProfileCard from './reactbits/ProfileCard';
 import GlyphLottery from './GlyphLottery';
 import { SpotlightPanel } from './SpotlightPanel';
 import { HERO, ROLE_WORDS } from '../data/home';
+import { localized, useI18n } from '../i18n';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { ArrowDownIcon } from './Icons';
 
+const HERO_COPY = {
+  nowBoarding: localized('Now boarding', 'Ahora abordando'),
+  currentRole: localized('Current role', 'Rol actual'),
+  viewWork: localized('View selected work', 'Ver proyectos destacados'),
+  letsTalk: localized("Let's talk", 'Hablemos'),
+  profileTitle: localized(
+    'Systems Engineer · Full-Stack Developer',
+    'Ingeniero de Sistemas · Desarrollador Full-Stack',
+  ),
+  profileContact: localized('Email me', 'Escríbeme'),
+  github: localized('MrNizzy on GitHub', 'MrNizzy en GitHub'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
+
 export function HeroSection() {
+  const { t } = useI18n();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
+  const roleWords = t(ROLE_WORDS);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
 
     const intervalId = window.setInterval(() => {
-      setRoleIndex((current) => (current + 1) % ROLE_WORDS.length);
+      setRoleIndex((current) => (current + 1) % roleWords.length);
     }, 3400);
 
     return () => window.clearInterval(intervalId);
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, roleWords.length]);
 
   const activeRole = prefersReducedMotion
-    ? ROLE_WORDS[0]
-    : ROLE_WORDS[roleIndex];
+    ? roleWords[0]
+    : roleWords[roleIndex] ?? roleWords[0];
 
   return (
     <section
@@ -35,7 +55,7 @@ export function HeroSection() {
         <div className="grid min-w-0 gap-6 sm:gap-7">
           <div className="flex w-fit max-w-full flex-col gap-2">
             <div className="flex items-center justify-between gap-4 px-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-fg-subtle">
-              <span>Now boarding</span>
+              <span>{t(HERO_COPY.nowBoarding)}</span>
               <span aria-hidden="true" className="flex items-center gap-1">
                 <span className="size-1.5 rounded-[2px] bg-accent" />
                 <span className="size-1.5 rounded-[2px] bg-iris" />
@@ -63,7 +83,7 @@ export function HeroSection() {
                 lineHeight={1.35}
                 align="left"
                 className="max-w-full"
-                ariaLabel={`Current role: ${activeRole}`}
+                ariaLabel={`${t(HERO_COPY.currentRole)}: ${activeRole}`}
               />
             </SpotlightPanel>
           </div>
@@ -72,12 +92,12 @@ export function HeroSection() {
             id="hero-title"
             className="max-w-[15ch] font-display text-[clamp(2.35rem,10.8vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.05em] text-balance text-fg"
           >
-            <span className="text-accent">{HERO.lead}</span>{' '}
-            <span>{HERO.headline}</span>
+            <span className="text-accent">{t(HERO.lead)}</span>{' '}
+            <span>{t(HERO.headline)}</span>
           </h1>
 
           <p className="max-w-[40rem] text-base leading-relaxed text-fg-muted sm:text-lg">
-            {HERO.paragraph}
+            {t(HERO.paragraph)}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -85,14 +105,14 @@ export function HeroSection() {
               href="#work"
               className="glass-control inline-flex items-center justify-center gap-2 rounded-full border border-accent/50 px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:bg-accent/10"
             >
-              View selected work
+              {t(HERO_COPY.viewWork)}
               <ArrowDownIcon className="size-4 text-accent" />
             </a>
             <a
               href="#connect"
               className="inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
             >
-              Let&apos;s talk
+              {t(HERO_COPY.letsTalk)}
             </a>
           </div>
 
@@ -100,7 +120,7 @@ export function HeroSection() {
             <dl className="grid overflow-hidden sm:grid-cols-3">
               {HERO.metrics.map((metric, index) => (
                 <div
-                  key={metric.label}
+                  key={metric.label.en}
                   className={[
                     'grid gap-1 px-4 py-4',
                     index > 0
@@ -111,7 +131,7 @@ export function HeroSection() {
                   <dt className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-fg">
                     <Counter
                       value={metric.value}
-                      suffix={metric.suffix}
+                      suffix={t(metric.suffix)}
                       duration={1.15}
                       bounce={0.18}
                       stagger={0.05}
@@ -121,7 +141,7 @@ export function HeroSection() {
                     />
                   </dt>
                   <dd className="text-sm leading-snug text-fg-muted">
-                    {metric.label}
+                    {t(metric.label)}
                   </dd>
                 </div>
               ))}
@@ -152,11 +172,11 @@ export function HeroSection() {
                 avatarUrl="/mrnizzy-card.webp"
                 miniAvatarUrl="/mrnizzy-96.webp"
                 name="Brallan Hernandez"
-                title="Systems Engineer · Full-Stack Developer"
+                title={t(HERO_COPY.profileTitle)}
                 handle="mr.nizzy"
                 status="Colombia"
                 statusColor="#f472b6"
-                contactText="Email me"
+                contactText={t(HERO_COPY.profileContact)}
                 contactHref="mailto:mr.nizzy@proton.me"
                 theme="dark"
                 radius={24}
@@ -177,9 +197,9 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/40 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            MrNizzy on GitHub
+            {t(HERO_COPY.github)}
             <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{t(HERO_COPY.opensNewTab)}</span>
           </a>
         </div>
       </div>

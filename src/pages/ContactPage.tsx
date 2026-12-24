@@ -10,11 +10,50 @@ import {
   MailIcon,
   MapPinIcon,
 } from '../components/Icons';
-import { CONTACT_CHANNELS, CONTACT_EMAIL } from '../data/home';
+import { CONTACT_EMAIL, getContactChannels } from '../data/home';
+import { localized, useI18n } from '../i18n';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
 const COPY_FEEDBACK_MS = 2000;
+
+const CONTACT_COPY = {
+  eyebrow: localized('05 / Contact', '05 / Contacto'),
+  title: localized('Contact', 'Contacto'),
+  description: localized(
+    'Have a project in mind or a question about Angular or NestJS? Pick the channel that works best for you.',
+    '¿Tienes un proyecto en mente o alguna pregunta sobre Angular o NestJS? Elige el canal que mejor te funcione.',
+  ),
+  location: localized(
+    'Based in Colombia (UTC−5)',
+    'Ubicado en Colombia (UTC−5)',
+  ),
+  emailLabel: localized(
+    'Email is the fastest way to reach me',
+    'El correo es la vía más rápida para contactarme',
+  ),
+  mailtoHint: localized(
+    'Opens your mail app with the subject “Hello Brallan”.',
+    'Abre tu aplicación de correo con el asunto “Hello Brallan”.',
+  ),
+  emailMe: localized('Email me', 'Escríbeme'),
+  copyEmail: localized('Copy email', 'Copiar correo'),
+  copied: localized('Copied', 'Copiado'),
+  copyFailed: localized('Copy failed', 'Error al copiar'),
+  copiedAnnouncement: localized(
+    'Email address copied to clipboard',
+    'Correo copiado al portapapeles',
+  ),
+  failedAnnouncement: localized('Copy failed', 'Error al copiar'),
+  otherChannels: localized('Other channels', 'Otros canales'),
+  external: localized('external ↗', 'externo ↗'),
+  socialChannels: localized('Social channels', 'Canales sociales'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+  backToHome: localized('Back to home', 'Volver al inicio'),
+};
 const MAILTO_SUBJECT = 'Hello Brallan';
 const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(MAILTO_SUBJECT)}`;
 
@@ -59,6 +98,8 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export function ContactPage() {
+  const { language, t } = useI18n();
+  const channels = getContactChannels(language);
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
@@ -77,9 +118,9 @@ export function ContactPage() {
 
   const copyAnnouncement =
     copyState === 'copied'
-      ? 'Email address copied to clipboard'
+      ? t(CONTACT_COPY.copiedAnnouncement)
       : copyState === 'failed'
-        ? 'Copy failed'
+        ? t(CONTACT_COPY.failedAnnouncement)
         : '';
 
   const handleCopyEmail = async () => {
@@ -110,18 +151,18 @@ export function ContactPage() {
             <span className="size-2 rounded-[2px] bg-accent/50" />
           </span>
           <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-            05 / Contact
+            {t(CONTACT_COPY.eyebrow)}
           </span>
         </div>
 
         <div className="grid gap-4">
           <h1
             id="contact-title"
-            aria-label="Contact"
+            aria-label={t(CONTACT_COPY.title)}
             className="font-display text-fg pb-[0.16em]"
           >
             <GlyphLottery
-              text="Contact"
+              text={t(CONTACT_COPY.title)}
               color="#f4f4f5"
               accentColor="#f472b6"
               spinSpeed={16}
@@ -140,16 +181,15 @@ export function ContactPage() {
               lineHeight={1}
               align="left"
               className="max-w-full"
-              ariaLabel="Contact"
+              ariaLabel={t(CONTACT_COPY.title)}
             />
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            Have a project in mind or a question about Angular or NestJS? Pick
-            the channel that works best for you.
+            {t(CONTACT_COPY.description)}
           </p>
           <p className="flex items-center gap-1.5 text-sm text-fg-subtle">
             <MapPinIcon className="size-4 shrink-0" />
-            <span>Based in Colombia (UTC−5)</span>
+            <span>{t(CONTACT_COPY.location)}</span>
           </p>
         </div>
       </header>
@@ -173,7 +213,7 @@ export function ContactPage() {
                 aria-hidden="true"
                 className="size-1.5 shrink-0 rounded-[2px] bg-accent"
               />
-              Email is the fastest way to reach me
+              {t(CONTACT_COPY.emailLabel)}
             </p>
 
             <a
@@ -184,7 +224,7 @@ export function ContactPage() {
             </a>
 
             <p className="text-sm text-fg-subtle">
-              Opens your mail app with the subject “Hello Brallan”.
+              {t(CONTACT_COPY.mailtoHint)}
             </p>
           </div>
 
@@ -210,7 +250,7 @@ export function ContactPage() {
               className="w-full px-7 py-3.5 text-base font-semibold sm:w-auto"
             >
               <MailIcon className="size-5" />
-              Email me
+              {t(CONTACT_COPY.emailMe)}
             </StarBorder>
 
             <button
@@ -226,11 +266,13 @@ export function ContactPage() {
                 <CopyIcon className="size-4 shrink-0" />
               )}
               <span>
-                {copyState === 'copied'
-                  ? 'Copied'
-                  : copyState === 'failed'
-                    ? 'Copy failed'
-                    : 'Copy email'}
+                {t(
+                  copyState === 'copied'
+                    ? CONTACT_COPY.copied
+                    : copyState === 'failed'
+                      ? CONTACT_COPY.copyFailed
+                      : CONTACT_COPY.copyEmail,
+                )}
               </span>
             </button>
           </div>
@@ -247,22 +289,22 @@ export function ContactPage() {
             id="channels-title"
             className="font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
           >
-            Other channels
+            {t(CONTACT_COPY.otherChannels)}
           </h2>
           <span
             aria-hidden="true"
             className="flex shrink-0 items-center gap-2 pb-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-fg-subtle"
           >
-            external ↗
+            {t(CONTACT_COPY.external)}
           </span>
         </div>
 
         <ul
           role="list"
-          aria-label="Social channels"
+          aria-label={t(CONTACT_COPY.socialChannels)}
           className="mt-5 border-t border-line"
         >
-          {CONTACT_CHANNELS.map((channel, index) => (
+          {channels.map((channel, index) => (
             <li key={channel.name} className="border-b border-line">
               <a
                 href={channel.url}
@@ -302,7 +344,9 @@ export function ContactPage() {
                 </span>
 
                 <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">
+                  {t(CONTACT_COPY.opensNewTab)}
+                </span>
               </a>
             </li>
           ))}
@@ -315,7 +359,7 @@ export function ContactPage() {
           className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
         >
           <span aria-hidden="true">←</span>
-          Back to home
+          {t(CONTACT_COPY.backToHome)}
         </Link>
       </div>
     </section>

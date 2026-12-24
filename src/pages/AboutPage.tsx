@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
 import { ArrowUpRightIcon } from '../components/Icons';
+import { localized, useI18n, type Localized } from '../i18n';
 
 interface OnlineProfile {
   name: string;
-  purpose: string;
+  purpose: Localized<string>;
   url: string;
 }
 
@@ -27,20 +28,77 @@ const SKILLS = [
 const ONLINE_PROFILES: readonly OnlineProfile[] = [
   {
     name: 'GitHub',
-    purpose: 'Repositories, most starred first',
+    purpose: localized(
+      'Repositories, most starred first',
+      'Repositorios, primero los más destacados',
+    ),
     url: 'https://github.com/MrNizzy?tab=repositories&sort=stargazers',
   },
   {
     name: 'GitHub followers',
-    purpose: 'Follow me on GitHub',
+    purpose: localized('Follow me on GitHub', 'Seguime en GitHub'),
     url: 'https://github.com/MrNizzy?tab=followers',
   },
   {
     name: 'daily.dev',
-    purpose: 'My developer card',
+    purpose: localized('My developer card', 'Mi tarjeta de desarrollador'),
     url: 'https://app.daily.dev/mrnizzy',
   },
 ];
+
+const ABOUT_COPY = {
+  eyebrow: localized('03 / About', '03 / Sobre mí'),
+  title: localized('About', 'Sobre mí'),
+  tagline: localized(
+    'Systems engineer, digital creator, frontend developer and writer.',
+    'Ingeniero de sistemas, creador digital, desarrollador frontend y escritor.',
+  ),
+  artworkAlt: localized('MrNizzy illustration', 'Ilustración de MrNizzy'),
+  experienceHeading: localized(
+    'Professional experience',
+    'Experiencia profesional',
+  ),
+  experienceBody: localized(
+    'Fullstack developer with 3+ years of experience in Angular, NestJS and SQL databases. I led the migration of a system to a decoupled architecture, achieving a 50% improvement in performance and scalability. Passionate about innovation and agile development.',
+    'Desarrollador fullstack con más de 3 años de experiencia en Angular, NestJS y bases de datos SQL. Lideré la migración de un sistema a una arquitectura desacoplada, logrando una mejora del 50 % en rendimiento y escalabilidad. Apasionado por la innovación y el desarrollo ágil.',
+  ),
+  education: localized(
+    'Systems Engineering, Universidad del Valle (2017–2024) — degree thesis: migration and redesign of Invessoft to a decoupled architecture.',
+    'Ingeniería de Sistemas, Universidad del Valle (2017–2024) — trabajo de grado: migración y rediseño de Invessoft a una arquitectura desacoplada.',
+  ),
+  historyPrefix: localized(
+    'Read the full work history on the ',
+    'Lee la trayectoria laboral completa en la ',
+  ),
+  homePage: localized('home page', 'página de inicio'),
+  historyMiddle: localized(
+    ', or see what I have built in ',
+    ', o mira lo que he construido en ',
+  ),
+  projects: localized('Projects', 'Proyectos'),
+  skillsHeading: localized('Technical skills', 'Habilidades técnicas'),
+  skillsListAria: localized('Technical skills', 'Habilidades técnicas'),
+  skillsNotePrefix: localized(
+    'The complete list of tools is on the ',
+    'La lista completa de herramientas está en la ',
+  ),
+  passionsHeading: localized(
+    'Passions & hobbies',
+    'Pasiones y pasatiempos',
+  ),
+  passionsBody: localized(
+    'I am passionate about writing, watching anime and playing video games. I also enjoy building side projects, experimenting with game development and sharing what I learn.',
+    'Me apasiona escribir, ver anime y jugar videojuegos. También disfruto crear proyectos paralelos, experimentar con el desarrollo de videojuegos y compartir lo que aprendo.',
+  ),
+  onlineHeading: localized('Find me online', 'Dónde encontrarme'),
+  onlineListAria: localized('Online profiles', 'Perfiles en línea'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+  backToHome: localized('Back to home', 'Volver al inicio'),
+  contact: localized('Contact', 'Contacto'),
+};
 
 const INLINE_LINK_CLASS =
   'font-semibold text-accent underline-offset-4 hover:underline';
@@ -52,6 +110,8 @@ const SECTION_CLASS =
   'mt-10 grid gap-4 border-t border-line py-8 sm:mt-12 sm:py-10 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10';
 
 export function AboutPage() {
+  const { t } = useI18n();
+
   return (
     <section
       aria-labelledby="about-title"
@@ -65,7 +125,7 @@ export function AboutPage() {
             <span className="size-2 rounded-[2px] bg-accent/50" />
           </span>
           <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-            03 / About
+            {t(ABOUT_COPY.eyebrow)}
           </span>
         </div>
 
@@ -73,11 +133,11 @@ export function AboutPage() {
           <div className="grid min-w-0 gap-4">
             <h1
               id="about-title"
-              aria-label="About"
+              aria-label={t(ABOUT_COPY.title)}
               className="font-display text-fg pb-[0.16em]"
             >
               <GlyphLottery
-                text="About"
+                text={t(ABOUT_COPY.title)}
                 color="#f4f4f5"
                 accentColor="#f472b6"
                 spinSpeed={16}
@@ -90,17 +150,17 @@ export function AboutPage() {
                 flash={0.6}
                 trigger="mount"
                 clickToSpin
-                fontSize="clamp(3.4rem, 11vw, 8rem)"
+                fontSize="clamp(3rem, 10.5vw, 7.5rem)"
                 fontWeight={700}
                 letterSpacing="0.04em"
                 lineHeight={1}
                 align="left"
                 className="max-w-full"
-                ariaLabel="About"
+                ariaLabel={t(ABOUT_COPY.title)}
               />
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-              Systems engineer, digital creator, frontend developer and writer.
+              {t(ABOUT_COPY.tagline)}
             </p>
           </div>
 
@@ -117,7 +177,7 @@ export function AboutPage() {
               <div className="aspect-[4/5] overflow-hidden rounded-xl bg-canvas">
                 <img
                   src="/mrnizzy-card.webp"
-                  alt="MrNizzy illustration"
+                  alt={t(ABOUT_COPY.artworkAlt)}
                   className="size-full object-cover"
                   loading="eager"
                   decoding="async"
@@ -137,29 +197,24 @@ export function AboutPage() {
             aria-hidden="true"
             className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent"
           />
-          Professional experience
+          {t(ABOUT_COPY.experienceHeading)}
         </h2>
 
         <div className="grid min-w-0 gap-4">
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            Fullstack developer with 3+ years of experience in Angular, NestJS
-            and SQL databases. I led the migration of a system to a decoupled
-            architecture, achieving a 50% improvement in performance and
-            scalability. Passionate about innovation and agile development.
+            {t(ABOUT_COPY.experienceBody)}
           </p>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-subtle">
-            Systems Engineering, Universidad del Valle (2017–2024) — degree
-            thesis: migration and redesign of Invessoft to a decoupled
-            architecture.
+            {t(ABOUT_COPY.education)}
           </p>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-subtle">
-            Read the full work history on the{' '}
+            {t(ABOUT_COPY.historyPrefix)}
             <Link to="/" className={INLINE_LINK_CLASS}>
-              home page
+              {t(ABOUT_COPY.homePage)}
             </Link>
-            , or see what I have built in{' '}
+            {t(ABOUT_COPY.historyMiddle)}
             <Link to="/projects" className={INLINE_LINK_CLASS}>
-              Projects
+              {t(ABOUT_COPY.projects)}
             </Link>
             .
           </p>
@@ -175,13 +230,13 @@ export function AboutPage() {
             aria-hidden="true"
             className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent"
           />
-          Technical skills
+          {t(ABOUT_COPY.skillsHeading)}
         </h2>
 
         <div className="grid min-w-0 gap-4">
           <ul
             role="list"
-            aria-label="Technical skills"
+            aria-label={t(ABOUT_COPY.skillsListAria)}
             className="flex max-w-3xl flex-wrap gap-2"
           >
             {SKILLS.map((skill) => (
@@ -191,9 +246,9 @@ export function AboutPage() {
             ))}
           </ul>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-subtle">
-            The complete list of tools is on the{' '}
+            {t(ABOUT_COPY.skillsNotePrefix)}
             <Link to="/" className={INLINE_LINK_CLASS}>
-              home page
+              {t(ABOUT_COPY.homePage)}
             </Link>
             .
           </p>
@@ -209,13 +264,11 @@ export function AboutPage() {
             aria-hidden="true"
             className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent"
           />
-          Passions &amp; hobbies
+          {t(ABOUT_COPY.passionsHeading)}
         </h2>
 
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-          I am passionate about writing, watching anime and playing video
-          games. I also enjoy building side projects, experimenting with game
-          development and sharing what I learn.
+          {t(ABOUT_COPY.passionsBody)}
         </p>
       </section>
 
@@ -228,12 +281,12 @@ export function AboutPage() {
             aria-hidden="true"
             className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent"
           />
-          Find me online
+          {t(ABOUT_COPY.onlineHeading)}
         </h2>
 
         <ul
           role="list"
-          aria-label="Online profiles"
+          aria-label={t(ABOUT_COPY.onlineListAria)}
           className="min-w-0 border-t border-line"
         >
           {ONLINE_PROFILES.map((profile, index) => (
@@ -256,12 +309,14 @@ export function AboutPage() {
                     {profile.name}
                   </span>
                   <span className="text-sm text-fg-muted">
-                    {profile.purpose}
+                    {t(profile.purpose)}
                   </span>
                 </span>
 
                 <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">
+                  {t(ABOUT_COPY.opensNewTab)}
+                </span>
               </a>
             </li>
           ))}
@@ -274,13 +329,13 @@ export function AboutPage() {
           className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
         >
           <span aria-hidden="true">←</span>
-          Back to home
+          {t(ABOUT_COPY.backToHome)}
         </Link>
         <Link
           to="/contact"
           className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
         >
-          Contact
+          {t(ABOUT_COPY.contact)}
         </Link>
       </div>
     </section>

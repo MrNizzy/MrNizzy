@@ -5,6 +5,26 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { Link, useLocation } from 'react-router-dom';
+import { LanguageToggle, localized, useI18n } from '../../i18n';
+
+const SM_COPY = {
+  header: localized(
+    'Main navigation header',
+    'Encabezado de navegación principal',
+  ),
+  logoHome: localized('MrNizzy, home', 'MrNizzy, inicio'),
+  openMenu: localized('Open menu', 'Abrir menú'),
+  closeMenu: localized('Close menu', 'Cerrar menú'),
+  menu: localized('Menu', 'Menú'),
+  close: localized('Close', 'Cerrar'),
+  noItems: localized('No items', 'Sin elementos'),
+  socials: localized('Social links', 'Enlaces sociales'),
+  socialsTitle: localized('Socials', 'Redes sociales'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
 
 export interface StaggeredMenuItem {
   label: string;
@@ -77,11 +97,15 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { t } = useI18n();
+  const menuLabel = t(SM_COPY.menu);
+  const closeLabel = t(SM_COPY.close);
   const openRef = useRef(false);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
   const preLayersRef = useRef<HTMLDivElement | null>(null);
   const preLayerElsRef = useRef<HTMLElement[]>([]);
+  const headerActionsRef = useRef<HTMLDivElement | null>(null);
 
   const plusHRef = useRef<HTMLSpanElement | null>(null);
   const plusVRef = useRef<HTMLSpanElement | null>(null);
@@ -89,7 +113,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   const textInnerRef = useRef<HTMLSpanElement | null>(null);
   const textWrapRef = useRef<HTMLSpanElement | null>(null);
-  const [textLines, setTextLines] = useState<string[]>(['Menu', 'Close']);
+  const measureRef = useRef<HTMLSpanElement | null>(null);
+  const [textLines, setTextLines] = useState<string[]>(() => [
+    menuLabel,
+    closeLabel,
+  ]);
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -147,6 +175,31 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       itemEntranceTweenRef.current?.kill();
     };
   }, []);
+
+  useLayoutEffect(() => {
+    const measure = measureRef.current;
+    const wrap = textWrapRef.current;
+    if (!measure || !wrap) return;
+
+    const updateWidth = () => {
+      const width = Math.ceil(measure.getBoundingClientRect().width);
+      if (width > 0) wrap.style.setProperty('--sm-toggle-width', `${width}px`);
+    };
+
+    updateWidth();
+    if (typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(measure);
+    return () => observer.disconnect();
+  }, [menuLabel, closeLabel]);
+
+  useEffect(() => {
+    setTextLines(openRef.current ? [closeLabel] : [menuLabel, closeLabel]);
+    textCycleAnimRef.current?.kill();
+    textCycleAnimRef.current = null;
+    if (textInnerRef.current) gsap.set(textInnerRef.current, { yPercent: 0 });
+  }, [menuLabel, closeLabel]);
 
   useEffect(() => {
     const updateScrolled = () => {
@@ -404,20 +457,21 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     textCycleAnimRef.current?.kill();
     textCycleAnimRef.current = null;
 
+    const currentLabel = opening ? menuLabel : closeLabel;
+    const targetLabel = opening ? closeLabel : menuLabel;
+
     if (prefersReducedMotion()) {
-      setTextLines(opening ? ['Close'] : ['Menu']);
+      setTextLines([targetLabel]);
       gsap.set(inner, { yPercent: 0 });
       return;
     }
 
-    const currentLabel = opening ? 'Menu' : 'Close';
-    const targetLabel = opening ? 'Close' : 'Menu';
     const cycles = 3;
 
     const seq: string[] = [currentLabel];
     let last = currentLabel;
     for (let i = 0; i < cycles; i++) {
-      last = last === 'Menu' ? 'Close' : 'Menu';
+      last = last === menuLabel ? closeLabel : menuLabel;
       seq.push(last);
     }
     if (last !== targetLabel) seq.push(targetLabel);
@@ -434,7 +488,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       duration: 0.5 + lineCount * 0.07,
       ease: 'power4.out'
     });
-  }, []);
+  }, [menuLabel, closeLabel]);
 
   const toggleMenu = useCallback(() => {
     const target = !openRef.current;
@@ -498,12 +552,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     if (!closeOnClickAway || !open) return;
 
     const handleClickOutside = (event: Event) => {
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(event.target as Node) &&
-        toggleBtnRef.current &&
-        !toggleBtnRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node;
+      const insidePanel = panelRef.current?.contains(target) ?? false;
+      const insideActions = headerActionsRef.current?.contains(target) ?? false;
+
+      if (!insidePanel && !insideActions) {
         closeMenu();
       }
     };
@@ -557,12 +610,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
         <header
           className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between pointer-events-none z-20"
-          aria-label="Main navigation header"
+          aria-label={t(SM_COPY.header)}
         >
           <Link
             to="/"
             className="sm-logo inline-flex min-h-11 items-center gap-2.5 rounded-full pl-1 pr-3 select-none pointer-events-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sm-accent,#f472b6)]"
-            aria-label="MrNizzy, home"
+            aria-label={t(SM_COPY.logoHome)}
             onClick={handleNavigate}
           >
             <img
@@ -583,44 +636,59 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             ) : null}
           </Link>
 
-          <button
-            ref={toggleBtnRef}
-            className="sm-toggle relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[0.82rem] font-semibold tracking-[0.01em] leading-none text-[#f4f4f5] backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/[0.1] cursor-pointer overflow-visible pointer-events-auto focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--sm-accent,#f472b6)]"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="staggered-menu-panel"
-            onClick={toggleMenu}
-            type="button"
+          <div
+            ref={headerActionsRef}
+            className="sm-header-actions flex shrink-0 items-center gap-2 pointer-events-auto"
           >
-            <span
-              ref={textWrapRef}
-              className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap w-[var(--sm-toggle-width,auto)] min-w-[var(--sm-toggle-width,auto)]"
-              aria-hidden="true"
+            <LanguageToggle />
+            <button
+              ref={toggleBtnRef}
+              className="sm-toggle relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[0.82rem] font-semibold tracking-[0.01em] leading-none text-[#f4f4f5] backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/[0.1] cursor-pointer overflow-visible pointer-events-auto focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--sm-accent,#f472b6)]"
+              aria-label={open ? t(SM_COPY.closeMenu) : t(SM_COPY.openMenu)}
+              aria-expanded={open}
+              aria-controls="staggered-menu-panel"
+              onClick={toggleMenu}
+              type="button"
             >
-              <span ref={textInnerRef} className="sm-toggle-textInner flex flex-col leading-none">
-                {textLines.map((l, i) => (
-                  <span className="sm-toggle-line block h-[1em] leading-none" key={i}>
-                    {l}
-                  </span>
-                ))}
+              <span
+                ref={textWrapRef}
+                className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap w-[var(--sm-toggle-width,auto)] min-w-[var(--sm-toggle-width,auto)]"
+                aria-hidden="true"
+              >
+                <span ref={textInnerRef} className="sm-toggle-textInner flex flex-col leading-none">
+                  {textLines.map((l, i) => (
+                    <span className="sm-toggle-line block h-[1em] leading-none" key={i}>
+                      {l}
+                    </span>
+                  ))}
+                </span>
               </span>
-            </span>
 
-            <span
-              ref={iconRef}
-              className="sm-icon relative w-4 h-4 shrink-0 inline-flex items-center justify-center [will-change:transform]"
-              aria-hidden="true"
-            >
               <span
-                ref={plusHRef}
-                className="sm-icon-line absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]"
-              />
+                ref={measureRef}
+                className="sm-toggle-measure pointer-events-none invisible absolute top-0 left-0 flex w-max flex-col whitespace-nowrap"
+                aria-hidden="true"
+              >
+                <span>{menuLabel}</span>
+                <span>{closeLabel}</span>
+              </span>
+
               <span
-                ref={plusVRef}
-                className="sm-icon-line sm-icon-line-v absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]"
-              />
-            </span>
-          </button>
+                ref={iconRef}
+                className="sm-icon relative w-4 h-4 shrink-0 inline-flex items-center justify-center [will-change:transform]"
+                aria-hidden="true"
+              >
+                <span
+                  ref={plusHRef}
+                  className="sm-icon-line absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]"
+                />
+                <span
+                  ref={plusVRef}
+                  className="sm-icon-line sm-icon-line-v absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]"
+                />
+              </span>
+            </button>
+          </div>
         </header>
 
         <aside
@@ -641,7 +709,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                   const isActive = location.pathname === it.link;
 
                   return (
-                    <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
+                    <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.link}>
                       <Link
                         className="sm-panel-item relative font-semibold cursor-pointer leading-none uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline"
                         to={it.link}
@@ -662,7 +730,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 <li className="sm-panel-itemWrap relative overflow-hidden leading-none" aria-hidden="true">
                   <span className="sm-panel-item relative font-semibold cursor-pointer leading-none uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline">
                     <span className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
-                      No items
+                      {t(SM_COPY.noItems)}
                     </span>
                   </span>
                 </li>
@@ -670,14 +738,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             </ul>
 
             {displaySocials && socialItems && socialItems.length > 0 && (
-              <div className="sm-socials mt-auto pt-8 flex flex-col gap-3" aria-label="Social links">
-                <h3 className="sm-socials-title m-0 text-base font-medium">Socials</h3>
+              <div className="sm-socials mt-auto pt-8 flex flex-col gap-3" aria-label={t(SM_COPY.socials)}>
+                <h3 className="sm-socials-title m-0 text-base font-medium">{t(SM_COPY.socialsTitle)}</h3>
                 <ul
                   className="sm-socials-list list-none m-0 p-0 flex flex-row items-center gap-4 flex-wrap"
                   role="list"
                 >
-                  {socialItems.map((s, i) => (
-                    <li key={s.label + i} className="sm-socials-item">
+                  {socialItems.map((s) => (
+                    <li key={s.link} className="sm-socials-item">
                       <a
                         href={s.link}
                         target="_blank"
@@ -685,7 +753,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                         className="sm-socials-link text-[1.2rem] font-medium no-underline relative inline-block py-[2px] transition-[color,opacity] duration-300 ease-linear"
                       >
                         {s.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="sr-only">{t(SM_COPY.opensNewTab)}</span>
                       </a>
                     </li>
                   ))}
@@ -698,9 +766,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
       <style>{`
 .sm-scope .staggered-menu-wrapper { position: relative; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; background-color: transparent; border-bottom: 1px solid transparent; box-shadow: none; pointer-events: none; z-index: 20; transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, backdrop-filter 200ms ease, -webkit-backdrop-filter 200ms ease; }
+.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; background-color: transparent; border-bottom: 1px solid transparent; box-shadow: none; pointer-events: none; z-index: 20; transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, backdrop-filter 200ms ease, -webkit-backdrop-filter 200ms ease; }
+.sm-scope .sm-header-actions { display: flex; flex: none; align-items: center; gap: 0.5rem; pointer-events: auto; }
 @media (min-width: 640px) {
   .sm-scope .staggered-menu-header { padding: 1.1rem 2rem; }
+}
+@media (max-width: 420px) {
+  .sm-scope .staggered-menu-header { gap: 0.5rem; padding: 0.75rem 0.75rem; }
+  .sm-scope .sm-logo { gap: 0.5rem; padding-left: 0.25rem; padding-right: 0.25rem; }
+  .sm-scope .sm-logo-text { font-size: 0.98rem; }
+  .sm-scope .sm-header-actions { gap: 0.375rem; }
+  .sm-scope .sm-toggle { gap: 0.5rem; padding: 0.5rem 0.7rem; font-size: 0.78rem; }
 }
 .sm-scope .staggered-menu-wrapper[data-scrolled]:not([data-open]) .staggered-menu-header { background-color: rgba(10, 10, 15, 0.82); -webkit-backdrop-filter: blur(18px) saturate(1.35); backdrop-filter: blur(18px) saturate(1.35); border-bottom-color: rgba(255, 255, 255, 0.08); box-shadow: 0 12px 30px -24px rgba(0, 0, 0, 0.9); }
 .sm-scope .staggered-menu-wrapper[data-open] .staggered-menu-header { background-color: transparent; border-bottom-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -715,6 +791,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .staggered-menu-wrapper[data-open] .sm-toggle { border-color: rgba(255, 255, 255, 0.2); background-color: rgba(255, 255, 255, 0.08); }
 .sm-scope .sm-line:last-of-type { margin-top: 6px; }
 .sm-scope .sm-toggle-textWrap { position: relative; margin-right: 0.15em; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; width: var(--sm-toggle-width, auto); min-width: var(--sm-toggle-width, auto); }
+.sm-scope .sm-toggle-measure { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; width: max-content; visibility: hidden; pointer-events: none; white-space: nowrap; }
 .sm-scope .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
 .sm-scope .sm-toggle-line { display: block; height: 1em; line-height: 1; }
 .sm-scope .sm-icon { position: relative; width: 16px; height: 16px; flex: 0 0 16px; display: inline-flex; align-items: center; justify-content: center; will-change: transform; }

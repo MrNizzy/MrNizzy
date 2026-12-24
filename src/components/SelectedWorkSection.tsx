@@ -1,17 +1,34 @@
 import PixelCard from './reactbits/PixelCard';
 import { SELECTED_WORK } from '../data/home';
+import { localized, useI18n } from '../i18n';
 import { ArrowUpRightIcon } from './Icons';
 import { SectionHeading } from './SectionHeading';
 
+const WORK_COPY = {
+  index: localized('02 / Departures', '02 / Salidas'),
+  title: localized('Selected work', 'Proyectos destacados'),
+  description: localized(
+    "Projects I'm building, from a published Angular library to an Android app in private development.",
+    'Proyectos que estoy construyendo, desde una librería Angular publicada hasta una app Android en desarrollo privado.',
+  ),
+  privateBuild: localized('Android · private build', 'Android · versión privada'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
+
 export function SelectedWorkSection() {
+  const { t } = useI18n();
+
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-24">
       <div className="grid gap-8">
         <SectionHeading
           id="work-title"
-          index="02 / Departures"
-          title="Selected work"
-          description="Projects I'm building, from a published Angular library to an Android app in private development."
+          index={t(WORK_COPY.index)}
+          title={t(WORK_COPY.title)}
+          description={t(WORK_COPY.description)}
         />
 
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6" role="list">
@@ -56,7 +73,7 @@ export function SelectedWorkSection() {
                             aria-hidden="true"
                             className="size-1.5 rounded-[2px] bg-accent"
                           />
-                          In private development
+                          {t(project.status)}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
@@ -64,7 +81,7 @@ export function SelectedWorkSection() {
                             aria-hidden="true"
                             className="size-1.5 rounded-[2px] bg-iris"
                           />
-                          Open source
+                          {t(project.status)}
                         </span>
                       )}
                     </div>
@@ -79,7 +96,7 @@ export function SelectedWorkSection() {
                     </div>
 
                     <p className="text-[0.95rem] leading-relaxed text-fg-muted">
-                      {project.description}
+                      {t(project.description)}
                     </p>
 
                     {project.links.length > 0 ? (
@@ -92,9 +109,9 @@ export function SelectedWorkSection() {
                             rel="noopener noreferrer"
                             className="glass-control inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-white/10"
                           >
-                            {link.text}
+                            {t(link.text)}
                             <ArrowUpRightIcon className="size-4" />
-                            <span className="sr-only"> (opens in a new tab)</span>
+                            <span className="sr-only">{t(WORK_COPY.opensNewTab)}</span>
                           </a>
                         ))}
                       </div>
@@ -104,7 +121,7 @@ export function SelectedWorkSection() {
                           aria-hidden="true"
                           className="size-1.5 rounded-[2px] bg-iris"
                         />
-                        Android · private build
+                        {t(WORK_COPY.privateBuild)}
                       </div>
                     )}
                   </div>

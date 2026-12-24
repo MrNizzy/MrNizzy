@@ -1,9 +1,27 @@
 import StarBorder from './reactbits/StarBorder';
 import { SpotlightPanel } from './SpotlightPanel';
-import { CONTACT_CHANNELS, CONTACT_EMAIL } from '../data/home';
+import { CONTACT_EMAIL, getContactChannels } from '../data/home';
+import { localized, useI18n } from '../i18n';
 import { ArrowUpRightIcon, MailIcon } from './Icons';
 
+const CONNECT_COPY = {
+  eyebrow: localized('05 / Arrivals', '05 / Llegadas'),
+  title: localized('Connect', 'Conectemos'),
+  description: localized(
+    'Email is the fastest way to reach me. You can also find me on these platforms.',
+    'El correo es la forma más rápida de contactarme. También puedes encontrarme en estas plataformas.',
+  ),
+  emailMe: localized('Email me', 'Escríbeme'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
+
 export function ConnectSection() {
+  const { language, t } = useI18n();
+  const channels = getContactChannels(language);
+
   return (
     <section id="connect" aria-labelledby="connect-title" className="scroll-mt-24">
       <SpotlightPanel
@@ -30,18 +48,17 @@ export function ConnectSection() {
               <span className="size-2 rounded-[2px] bg-iris" />
             </span>
             <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-              05 / Arrivals
+              {t(CONNECT_COPY.eyebrow)}
             </span>
           </div>
           <h2
             id="connect-title"
             className="font-display text-4xl font-bold tracking-[-0.04em] text-fg sm:text-5xl"
           >
-            Connect
+            {t(CONNECT_COPY.title)}
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-fg-muted">
-            Email is the fastest way to reach me. You can also find me on these
-            platforms.
+            {t(CONNECT_COPY.description)}
           </p>
         </div>
 
@@ -67,7 +84,7 @@ export function ConnectSection() {
             className="w-full px-7 py-3.5 text-base font-semibold sm:w-auto"
           >
             <MailIcon className="size-5" />
-            Email me
+            {t(CONNECT_COPY.emailMe)}
           </StarBorder>
           <span className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-fg-subtle">
             {CONTACT_EMAIL}
@@ -75,7 +92,7 @@ export function ConnectSection() {
         </div>
 
         <ul role="list" className="grid gap-2 sm:grid-cols-2 sm:gap-3">
-          {CONTACT_CHANNELS.map((channel) => (
+          {channels.map((channel) => (
             <li key={channel.name}>
               <a
                 href={channel.url}
@@ -99,7 +116,7 @@ export function ConnectSection() {
                   </span>
                 </span>
                 <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-fg" />
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">{t(CONNECT_COPY.opensNewTab)}</span>
               </a>
             </li>
           ))}

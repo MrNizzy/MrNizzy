@@ -9,13 +9,64 @@ import {
 import { SpotlightPanel } from '../components/SpotlightPanel';
 import {
   RESOURCES,
+  RESOURCE_CATEGORY_LABELS,
+  RESOURCE_TYPE_LABELS,
   SORT_ORDERS,
+  SORT_ORDER_LABELS,
   sortResources,
   type Resource,
+  type ResourceCategory,
+  type ResourceType,
   type SortOrder,
 } from '../data/resources';
+import { localized, useI18n } from '../i18n';
 
-const ALL = 'All';
+const ALL = 'All' as const;
+
+type TypeFilter = typeof ALL | ResourceType;
+type CategoryFilter = typeof ALL | ResourceCategory;
+
+const RESOURCES_COPY = {
+  eyebrow: localized('04 / Resources', '04 / Recursos'),
+  title: localized('Resources', 'Recursos'),
+  description: localized(
+    'Tools, libraries and learning material worth bookmarking. Search by name or tag, or filter by type and category.',
+    'Herramientas, librerías y material de aprendizaje que vale la pena guardar. Busca por nombre o etiqueta, o filtra por tipo y categoría.',
+  ),
+  formLabel: localized('Filter resources', 'Filtrar recursos'),
+  searchLabel: localized('Search', 'Buscar'),
+  searchPlaceholder: localized(
+    'Name, description or tag',
+    'Nombre, descripción o etiqueta',
+  ),
+  clearSearch: localized('Clear search', 'Limpiar búsqueda'),
+  typeLabel: localized('Type', 'Tipo'),
+  categoryLabel: localized('Category', 'Categoría'),
+  sortLabel: localized('Sort', 'Ordenar'),
+  all: localized('All', 'Todos'),
+  showing: localized('Showing', 'Mostrando'),
+  of: localized('of', 'de'),
+  resourceSingular: localized('resource', 'recurso'),
+  resourcePlural: localized('resources', 'recursos'),
+  clearFilters: localized('Clear filters', 'Limpiar filtros'),
+  noMatches: localized(
+    'No resources match',
+    'No hay recursos que coincidan',
+  ),
+  emptyText: localized(
+    'Nothing fits the current search and filters. Try fewer filters or a different search term.',
+    'Nada coincide con la búsqueda y los filtros actuales. Prueba con menos filtros o con otro término de búsqueda.',
+  ),
+  visitWebsite: localized('Visit website', 'Visitar sitio web'),
+  repository: localized('Repository', 'Repositorio'),
+  tagsFor: localized('Tags for', 'Etiquetas de'),
+  more: localized('more', 'más'),
+  forItem: localized('for', 'para'),
+  opensNewTab: localized(
+    ' (opens in a new tab)',
+    ' (se abre en una pestaña nueva)',
+  ),
+};
 
 const TAG_CHIP_CLASS =
   'inline-flex rounded-full border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-fg-subtle';
@@ -33,11 +84,13 @@ function ResourceCard({
   resource: Resource;
   index: number;
 }) {
-  const tags = resource.tags ?? [];
+  const { t } = useI18n();
+  const tags = (resource.tags ?? []).map((tag) => t(tag));
   const visibleTags = tags.slice(0, 4);
   const hiddenTags = tags.slice(4);
   const indexLabel = String(index + 1).padStart(2, '0');
-  const metaLabel = `${resource.type} · ${resource.category}`;
+  const metaLabel = `${t(RESOURCE_TYPE_LABELS[resource.type])} · ${t(RESOURCE_CATEGORY_LABELS[resource.category])}`;
+  const description = t(resource.description);
 
   return (
     <li className="grid min-w-0">
@@ -77,15 +130,15 @@ function ResourceCard({
         </div>
 
         <p
-          title={resource.description}
+          title={description}
           className="line-clamp-3 min-h-[4.3rem] break-words text-sm leading-relaxed text-fg-muted"
         >
-          {resource.description}
+          {description}
         </p>
 
         <ul
           role="list"
-          aria-label={`Tags for ${resource.name}`}
+          aria-label={`${t(RESOURCES_COPY.tagsFor)} ${resource.name}`}
           className="flex min-h-[1.9rem] flex-wrap content-start gap-1.5 overflow-hidden"
         >
           {visibleTags.map((tag) => (
@@ -97,7 +150,7 @@ function ResourceCard({
             <li
               className={TAG_CHIP_CLASS}
               title={hiddenTags.join(', ')}
-              aria-label={`${hiddenTags.length} more: ${hiddenTags.join(', ')}`}
+              aria-label={`${hiddenTags.length} ${t(RESOURCES_COPY.more)}: ${hiddenTags.join(', ')}`}
             >
               +{hiddenTags.length}
             </li>
@@ -112,11 +165,12 @@ function ResourceCard({
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover"
             >
-              Visit website
+              {t(RESOURCES_COPY.visitWebsite)}
               <ArrowUpRightIcon className="size-4 shrink-0" />
               <span className="sr-only">
                 {' '}
-                for {resource.name} (opens in a new tab)
+                {t(RESOURCES_COPY.forItem)} {resource.name}
+                {t(RESOURCES_COPY.opensNewTab)}
               </span>
             </a>
           ) : null}
@@ -129,10 +183,11 @@ function ResourceCard({
               className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
             >
               <GithubIcon className="size-4 shrink-0" />
-              Repository
+              {t(RESOURCES_COPY.repository)}
               <span className="sr-only">
                 {' '}
-                for {resource.name} (opens in a new tab)
+                {t(RESOURCES_COPY.forItem)} {resource.name}
+                {t(RESOURCES_COPY.opensNewTab)}
               </span>
             </a>
           ) : null}
@@ -143,28 +198,47 @@ function ResourceCard({
 }
 
 export function ResourcesPage() {
+  const { language, t } = useI18n();
   const [search, setSearch] = useState('');
-  const [type, setType] = useState(ALL);
-  const [category, setCategory] = useState(ALL);
+  const [type, setType] = useState<TypeFilter>(ALL);
+  const [category, setCategory] = useState<CategoryFilter>(ALL);
   const [sort, setSort] = useState<SortOrder>('A–Z');
   const [focusSearchRequest, setFocusSearchRequest] = useState(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const types = useMemo(() => {
-    const set = new Set<string>();
+  const types = useMemo<TypeFilter[]>(() => {
+    const set = new Set<ResourceType>();
     for (const resource of RESOURCES) {
       if (resource.type) set.add(resource.type);
     }
-    return [ALL, ...Array.from(set).sort((a, b) => a.localeCompare(b))];
-  }, []);
+    const locale = language === 'es' ? 'es' : 'en';
+    return [
+      ALL,
+      ...Array.from(set).sort((a, b) =>
+        t(RESOURCE_TYPE_LABELS[a]).localeCompare(
+          t(RESOURCE_TYPE_LABELS[b]),
+          locale,
+        ),
+      ),
+    ];
+  }, [language, t]);
 
-  const categories = useMemo(() => {
-    const set = new Set<string>();
+  const categories = useMemo<CategoryFilter[]>(() => {
+    const set = new Set<ResourceCategory>();
     for (const resource of RESOURCES) {
       if (resource.category) set.add(resource.category);
     }
-    return [ALL, ...Array.from(set).sort((a, b) => a.localeCompare(b))];
-  }, []);
+    const locale = language === 'es' ? 'es' : 'en';
+    return [
+      ALL,
+      ...Array.from(set).sort((a, b) =>
+        t(RESOURCE_CATEGORY_LABELS[a]).localeCompare(
+          t(RESOURCE_CATEGORY_LABELS[b]),
+          locale,
+        ),
+      ),
+    ];
+  }, [language, t]);
 
   const filteredItems = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -172,26 +246,29 @@ export function ResourcesPage() {
       const matchesSearch =
         !query ||
         resource.name.toLowerCase().includes(query) ||
-        resource.description.toLowerCase().includes(query) ||
-        resource.tags?.some((tag) => tag.toLowerCase().includes(query));
+        t(resource.description).toLowerCase().includes(query) ||
+        (resource.tags ?? []).some((tag) =>
+          t(tag).toLowerCase().includes(query),
+        );
       const matchesType = type === ALL || resource.type === type;
       const matchesCategory = category === ALL || resource.category === category;
       return matchesSearch && matchesType && matchesCategory;
     });
-  }, [search, type, category]);
+  }, [search, type, category, t]);
 
   const sortedItems = useMemo(
     () => sortResources(filteredItems, sort),
-    [filteredItems, sort]
+    [filteredItems, sort],
   );
 
   const total = RESOURCES.length;
   const shown = filteredItems.length;
-  const noun = total === 1 ? 'resource' : 'resources';
+  const noun =
+    total === 1 ? t(RESOURCES_COPY.resourceSingular) : t(RESOURCES_COPY.resourcePlural);
   const resultsLabel =
     shown === total
-      ? `Showing ${total} ${noun}`
-      : `Showing ${shown} of ${total} ${noun}`;
+      ? `${t(RESOURCES_COPY.showing)} ${total} ${noun}`
+      : `${t(RESOURCES_COPY.showing)} ${shown} ${t(RESOURCES_COPY.of)} ${total} ${noun}`;
   const hasActiveFilters =
     search.trim() !== '' || type !== ALL || category !== ALL;
 
@@ -226,18 +303,18 @@ export function ResourcesPage() {
             <span className="size-2 rounded-[2px] bg-accent/50" />
           </span>
           <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-            04 / Resources
+            {t(RESOURCES_COPY.eyebrow)}
           </span>
         </div>
 
         <div className="grid gap-4">
           <h1
             id="resources-title"
-            aria-label="Resources"
+            aria-label={t(RESOURCES_COPY.title)}
             className="pb-[0.16em] font-display text-fg"
           >
             <GlyphLottery
-              text="Resources"
+              text={t(RESOURCES_COPY.title)}
               color="#f4f4f5"
               accentColor="#f472b6"
               spinSpeed={16}
@@ -256,12 +333,11 @@ export function ResourcesPage() {
               lineHeight={1}
               align="left"
               className="max-w-full"
-              ariaLabel="Resources"
+              ariaLabel={t(RESOURCES_COPY.title)}
             />
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            Tools, libraries and learning material worth bookmarking. Search by
-            name or tag, or filter by type and category.
+            {t(RESOURCES_COPY.description)}
           </p>
         </div>
       </header>
@@ -269,13 +345,13 @@ export function ResourcesPage() {
       <div className="mt-10 grid gap-3 sm:mt-12">
         <form
           role="search"
-          aria-label="Filter resources"
+          aria-label={t(RESOURCES_COPY.formLabel)}
           onSubmit={(event) => event.preventDefault()}
           className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_10rem_10rem_8.5rem] lg:items-end"
         >
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <label htmlFor="resources-search" className={FIELD_LABEL_CLASS}>
-              Search
+              {t(RESOURCES_COPY.searchLabel)}
             </label>
             <div className="relative">
               <input
@@ -284,7 +360,7 @@ export function ResourcesPage() {
                 type="search"
                 name="search"
                 autoComplete="off"
-                placeholder="Name, description or tag"
+                placeholder={t(RESOURCES_COPY.searchPlaceholder)}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 className={`${CONTROL_CLASS} search-input pr-11 placeholder:text-fg-subtle`}
@@ -292,7 +368,7 @@ export function ResourcesPage() {
               {search ? (
                 <button
                   type="button"
-                  aria-label="Clear search"
+                  aria-label={t(RESOURCES_COPY.clearSearch)}
                   onClick={clearSearch}
                   className="absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
@@ -304,19 +380,21 @@ export function ResourcesPage() {
 
           <div className="min-w-0">
             <label htmlFor="resources-type" className={FIELD_LABEL_CLASS}>
-              Type
+              {t(RESOURCES_COPY.typeLabel)}
             </label>
             <div className="relative">
               <select
                 id="resources-type"
                 name="type"
                 value={type}
-                onChange={(event) => setType(event.target.value)}
+                onChange={(event) => setType(event.target.value as TypeFilter)}
                 className={`${CONTROL_CLASS} select-dark cursor-pointer appearance-none pr-10`}
               >
                 {types.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {option === ALL
+                      ? t(RESOURCES_COPY.all)
+                      : t(RESOURCE_TYPE_LABELS[option])}
                   </option>
                 ))}
               </select>
@@ -328,19 +406,23 @@ export function ResourcesPage() {
 
           <div className="min-w-0">
             <label htmlFor="resources-category" className={FIELD_LABEL_CLASS}>
-              Category
+              {t(RESOURCES_COPY.categoryLabel)}
             </label>
             <div className="relative">
               <select
                 id="resources-category"
                 name="category"
                 value={category}
-                onChange={(event) => setCategory(event.target.value)}
+                onChange={(event) =>
+                  setCategory(event.target.value as CategoryFilter)
+                }
                 className={`${CONTROL_CLASS} select-dark cursor-pointer appearance-none pr-10`}
               >
                 {categories.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {option === ALL
+                      ? t(RESOURCES_COPY.all)
+                      : t(RESOURCE_CATEGORY_LABELS[option])}
                   </option>
                 ))}
               </select>
@@ -352,7 +434,7 @@ export function ResourcesPage() {
 
           <div className="min-w-0">
             <label htmlFor="resources-sort" className={FIELD_LABEL_CLASS}>
-              Sort
+              {t(RESOURCES_COPY.sortLabel)}
             </label>
             <div className="relative">
               <select
@@ -364,7 +446,7 @@ export function ResourcesPage() {
               >
                 {SORT_ORDERS.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {t(SORT_ORDER_LABELS[option])}
                   </option>
                 ))}
               </select>
@@ -390,7 +472,7 @@ export function ResourcesPage() {
               onClick={clearFilters}
               className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              Clear filters
+              {t(RESOURCES_COPY.clearFilters)}
               <span aria-hidden="true" className="leading-none">
                 ×
               </span>
@@ -417,11 +499,10 @@ export function ResourcesPage() {
           <SpotlightPanel className="grid justify-items-start gap-4 rounded-card p-6 sm:p-8">
             <div className="grid gap-2">
               <h2 className="font-display text-heading text-fg">
-                No resources match
+                {t(RESOURCES_COPY.noMatches)}
               </h2>
               <p className="max-w-prose text-pretty text-fg-muted">
-                Nothing fits the current search and filters. Try fewer filters
-                or a different search term.
+                {t(RESOURCES_COPY.emptyText)}
               </p>
             </div>
             <button
@@ -429,7 +510,7 @@ export function ResourcesPage() {
               onClick={clearFilters}
               className="glass-control inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              Clear filters
+              {t(RESOURCES_COPY.clearFilters)}
             </button>
           </SpotlightPanel>
         )}

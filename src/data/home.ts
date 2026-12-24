@@ -1,3 +1,10 @@
+import {
+  createTranslator,
+  localized,
+  type Language,
+  type Localized,
+} from '../i18n/types';
+
 export interface NavLink {
   label: string;
   href: `#${string}`;
@@ -5,28 +12,27 @@ export interface NavLink {
 
 export interface Metric {
   value: number;
-  suffix: string;
-  label: string;
+  suffix: Localized<string>;
+  label: Localized<string>;
 }
 
 export interface CareerRole {
   company: string;
-  position: string;
+  position: Localized<string>;
   start: string;
   end: string;
-  startLabel: string;
-  endLabel: string;
   months: number;
-  highlights: string[];
+  highlights: Localized<readonly string[]>;
   stack: string[];
 }
 
 export interface SelectedWorkItem {
   title: string;
-  description: string;
+  description: Localized<string>;
+  status: Localized<string>;
   stack: string[];
   links: {
-    text: string;
+    text: Localized<string>;
     url: string;
   }[];
 }
@@ -39,15 +45,16 @@ export interface Tool {
 }
 
 export interface ToolGroup {
-  label: string;
+  id: 'core' | 'toolbox';
+  label: Localized<string>;
   tools: Tool[];
 }
 
 export interface OffClockItem {
   icon: string;
-  text: string;
+  text: Localized<string>;
   link?: {
-    text: string;
+    text: Localized<string>;
     url: string;
   };
 }
@@ -57,6 +64,10 @@ export interface ContactChannel {
   url: string;
   purpose: string;
   icon: string;
+}
+
+export interface LocalizedContactChannel extends Omit<ContactChannel, 'purpose'> {
+  purpose: Localized<string>;
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
@@ -72,155 +83,254 @@ export interface MenuItem {
   link: string;
 }
 
+export interface LocalizedMenuItem {
+  label: Localized<string>;
+  ariaLabel: Localized<string>;
+  link: string;
+}
+
 export interface SocialItem {
   label: string;
   link: string;
 }
 
-export const MENU_ITEMS: readonly MenuItem[] = [
-  { label: 'Home', ariaLabel: 'Go to home', link: '/' },
-  { label: 'Projects', ariaLabel: 'Go to projects', link: '/projects' },
-  { label: 'About', ariaLabel: 'Go to about', link: '/about' },
-  { label: 'Resources', ariaLabel: 'Go to resources', link: '/resources' },
-  { label: 'Contact', ariaLabel: 'Go to contact', link: '/contact' },
+export const MENU_ITEMS: readonly LocalizedMenuItem[] = [
+  {
+    label: localized('Home', 'Inicio'),
+    ariaLabel: localized('Go to home', 'Ir al inicio'),
+    link: '/',
+  },
+  {
+    label: localized('Projects', 'Proyectos'),
+    ariaLabel: localized('Go to projects', 'Ir a proyectos'),
+    link: '/projects',
+  },
+  {
+    label: localized('About', 'Sobre mí'),
+    ariaLabel: localized('Go to about', 'Ir a Sobre mí'),
+    link: '/about',
+  },
+  {
+    label: localized('Resources', 'Recursos'),
+    ariaLabel: localized('Go to resources', 'Ir a recursos'),
+    link: '/resources',
+  },
+  {
+    label: localized('Contact', 'Contacto'),
+    ariaLabel: localized('Go to contact', 'Ir a contacto'),
+    link: '/contact',
+  },
 ];
+
+export function getMenuItems(language: Language): MenuItem[] {
+  const text = createTranslator(language);
+
+  return MENU_ITEMS.map((item) => ({
+    label: text(item.label),
+    ariaLabel: text(item.ariaLabel),
+    link: item.link,
+  }));
+}
 
 export const SOCIAL_ITEMS: readonly SocialItem[] = [
   { label: 'GitHub', link: 'https://github.com/MrNizzy' },
   { label: 'LinkedIn', link: 'https://www.linkedin.com/in/mrnizzy/' },
 ];
 
-export const ROLE_WORDS = [
-  'FULL-STACK DEVELOPER',
-  'ANGULAR + NESTJS',
-  'KOTLIN + COMPOSE',
-  'OFFLINE-FIRST',
-] as const;
+export const ROLE_WORDS: Localized<readonly string[]> = {
+  en: [
+    'FULL-STACK DEVELOPER',
+    'ANGULAR + NESTJS',
+    'KOTLIN + COMPOSE',
+    'OFFLINE-FIRST',
+  ],
+  es: [
+    'DESARROLLADOR FULL-STACK',
+    'ANGULAR + NESTJS',
+    'KOTLIN + COMPOSE',
+    'OFFLINE-FIRST',
+  ],
+};
 
-export const HERO = {
-  lead: 'Systems Engineer',
-  headline: 'building software end to end',
-  paragraph:
+export interface HeroContent {
+  lead: Localized<string>;
+  headline: Localized<string>;
+  paragraph: Localized<string>;
+  metrics: Metric[];
+}
+
+export const HERO: HeroContent = {
+  lead: localized('Systems Engineer', 'Ingeniero de Sistemas'),
+  headline: localized('building software end to end', 'construyendo software de punta a punta'),
+  paragraph: localized(
     'I ship production software end to end: Angular interfaces, NestJS APIs, PostgreSQL schemas and Kotlin/Compose Android apps. Led a legacy migration that cut load times by 50%.',
+    'Desarrollo software en producción de punta a punta: interfaces Angular, APIs NestJS, esquemas PostgreSQL y apps Android en Kotlin/Compose. Lideré una migración legacy que redujo los tiempos de carga en 50%.',
+  ),
   metrics: [
     {
       value: 3,
-      suffix: '+ yrs',
-      label: 'shipping production software',
+      suffix: localized('+ yrs', '+ años'),
+      label: localized(
+        'shipping production software',
+        'desarrollando software en producción',
+      ),
     },
     {
       value: -50,
-      suffix: '%',
-      label: 'load time after leading a legacy migration',
+      suffix: localized('%', '%'),
+      label: localized(
+        'load time after leading a legacy migration',
+        'tiempo de carga tras liderar una migración legacy',
+      ),
     },
     {
       value: 100,
-      suffix: 'k+',
-      label: 'icons rendered by my Angular npm library',
+      suffix: localized('k+', 'k+'),
+      label: localized(
+        'icons rendered by my Angular npm library',
+        'íconos renderizados por mi librería Angular en npm',
+      ),
     },
-  ] satisfies Metric[],
-} as const;
+  ],
+};
 
 export const CAREER_ROLES: readonly CareerRole[] = [
   {
     company: 'WittyPlus',
-    position: 'Software Developer',
+    position: localized('Software Developer', 'Desarrollador de Software'),
     start: '2025-07',
     end: '2026-12',
-    startLabel: 'July 2025',
-    endLabel: 'Dec 2026',
     months: 17,
-    highlights: [
-      'Built micro-frontend applications with Angular integrated with RESTful APIs.',
-      'Created a reusable UI component library with Angular and DaisyUI to improve consistency and delivery speed.',
-      'Contributed to Carpii, an AI-assisted furniture workspace (Next.js editor, chat and 3D viewer; TypeScript conversational agent).',
-      'Applied best practices and performance optimizations.',
-      'Collaborated in agile rituals (code reviews, sprint planning).',
-    ],
+    highlights: localized(
+      [
+        'Built micro-frontend applications with Angular integrated with RESTful APIs.',
+        'Created a reusable UI component library with Angular and DaisyUI to improve consistency and delivery speed.',
+        'Contributed to Carpii, an AI-assisted furniture workspace (Next.js editor, chat and 3D viewer; TypeScript conversational agent).',
+        'Applied best practices and performance optimizations.',
+        'Collaborated in agile rituals (code reviews, sprint planning).',
+      ],
+      [
+        'Desarrollé aplicaciones micro-frontend con Angular integradas con APIs RESTful.',
+        'Creé una librería reutilizable de componentes UI con Angular y DaisyUI para mejorar la consistencia y la velocidad de entrega.',
+        'Contribuí a Carpii, un espacio de trabajo de mobiliario asistido por IA (editor Next.js, chat y visor 3D; agente conversacional en TypeScript).',
+        'Apliqué buenas prácticas y optimizaciones de rendimiento.',
+        'Colaboré en rituales ágiles (revisiones de código, planificación de sprints).',
+      ],
+    ),
     stack: ['Angular', 'TypeScript', 'DaisyUI', 'REST APIs'],
   },
   {
     company: 'Independent',
-    position: 'Freelance Developer - Ionic (Angular) / NestJS',
+    position: localized(
+      'Freelance Developer - Ionic (Angular) / NestJS',
+      'Desarrollador freelance - Ionic (Angular) / NestJS',
+    ),
     start: '2024-08',
     end: '2025-07',
-    startLabel: 'Aug 2024',
-    endLabel: 'July 2025',
     months: 11,
-    highlights: [
-      'Created Caffy (Android, Ionic).',
-      'Applied architecture patterns to improve performance, network usage, and session security.',
-      'Designed branding and UI/UX (logos, themes).',
-    ],
+    highlights: localized(
+      [
+        'Created Caffy (Android, Ionic).',
+        'Applied architecture patterns to improve performance, network usage, and session security.',
+        'Designed branding and UI/UX (logos, themes).',
+      ],
+      [
+        'Creé Caffy (Android, Ionic).',
+        'Apliqué patrones de arquitectura para mejorar el rendimiento, el uso de red y la seguridad de sesión.',
+        'Diseñé la identidad de marca y la UI/UX (logos, temas).',
+      ],
+    ),
     stack: ['Ionic', 'Angular', 'NestJS', 'Android'],
   },
   {
     company: 'WebCloster S.A.S.',
-    position: 'Full-Stack Developer',
+    position: localized('Full-Stack Developer', 'Desarrollador Full-Stack'),
     start: '2023-03',
     end: '2024-08',
-    startLabel: 'March 2023',
-    endLabel: 'Aug 2024',
     months: 17,
-    highlights: [
-      'Led the migration of Invessoft to a decoupled architecture (Angular + NestJS), cutting load times ~50% and improving quality >40%.',
-      'Scaled permissions/roles and reduced technical debt >65%.',
-      'Led Frontend and improved UI/UX >40%.',
-      'Supported MySQL→PostgreSQL migration (normalization, schema design).',
-      'Provisioned VPS for deployment (domain, subdomains, Nginx, PM2).',
-      'Built a certificate generation API for research events.',
-    ],
+    highlights: localized(
+      [
+        'Led the migration of Invessoft to a decoupled architecture (Angular + NestJS), cutting load times ~50% and improving quality >40%.',
+        'Scaled permissions/roles and reduced technical debt >65%.',
+        'Led Frontend and improved UI/UX >40%.',
+        'Supported MySQL→PostgreSQL migration (normalization, schema design).',
+        'Provisioned VPS for deployment (domain, subdomains, Nginx, PM2).',
+        'Built a certificate generation API for research events.',
+      ],
+      [
+        'Lideré la migración de Invessoft a una arquitectura desacoplada (Angular + NestJS), reduciendo los tiempos de carga ~50% y mejorando la calidad >40%.',
+        'Escalé permisos/roles y reduje la deuda técnica >65%.',
+        'Lideré Frontend y mejoré la UI/UX >40%.',
+        'Apoyé la migración MySQL→PostgreSQL (normalización, diseño de esquemas).',
+        'Aprovisioné un VPS para despliegue (dominio, subdominios, Nginx, PM2).',
+        'Desarrollé una API de generación de certificados para eventos de investigación.',
+      ],
+    ),
     stack: ['Angular', 'NestJS', 'PostgreSQL', 'MySQL', 'Nginx', 'PM2'],
   },
   {
     company: 'Lt-Automation',
-    position: 'Freelance Developer',
+    position: localized('Freelance Developer', 'Desarrollador freelance'),
     start: '2020-04',
     end: '2020-06',
-    startLabel: 'April 2020',
-    endLabel: 'June 2020',
     months: 2,
-    highlights: [
-      'Built a new landing page, improving accessibility and UX by ~80% per client specs.',
-      'Modernized HTML5/CSS3, replacing deprecated elements (~35%).',
-      'Added responsive design for mobile, tablet, and desktop.',
-    ],
+    highlights: localized(
+      [
+        'Built a new landing page, improving accessibility and UX by ~80% per client specs.',
+        'Modernized HTML5/CSS3, replacing deprecated elements (~35%).',
+        'Added responsive design for mobile, tablet, and desktop.',
+      ],
+      [
+        'Desarrollé una nueva landing page, mejorando la accesibilidad y UX ~80% según los requisitos del cliente.',
+        'Modernicé HTML5/CSS3, reemplazando elementos obsoletos (~35%).',
+        'Agregué diseño responsive para móvil, tablet y escritorio.',
+      ],
+    ),
     stack: ['HTML5', 'CSS3'],
   },
 ];
 
-export const EDUCATION =
-  'Systems Engineering, Universidad del Valle (Sede Tuluá), 2017–2024. Degree thesis: migration and redesign of Invessoft to a decoupled architecture.';
+export const EDUCATION: Localized<string> = localized(
+  'Systems Engineering, Universidad del Valle (Sede Tuluá), 2017–2024. Degree thesis: migration and redesign of Invessoft to a decoupled architecture.',
+  'Ingeniería de Sistemas, Universidad del Valle (Sede Tuluá), 2017–2024. Trabajo de grado: migración y rediseño de Invessoft a una arquitectura desacoplada.',
+);
 
 export const SELECTED_WORK: readonly SelectedWorkItem[] = [
   {
     title: 'ngx-icons-extra',
+    status: localized('Open source', 'Código abierto'),
     stack: ['Angular', 'TypeScript', 'npm'],
-    description:
+    description: localized(
       'Open-source Angular library published on npm that renders 100,000+ Iconify icons with signals, standalone components and OnPush change detection.',
+      'Librería Angular open source publicada en npm que renderiza más de 100.000 íconos de Iconify con signals, componentes standalone y detección de cambios OnPush.',
+    ),
     links: [
       {
-        text: 'View on npm',
+        text: localized('View on npm', 'Ver en npm'),
         url: 'https://www.npmjs.com/package/ngx-icons-extra',
       },
       {
-        text: 'Browse icons',
+        text: localized('Browse icons', 'Ver íconos'),
         url: 'https://ngx-icons-extra.pages.dev/',
       },
     ],
   },
   {
     title: 'Sprintaria',
+    status: localized('In private development', 'En desarrollo privado'),
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'PMTiles'],
-    description:
+    description: localized(
       'Offline-first running and walking tracker with a foreground GPS service, offline city maps and GPX/Health Connect export. No accounts and no telemetry; currently in private development for Android.',
+      'App de running y caminatas offline-first con servicio GPS en primer plano, mapas de ciudades sin conexión y exportación a GPX/Health Connect. Sin cuentas ni telemetría; actualmente en desarrollo privado para Android.',
+    ),
     links: [],
   },
 ];
 
 export const TOOL_GROUPS: readonly ToolGroup[] = [
   {
-    label: 'Core stack',
+    id: 'core',
+    label: localized('Core stack', 'Stack principal'),
     tools: [
       {
         name: 'Angular',
@@ -291,7 +401,8 @@ export const TOOL_GROUPS: readonly ToolGroup[] = [
     ],
   },
   {
-    label: 'Also in the toolbox',
+    id: 'toolbox',
+    label: localized('Also in the toolbox', 'También en la caja de herramientas'),
     tools: [
       {
         name: 'HTML5',
@@ -475,55 +586,87 @@ export const TOOL_GROUPS: readonly ToolGroup[] = [
 export const OFF_CLOCK_ITEMS: readonly OffClockItem[] = [
   {
     icon: '/icons/Man Technologist Medium Skin Tone.png',
-    text: 'Building web products with Angular, NestJS and PostgreSQL',
+    text: localized(
+      'Building web products with Angular, NestJS and PostgreSQL',
+      'Construyendo productos web con Angular, NestJS y PostgreSQL',
+    ),
   },
   {
     icon: '/icons/Man Teacher Medium Skin Tone.png',
-    text: 'Currently building offline-first Android apps',
+    text: localized(
+      'Currently building offline-first Android apps',
+      'Actualmente construyo apps Android offline-first',
+    ),
     link: {
-      text: 'Kotlin + Compose',
+      text: localized('Kotlin + Compose', 'Kotlin + Compose'),
       url: 'https://developer.android.com/compose',
     },
   },
   {
     icon: '/icons/Beaming Face with Smiling Eyes.png',
-    text: 'Love innovation in technology',
+    text: localized(
+      'Love innovation in technology',
+      'Me encanta la innovación tecnológica',
+    ),
   },
   {
     icon: '/icons/Hundred Points.png',
-    text: 'Use electronic devices since I was a child',
+    text: localized(
+      'Use electronic devices since I was a child',
+      'Uso dispositivos electrónicos desde que era niño',
+    ),
   },
   {
     icon: '/icons/Face with Monocle.png',
-    text: 'This web is built with ❤️',
+    text: localized('This web is built with ❤️', 'Esta web está construida con ❤️'),
     link: {
-      text: 'Angular',
+      text: localized('Angular', 'Angular'),
       url: 'https://angular.dev',
     },
   },
   {
     icon: '/icons/Smiling Face with Heart-Eyes.png',
-    text: 'I like to write, watch anime and play video games',
+    text: localized(
+      'I like to write, watch anime and play video games',
+      'Me gusta escribir, ver anime y jugar videojuegos',
+    ),
   },
   {
     icon: '/icons/Smiling Face with Heart-Eyes.png',
-    text: 'Love the science and cats 😺',
+    text: localized('Love the science and cats 😺', 'Amo la ciencia y los gatos 😺'),
   },
 ];
 
 export const CONTACT_EMAIL = 'mr.nizzy@proton.me';
+export const CONTACT_EMAIL_SUBJECT = 'Hello Brallan';
 
-export const CONTACT_CHANNELS: readonly ContactChannel[] = [
+export const LOCALIZED_CONTACT_CHANNELS: readonly LocalizedContactChannel[] = [
   {
     name: 'LinkedIn',
     url: 'https://www.linkedin.com/in/mrnizzy/',
-    purpose: 'Experience and proposals',
+    purpose: localized('Experience and proposals', 'Experiencia y propuestas'),
     icon: '/icons/linkedin.svg',
   },
   {
     name: 'GitHub',
     url: 'https://github.com/MrNizzy',
-    purpose: 'Code and open source',
+    purpose: localized('Code and open source', 'Código y open source'),
     icon: '/icons/github.svg',
   },
 ];
+
+export function getContactChannels(language: Language): ContactChannel[] {
+  const text = createTranslator(language);
+
+  return LOCALIZED_CONTACT_CHANNELS.map((channel) => ({
+    ...channel,
+    purpose: text(channel.purpose),
+  }));
+}
+
+/**
+ * English-channel list kept for pages not localized yet (e.g. ContactPage).
+ * New localized pages should call getContactChannels(language).
+ */
+export const CONTACT_CHANNELS: readonly ContactChannel[] =
+  getContactChannels('en');

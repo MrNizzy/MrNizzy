@@ -109,20 +109,20 @@ export function NotFoundPage() {
 
         <div className="min-h-14 flex-1" />
 
-        <div className="grid max-w-3xl gap-5 border-t border-line pt-6 sm:pt-8">
-          <div className="grid max-w-3xl min-w-0 gap-4">
+        <div className="mx-auto grid w-full max-w-3xl justify-items-center gap-5 border-t border-line pt-6 text-center sm:pt-8">
+          <div className="grid max-w-2xl min-w-0 justify-items-center gap-4">
             <h1
               id="not-found-title"
               className="font-display text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em] text-fg"
             >
               {t(NOT_FOUND_COPY.title)}
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">
               {t(NOT_FOUND_COPY.description)}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-fill px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"

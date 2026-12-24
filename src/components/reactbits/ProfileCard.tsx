@@ -19,6 +19,7 @@ interface ProfileCardProps {
   status?: string;
   statusColor?: string;
   contactText?: string;
+  contactHref?: string;
   showUserInfo?: boolean;
   onContactClick?: () => void;
   theme?: Palette;
@@ -212,7 +213,7 @@ const HANDLE =
 const STATUS =
   "flex items-center gap-1.5 whitespace-nowrap text-[12.5px] leading-[1.25] text-[var(--pc-muted)] before:h-1.5 before:w-1.5 before:flex-none before:rounded-full before:bg-[var(--pc-status)] before:content-['']";
 const CONTACT =
-  'flex h-9 flex-none cursor-pointer items-center gap-1.5 rounded-[calc(var(--pc-radius)*0.75)] border-none px-3.5 font-[inherit] text-[13px] font-semibold text-[var(--pc-ink)] [background:var(--pc-tile)] [box-shadow:inset_0_0_0_1px_var(--pc-tile-edge),inset_0_1px_0_var(--pc-tile-highlight),var(--pc-tile-shadow)] transition-[filter,transform] duration-200 hover:[filter:var(--pc-hover)] active:scale-[0.96] active:duration-0 active:[filter:var(--pc-press)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)]';
+  'flex h-9 flex-none cursor-pointer items-center gap-1.5 rounded-[calc(var(--pc-radius)*0.75)] border-none px-3.5 font-[inherit] text-[13px] font-semibold no-underline text-[var(--pc-ink)] [background:var(--pc-tile)] [box-shadow:inset_0_0_0_1px_var(--pc-tile-edge),inset_0_1px_0_var(--pc-tile-highlight),var(--pc-tile-shadow)] transition-[filter,transform] duration-200 hover:[filter:var(--pc-hover)] active:scale-[0.96] active:duration-0 active:[filter:var(--pc-press)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pc-ink)]';
 const GLARE = `${LAYER} mix-blend-overlay`;
 const RIM = `${LAYER} [box-shadow:inset_0_0_0_1px_var(--pc-frame-edge),inset_0_1px_0_var(--pc-frame-highlight)]`;
 
@@ -237,6 +238,7 @@ const ProfileCard = ({
   status = 'Online',
   statusColor = '#22c55e',
   contactText = 'Contact',
+  contactHref,
   showUserInfo = true,
   onContactClick,
   theme = 'dark',
@@ -516,17 +518,28 @@ const ProfileCard = ({
               {handle && <span className={HANDLE}>@{handle}</span>}
               {status && <span className={STATUS}>{status}</span>}
             </div>
-            {contactText && (
-              <button
-                type="button"
-                className={CONTACT}
-                onClick={onContactClick}
-                aria-label={name ? `${contactText} ${name}` : contactText}
-              >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
-                {contactText}
-              </button>
-            )}
+            {contactText &&
+              (contactHref ? (
+                <a
+                  className={CONTACT}
+                  href={contactHref}
+                  onClick={onContactClick}
+                  aria-label={name ? `${contactText} ${name}` : contactText}
+                >
+                  <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
+                  {contactText}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className={CONTACT}
+                  onClick={onContactClick}
+                  aria-label={name ? `${contactText} ${name}` : contactText}
+                >
+                  <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
+                  {contactText}
+                </button>
+              ))}
           </div>
         )}
 

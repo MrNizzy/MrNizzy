@@ -157,9 +157,7 @@ export function HeroSection() {
                 status="Colombia"
                 statusColor="#f472b6"
                 contactText="Email me"
-                onContactClick={() => {
-                  window.location.href = 'mailto:mr.nizzy@proton.me';
-                }}
+                contactHref="mailto:mr.nizzy@proton.me"
                 theme="dark"
                 radius={24}
                 holo={0.7}

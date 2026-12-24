@@ -93,6 +93,17 @@
     backdrop-filter: blur(12px) saturate(125%);
   }
 
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .select-dark option {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+  }
+
   .hero-fallback {
     background-color: #0a0a0f;
     background-image:

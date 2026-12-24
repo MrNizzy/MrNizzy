@@ -117,11 +117,12 @@
     align-items: center;
     justify-content: center;
     width: 1ch;
-    overflow: hidden;
+    overflow: visible;
     border-radius: 0.12em;
   }
 
   .glyph-lottery__col.is-spinning {
+    overflow: hidden;
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 0%,

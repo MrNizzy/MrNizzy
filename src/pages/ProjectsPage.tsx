@@ -249,7 +249,11 @@ export function ProjectsPage() {
           </span>
         </div>
         <div className="grid gap-4">
-          <h1 id="projects-title" className="font-display text-fg" aria-label="Projects">
+          <h1
+            id="projects-title"
+            className="font-display text-fg pb-[0.16em]"
+            aria-label="Projects"
+          >
             <GlyphLottery
               text="Projects"
               color="#f4f4f5"

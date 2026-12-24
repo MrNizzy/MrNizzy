@@ -178,3 +178,54 @@
   align-content: safe center;
   padding-top: 6rem;
 }
+
+/*
+ * Custom scrollbars ("scroll area" look) adapted to the dark pixel-tide theme.
+ * Applies to the document and every internal scroll container (menu panel,
+ * overflow areas) on fine-pointer devices; touch devices keep native overlays.
+ */
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    *::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background-color: color-mix(in oklab, var(--color-accent) 58%, var(--color-surface));
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-accent);
+    }
+
+    *::-webkit-scrollbar-thumb:active {
+      background-color: var(--color-accent-fill);
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--color-accent) 62%, var(--color-surface)) transparent;
+    }
+  }
+}

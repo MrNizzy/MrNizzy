@@ -1,10 +1,263 @@
-import { PlaceholderPage } from './PlaceholderPage';
+import { useMemo, useState } from 'react';
+import { ArrowUpRightIcon, GithubIcon } from '../components/Icons';
+import { SpotlightPanel } from '../components/SpotlightPanel';
+import {
+  PROJECTS,
+  SCREENSHOT_SIZES,
+  screenshotSources,
+  type Project,
+} from '../data/projects';
+
+const GITHUB_HOSTS: ReadonlySet<string> = new Set([
+  'github.com',
+  'www.github.com',
+]);
+
+function isGithubUrl(url: string) {
+  try {
+    return GITHUB_HOSTS.has(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+function ProjectScreenshot({
+  project,
+  eager,
+}: {
+  project: Project;
+  eager: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  const sources = screenshotSources(project);
+  const imageClassName =
+    'size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]';
+
+  return (
+    <div className="group relative aspect-video overflow-hidden rounded-xl border border-line bg-canvas">
+      {failed ? (
+        <img
+          src={sources.src}
+          alt={`Screenshot of ${project.title}`}
+          width={1280}
+          height={720}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className={imageClassName}
+        />
+      ) : (
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={sources.srcset}
+            sizes={SCREENSHOT_SIZES}
+          />
+          <img
+            src={sources.src}
+            alt={`Screenshot of ${project.title}`}
+            width={1280}
+            height={720}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            onError={() => setFailed(true)}
+            className={imageClassName}
+          />
+        </picture>
+      )}
+    </div>
+  );
+}
+
+function ProjectCard({
+  project,
+  eager,
+}: {
+  project: Project;
+  eager: boolean;
+}) {
+  return (
+    <li className="grid">
+      <SpotlightPanel className="grid h-full min-w-0 grid-rows-[auto_auto_auto_1fr] content-start gap-4 rounded-card p-4 sm:p-5">
+        <div className="grid content-start gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            {project.icon ? (
+              <img
+                src={project.icon}
+                alt=""
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
+                className={`h-10 shrink-0 rounded-chip object-contain ${
+                  project.iconOnLight ? 'w-20 bg-white p-1' : 'w-10'
+                }`}
+              />
+            ) : null}
+            <h2 className="font-display text-heading font-bold break-words text-balance text-fg">
+              {project.title}
+            </h2>
+          </div>
+          {project.description ? (
+            <p className="text-pretty leading-relaxed text-fg-muted">
+              {project.description}
+            </p>
+          ) : null}
+        </div>
+
+        <ProjectScreenshot project={project} eager={eager} />
+
+        {project.tags?.length ? (
+          <ul role="list" className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="inline-flex rounded-full border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-fg-subtle"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div className="flex flex-wrap gap-2 self-end pt-1">
+          {project.links.map((link, linkIndex) => {
+            const isGithub = isGithubUrl(link.url);
+            const isPrimary = linkIndex === 0;
+
+            return (
+              <a
+                key={`${link.text}-${link.url}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  isPrimary
+                    ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
+                    : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10'
+                }
+              >
+                {isGithub ? <GithubIcon className="size-4 shrink-0" /> : null}
+                {link.text}
+                {!isGithub ? (
+                  <ArrowUpRightIcon className="size-4 shrink-0" />
+                ) : null}
+                <span className="sr-only">
+                  {' '}
+                  for {project.title} (opens in a new tab)
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </SpotlightPanel>
+    </li>
+  );
+}
 
 export function ProjectsPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    for (const project of PROJECTS) {
+      for (const category of project.categories ?? []) {
+        set.add(category);
+      }
+    }
+    return ['All', ...Array.from(set).sort()];
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === 'All') return PROJECTS;
+    return PROJECTS.filter((project) =>
+      (project.categories ?? []).includes(selectedCategory)
+    );
+  }, [selectedCategory]);
+
+  const count = filteredProjects.length;
+
   return (
-    <PlaceholderPage
-      title="Projects"
-      description="Case studies and side builds: ngx-icons-extra, Sprintaria and the offline Android utilities."
-    />
+    <section
+      aria-labelledby="projects-title"
+      className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8"
+    >
+      <header className="grid gap-5">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="flex items-center gap-1">
+            <span className="size-2 rounded-[2px] bg-accent" />
+            <span className="size-2 rounded-[2px] bg-iris" />
+            <span className="size-2 rounded-[2px] bg-accent/50" />
+          </span>
+          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
+            02 / Archive
+          </span>
+        </div>
+        <div className="grid gap-4">
+          <h1
+            id="projects-title"
+            className="max-w-[18ch] font-display text-[clamp(2.25rem,7.5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-balance text-fg"
+          >
+            Projects
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            Things I've built for clients, courses and fun.
+          </p>
+        </div>
+      </header>
+
+      <div className="mt-10 grid gap-3 sm:mt-12">
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="flex flex-wrap gap-2"
+        >
+          {categories.map((category) => {
+            const active = selectedCategory === category;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(category)}
+                className={`inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  active
+                    ? 'border-transparent bg-accent-fill text-white hover:bg-accent-fill-hover'
+                    : 'glass-control border-line text-fg-muted hover:border-line-strong hover:bg-white/5 hover:text-fg'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+        <p
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="text-sm text-fg-subtle"
+        >
+          Showing {count} {count === 1 ? 'project' : 'projects'}
+        </p>
+      </div>
+
+      <div className="mt-6">
+        {count > 0 ? (
+          <ul className="grid gap-4 md:grid-cols-2 md:gap-6" role="list">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                eager={index === 0}
+              />
+            ))}
+          </ul>
+        ) : (
+          <div className="glass-panel rounded-card p-6 sm:p-8">
+            <p className="text-fg-muted">No projects in this category yet.</p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

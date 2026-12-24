@@ -8,11 +8,14 @@
   --color-fg-subtle: #8e8e96;
   --color-accent: #f472b6;
   --color-accent-fill: #db2777;
+  --color-accent-fill-hover: #be185d;
   --color-iris: #7c3aed;
   --color-line: rgb(255 255 255 / 0.1);
   --color-line-strong: rgb(255 255 255 / 0.2);
   --font-display: "Bricolage Grotesque", "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --text-heading: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --text-heading--line-height: 1.25;
   --radius-card: 1.5rem;
   --radius-chip: 999px;
 }

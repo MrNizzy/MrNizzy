@@ -1,3 +1,4 @@
+import GlyphLottery from '../components/GlyphLottery';
 import { MailIcon } from '../components/Icons';
 import { CONTACT_EMAIL } from '../data/home';
 import { localized, useI18n, type Language, type Localized } from '../i18n';
@@ -93,20 +94,16 @@ const SPRINTARIA_PERMISSIONS: readonly PermissionItem[] = [
 
 const PRIVACY_COPY = {
   eyebrow: localized('06 / Privacy', '06 / Privacidad'),
-  title: localized(
-    'Privacy Policy — MrNizzy Android Apps',
-    'Política de Privacidad — Aplicaciones Android de MrNizzy',
-  ),
+  title: localized('Privacy', 'Privacidad'),
   updatedLabel: localized('Updated:', 'Actualizado el:'),
   readingTime: localized(
     'Reading time: 7 minutes',
     'Tiempo de lectura: 7 minutos',
   ),
   intro: localized(
-    'This policy describes how the four Android applications developed by MrNizzy (Brallan Hernandez) handle data: what information they handle, for what purpose, what permissions they request, and how you can exercise your rights. The applications are ',
-    'Esta política describe cómo las cuatro aplicaciones Android desarrolladas por MrNizzy (Brallan Hernandez) tratan los datos: qué información manejan, con qué finalidad, qué permisos solicitan y cómo puedes ejercer tus derechos. Las aplicaciones son ',
+    'How my Android apps handle your data: local storage, permissions and your rights.',
+    'Cómo tratan tus datos mis aplicaciones Android: almacenamiento local, permisos y tus derechos.',
   ),
-  and: localized('and', 'y'),
   appsTitle: localized('Apps covered', 'Aplicaciones cubiertas'),
   appsIntro: localized(
     'This policy applies to the following Android applications developed by MrNizzy (Brallan Hernandez), Colombia:',
@@ -405,10 +402,36 @@ export function PrivacyPage() {
         <div className="grid min-w-0 gap-4">
           <h1
             id="privacy-title"
-            className="font-display text-[clamp(2rem,5.6vw,3.9rem)] font-bold leading-[1.02] tracking-[-0.035em] text-balance text-fg"
+            className="font-display text-fg pb-[0.16em]"
+            aria-label={t(PRIVACY_COPY.title)}
           >
-            {t(PRIVACY_COPY.title)}
+            <GlyphLottery
+              text={t(PRIVACY_COPY.title)}
+              color="#f4f4f5"
+              accentColor="#f472b6"
+              spinSpeed={16}
+              duration={0.6}
+              stagger={0.055}
+              brake={0.55}
+              bounce={0.45}
+              blur={0.6}
+              fade={0.7}
+              flash={0.6}
+              trigger="mount"
+              clickToSpin
+              fontSize="clamp(2.6rem, 8.6vw, 6rem)"
+              fontWeight={700}
+              letterSpacing="0.04em"
+              lineHeight={1}
+              align="left"
+              className="max-w-full"
+              ariaLabel={t(PRIVACY_COPY.title)}
+            />
           </h1>
+
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            {t(PRIVACY_COPY.intro)}
+          </p>
 
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] tracking-[0.02em] text-fg-subtle sm:text-xs">
             <span>
@@ -421,23 +444,6 @@ export function PrivacyPage() {
               ·
             </span>
             <span>{t(PRIVACY_COPY.readingTime)}</span>
-          </p>
-
-          <p className="max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            {t(PRIVACY_COPY.intro)}
-            <strong className="font-semibold text-fg">Sprintaria</strong>,{' '}
-            <strong className="font-semibold text-fg">
-              Código de Policía Colombia
-            </strong>
-            ,{' '}
-            <strong className="font-semibold text-fg">
-              Código de Tránsito Colombia
-            </strong>{' '}
-            {t(PRIVACY_COPY.and)}{' '}
-            <strong className="font-semibold text-fg">
-              Calendario Festivo de Colombia
-            </strong>
-            .
           </p>
         </div>
       </header>

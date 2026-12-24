@@ -32,17 +32,23 @@ function ProfileBadge() {
       <SpotlightPanel className="rounded-2xl p-2.5" spotlightSize={220}>
         <picture>
           <source
-            srcSet="/profile-badge-480.jpg 480w, /profile-badge-960.jpg 960w"
+            type="image/avif"
+            srcSet="/mrnizzy-96.avif 96w, /mrnizzy-192.avif 192w, /mrnizzy-320.avif 320w, /mrnizzy-640.avif 640w"
+            sizes="(min-width: 40rem) 12rem, 10rem"
+          />
+          <source
+            type="image/webp"
+            srcSet="/mrnizzy-96.webp 96w, /mrnizzy-192.webp 192w, /mrnizzy-320.webp 320w, /mrnizzy-640.webp 640w"
             sizes="(min-width: 40rem) 12rem, 10rem"
           />
           <img
-            src="/profile-badge-480.jpg"
-            alt="Brallan Hernandez (MrNizzy)"
-            width={960}
-            height={1280}
+            src="/mrnizzy-640.webp"
+            alt="MrNizzy"
+            width={640}
+            height={640}
             loading="lazy"
             decoding="async"
-            className="aspect-[3/4] w-40 rounded-2xl object-cover sm:w-48"
+            className="aspect-square w-40 rounded-2xl bg-white object-contain p-1 sm:w-48"
           />
         </picture>
       </SpotlightPanel>
@@ -219,10 +225,10 @@ export function HeroSection() {
                   className="pointer-events-none absolute top-1/2 -left-2.5 z-10 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
                 />
                 <Lanyard
-                  frontImage="/profile-badge-960.jpg"
+                  frontImage="/mrnizzy-640.webp"
                   orientation="portrait"
-                  imageFit="cover"
-                  cardColor="#171722"
+                  imageFit="contain"
+                  cardColor="#ffffff"
                   finish="glossy"
                   cornerRadius={0.28}
                   size={0.95}
@@ -251,7 +257,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/40 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            GitHub
+            MrNizzy on GitHub
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>

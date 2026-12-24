@@ -66,6 +66,31 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: 'Connect', href: '#connect' },
 ];
 
+export interface MenuItem {
+  label: string;
+  ariaLabel: string;
+  link: string;
+}
+
+export interface SocialItem {
+  label: string;
+  link: string;
+}
+
+export const MENU_ITEMS: readonly MenuItem[] = [
+  { label: 'Home', ariaLabel: 'Go to home', link: '/' },
+  { label: 'Projects', ariaLabel: 'Go to projects', link: '/projects' },
+  { label: 'About', ariaLabel: 'Go to about', link: '/about' },
+  { label: 'Resources', ariaLabel: 'Go to resources', link: '/resources' },
+  { label: 'Contact', ariaLabel: 'Go to contact', link: '/contact' },
+];
+
+export const SOCIAL_ITEMS: readonly SocialItem[] = [
+  { label: 'GitHub', link: 'https://github.com/MrNizzy' },
+  { label: 'LinkedIn', link: 'https://www.linkedin.com/in/mrnizzy/' },
+  { label: 'YouTube', link: 'https://www.youtube.com/@MrNizzy' },
+];
+
 export const ROLE_WORDS = [
   'FULL-STACK DEVELOPER',
   'ANGULAR + NESTJS',

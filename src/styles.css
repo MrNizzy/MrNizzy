@@ -154,3 +154,13 @@
     height: 1em;
   }
 }
+
+/* StaggeredMenu is a fixed transparent overlay; clear it instead of reserving sticky header flow. */
+#hero {
+  min-height: 100svh;
+}
+
+#hero > div:last-child {
+  align-content: safe center;
+  padding-top: 6rem;
+}

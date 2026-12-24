@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AmbientBackground } from './components/AmbientBackground';
+import { BackToTopButton } from './components/BackToTopButton';
 import StaggeredMenu from './components/reactbits/StaggeredMenu';
 import { SOCIAL_ITEMS, getMenuItems } from './data/home';
 import { localized, useI18n } from './i18n';
@@ -108,6 +109,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <BackToTopButton />
     </div>
   );
 }

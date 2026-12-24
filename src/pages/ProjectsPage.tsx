@@ -30,12 +30,13 @@ function ProjectScreenshot({
 }) {
   const [failed, setFailed] = useState(false);
   const sources = screenshotSources(project);
-  const imageClassName =
-    'size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]';
+  const hasHover = Boolean(project.hoverImage);
+  const objectPosition = hasHover ? 'object-center' : 'object-top';
+  const imageClassName = `size-full object-cover ${objectPosition} motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]`;
 
   return (
     <div className="group relative aspect-video overflow-hidden rounded-xl border border-line bg-canvas">
-      {failed ? (
+      {failed || !sources.srcset ? (
         <img
           src={sources.src}
           alt={`Screenshot of ${project.title}`}
@@ -64,6 +65,19 @@ function ProjectScreenshot({
           />
         </picture>
       )}
+
+      {project.hoverImage ? (
+        <img
+          src={project.hoverImage}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1440}
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 size-full translate-y-2 scale-[0.97] object-cover object-center opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100"
+        />
+      ) : null}
     </div>
   );
 }

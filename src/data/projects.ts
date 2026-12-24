@@ -11,6 +11,12 @@ export interface Project {
    */
   images: [string, ...string[]];
   /**
+   * Optional alternate banner shown on hover/focus (e.g. a perspective mockup).
+   * When present, `images[0]` is served directly as the base image without
+   * derived WebP renditions.
+   */
+  hoverImage?: string;
+  /**
    * Widths of the WebP renditions generated next to `images[0]`. Set it only
    * when the original is narrower than the defaults (`SCREENSHOT_WIDTHS`).
    */
@@ -47,9 +53,12 @@ export interface ScreenshotSources {
 
 /** Derives the WebP renditions of a project's first screenshot from its path. */
 export function screenshotSources(
-  project: Pick<Project, 'images' | 'screenshotWidths'>
+  project: Pick<Project, 'images' | 'screenshotWidths' | 'hoverImage'>
 ): ScreenshotSources {
   const src = project.images[0];
+  if (project.hoverImage || /\.webp$/i.test(src)) {
+    return { src, srcset: '' };
+  }
   const base = src.replace(/\.[^./]+$/, '');
   const widths = [...(project.screenshotWidths ?? SCREENSHOT_WIDTHS)].sort(
     (a, b) => a - b
@@ -100,7 +109,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Invessoft',
-    images: ['/screenshots/invessoft.png', '/screenshots/invessoft_2.png'],
+    images: ['/screenshots/invessoft-banner.webp'],
+    hoverImage: '/screenshots/invessoft-banner-hover.webp',
     icon: 'https://invessoft.app/assets/logo/LogoIconBlue.svg',
     categories: ['Company', 'Web'],
     tags: ['Architecture', 'Performance', 'UI/UX'],

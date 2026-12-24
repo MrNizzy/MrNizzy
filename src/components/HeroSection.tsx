@@ -1,65 +1,14 @@
-import { lazy, Suspense } from 'react';
 import Counter from './reactbits/Counter';
 import Dither from './reactbits/Dither';
+import ProfileCard from './reactbits/ProfileCard';
 import SplitFlapText from './reactbits/SplitFlapText';
 import { SpotlightPanel } from './SpotlightPanel';
 import { HERO, ROLE_WORDS } from '../data/home';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { ArrowDownIcon } from './Icons';
 
-const Lanyard = lazy(() => import('./reactbits/Lanyard'));
-
-function ProfileBadge() {
-  return (
-    <div className="relative w-fit p-3">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0.5 left-0.5 size-2.5 rounded-[2px] bg-accent"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0.5 right-0.5 size-2.5 rounded-[2px] bg-iris"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 left-1.5 size-2.5 rounded-[2px] bg-iris"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-1.5 bottom-1.5 size-2.5 rounded-[2px] bg-accent"
-      />
-      <SpotlightPanel className="rounded-2xl p-2.5" spotlightSize={220}>
-        <picture>
-          <source
-            type="image/avif"
-            srcSet="/mrnizzy-96.avif 96w, /mrnizzy-192.avif 192w, /mrnizzy-320.avif 320w, /mrnizzy-640.avif 640w"
-            sizes="(min-width: 40rem) 12rem, 10rem"
-          />
-          <source
-            type="image/webp"
-            srcSet="/mrnizzy-96.webp 96w, /mrnizzy-192.webp 192w, /mrnizzy-320.webp 320w, /mrnizzy-640.webp 640w"
-            sizes="(min-width: 40rem) 12rem, 10rem"
-          />
-          <img
-            src="/mrnizzy-640.webp"
-            alt="MrNizzy"
-            width={640}
-            height={640}
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-40 rounded-2xl bg-white object-contain p-1 sm:w-48"
-          />
-        </picture>
-      </SpotlightPanel>
-    </div>
-  );
-}
-
 export function HeroSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
-  const showLanyard = isDesktop && !prefersReducedMotion;
 
   return (
     <section
@@ -205,51 +154,48 @@ export function HeroSection() {
         </div>
 
         <div className="flex w-full flex-col items-center gap-4">
-          {showLanyard ? (
-            <Suspense fallback={<ProfileBadge />}>
-              <div className="relative h-[30rem] w-full max-w-[20rem] lg:h-[34rem]">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-1 -left-1 z-10 size-2.5 rounded-[2px] bg-accent"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-1 -right-1 z-10 size-2.5 rounded-[2px] bg-iris"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 bottom-8 z-10 size-2.5 rounded-[2px] bg-accent"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 -left-2.5 z-10 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
-                />
-                <Lanyard
-                  frontImage="/mrnizzy-640.webp"
-                  orientation="portrait"
-                  imageFit="contain"
-                  cardColor="#ffffff"
-                  finish="glossy"
-                  cornerRadius={0.28}
-                  size={0.95}
-                  anchor="center"
-                  strapLength={0.55}
-                  strapColor="#111118"
-                  strapWidth={0.6}
-                  metal="silver"
-                  interactive
-                  intro
-                  breeze={0.35}
-                  gravity={1}
-                  damping={0.55}
-                  elasticity={0.5}
-                  className="h-full w-full"
-                />
-              </div>
-            </Suspense>
-          ) : (
-            <ProfileBadge />
-          )}
+          <div className="flex w-full justify-center lg:justify-end">
+            <div className="relative w-full max-w-[21rem]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2 -left-2 z-10 size-2.5 rounded-[2px] bg-accent"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2 -right-2 z-10 size-2.5 rounded-[2px] bg-iris"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-2 bottom-8 z-10 size-2.5 rounded-[2px] bg-accent"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 -left-3 z-10 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
+              />
+              <ProfileCard
+                avatarUrl="/profile-badge-960.jpg"
+                miniAvatarUrl="/mrnizzy-96.webp"
+                name="Brallan Hernandez"
+                title="Systems Engineer · Full-Stack Developer"
+                handle="mr.nizzy"
+                status="Colombia"
+                statusColor="#f472b6"
+                contactText="Email me"
+                onContactClick={() => {
+                  window.location.href = 'mailto:mr.nizzy@proton.me';
+                }}
+                theme="dark"
+                radius={24}
+                holo={0.7}
+                glare={0.5}
+                parallax={10}
+                enableTilt
+                tiltStrength={10}
+                enableMobileTilt={false}
+                intro={!prefersReducedMotion}
+              />
+            </div>
+          </div>
 
           <a
             href="https://github.com/MrNizzy"

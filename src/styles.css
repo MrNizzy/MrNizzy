@@ -156,6 +156,23 @@
     width: 0.55ch;
     height: 1em;
   }
+
+  .project-deck-scrim {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-canvas) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-canvas) 82%, transparent) 44%,
+      transparent 100%
+    );
+  }
+
+  .project-deck-topfade {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-canvas) 42%, transparent) 0%,
+      transparent 100%
+    );
+  }
 }
 
 /* StaggeredMenu is a fixed transparent overlay; clear it instead of reserving sticky header flow. */

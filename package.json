@@ -1,48 +1,28 @@
 {
   "name": "mrnizzy",
   "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "lint": "ng lint"
-  },
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "@angular/cdk": "^22.3.3",
-    "@angular/common": "^22.3.3",
-    "@angular/compiler": "^22.3.3",
-    "@angular/core": "^22.3.3",
-    "@angular/forms": "^22.3.3",
-    "@angular/platform-browser": "^22.3.3",
-    "@angular/router": "^22.3.3",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/three": "^0.187.0",
-    "postcss": "^8.5.35",
-    "rxjs": "~7.8.2",
-    "tailwindcss": "^4.3.5",
-    "three": "^0.187.0",
-    "tslib": "^2.9.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@angular-eslint/builder": "22.8.0",
-    "@angular/build": "^22.3.1",
-    "@angular/cli": "^22.3.1",
-    "@angular/compiler-cli": "^22.3.3",
-    "@eslint/js": "10.0.1",
-    "@vitest/browser-playwright": "^5.1.2",
-    "angular-eslint": "22.8.0",
-    "eslint": "^10.17.0",
-    "playwright": "^1.66.0",
-    "postcss": "^8.5.35",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2"
-  },
-  "engines": {
-    "node": "^22.22.3 || ^24.15.0 || >=26"
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
   }
 }

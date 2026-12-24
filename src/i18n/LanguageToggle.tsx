@@ -12,7 +12,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label={t(TOGGLE_LABELS.group)}
-      className="glass-control pointer-events-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/15 p-0.5"
+      className="pointer-events-auto inline-flex h-11 shrink-0 items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md"
     >
       {LANGUAGES.map((code: Language) => {
         const active = language === code;
@@ -25,9 +25,9 @@ export function LanguageToggle() {
             aria-pressed={active}
             onClick={() => setLanguage(code)}
             className={[
-              'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full px-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+              'inline-flex h-full min-w-[2.55rem] cursor-pointer items-center justify-center px-2.5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
               active
-                ? 'bg-accent-fill text-white shadow-[inset_0_1px_0_rgb(255_255_255_/_0.22)]'
+                ? 'bg-accent-fill text-white'
                 : 'text-fg-subtle hover:bg-white/10 hover:text-fg',
             ].join(' ')}
           >

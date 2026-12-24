@@ -19,54 +19,6 @@ const LAST_UPDATED_FORMATS: Record<Language, Intl.DateTimeFormat> = {
 };
 const MAILTO_HREF = `mailto:${CONTACT_EMAIL}`;
 
-const TOC_SECTIONS = [
-  {
-    id: 'apps',
-    index: '01',
-    label: localized('Apps covered', 'Aplicaciones cubiertas'),
-  },
-  {
-    id: 'datos',
-    index: '02',
-    label: localized(
-      'What data we process and why',
-      'Qué datos tratamos y para qué',
-    ),
-  },
-  {
-    id: 'permisos',
-    index: '03',
-    label: localized(
-      'Permissions and features by app',
-      'Permisos y funciones por aplicación',
-    ),
-  },
-  {
-    id: 'terceros',
-    index: '04',
-    label: localized(
-      'Network, third parties and platform services',
-      'Red, terceros y servicios de plataforma',
-    ),
-  },
-  {
-    id: 'seguridad',
-    index: '05',
-    label: localized(
-      'Retention, deletion and security',
-      'Conservación, eliminación y seguridad',
-    ),
-  },
-  {
-    id: 'derechos',
-    index: '06',
-    label: localized(
-      'Your rights and contact (Law 1581 of 2012)',
-      'Tus derechos y contacto (Ley 1581 de 2012)',
-    ),
-  },
-] as const;
-
 interface PermissionItem {
   label?: Localized<string>;
   text: Localized<string>;
@@ -155,11 +107,6 @@ const PRIVACY_COPY = {
     'Esta política describe cómo las cuatro aplicaciones Android desarrolladas por MrNizzy (Brallan Hernandez) tratan los datos: qué información manejan, con qué finalidad, qué permisos solicitan y cómo puedes ejercer tus derechos. Las aplicaciones son ',
   ),
   and: localized('and', 'y'),
-  policyContentsAria: localized(
-    'Contents of the policy',
-    'Contenido de la política',
-  ),
-  contents: localized('Contents', 'Contenido'),
   appsTitle: localized('Apps covered', 'Aplicaciones cubiertas'),
   appsIntro: localized(
     'This policy applies to the following Android applications developed by MrNizzy (Brallan Hernandez), Colombia:',
@@ -389,25 +336,47 @@ const PRIVACY_COPY = {
 };
 
 const PARAGRAPH_CLASS =
-  'max-w-2xl text-base leading-relaxed text-fg-muted';
+  'max-w-3xl text-base leading-relaxed text-fg-muted';
 
 const LIST_CLASS =
-  'grid max-w-2xl list-disc gap-2 pl-5 text-base leading-relaxed marker:text-accent';
+  'grid max-w-3xl list-disc gap-2 pl-5 text-base leading-relaxed marker:text-accent';
 
 const SUBHEADING_CLASS =
   'font-display text-lg font-semibold text-fg sm:text-xl';
 
-const SECTION_HEADER_CLASS =
-  'flex items-baseline gap-3 sm:gap-4';
-
 const SECTION_CLASS =
-  'scroll-mt-28 border-t border-line pt-7 sm:pt-9';
+  'scroll-mt-28 grid gap-4 border-t border-line py-8 sm:py-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10';
 
 const APP_CARD_CLASS =
   'min-w-0 border-l-2 border-line pl-4 sm:pl-5';
 
-const CARD_CLASS =
-  'grid min-w-0 gap-4 rounded-xl border border-line bg-surface/30 p-5';
+function SectionHeading({
+  id,
+  index,
+  label,
+}: {
+  id: string;
+  index: string;
+  label: string;
+}) {
+  return (
+    <h2
+      id={`${id}-title`}
+      className="flex items-start gap-2 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent"
+    >
+      <span
+        aria-hidden="true"
+        className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent"
+      />
+      <span className="min-w-0 break-words">
+        <span aria-hidden="true" className="mr-1.5 tabular-nums">
+          {index}
+        </span>
+        {label}
+      </span>
+    </h2>
+  );
+}
 
 export function PrivacyPage() {
   const { language, t } = useI18n();
@@ -473,432 +442,339 @@ export function PrivacyPage() {
         </div>
       </header>
 
-      <div className="mt-10 grid min-w-0 gap-8 border-t border-line pt-8 md:mt-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-        <nav
-          aria-label={t(PRIVACY_COPY.policyContentsAria)}
-          className="min-w-0 lg:sticky lg:top-28 lg:self-start"
+      <div className="mt-10 grid min-w-0 sm:mt-12">
+        <section
+          id="apps"
+          aria-labelledby="apps-title"
+          className={SECTION_CLASS}
         >
-          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-fg-subtle">
-            {t(PRIVACY_COPY.contents)}
-          </p>
-          <ol
-            role="list"
-            className="mt-3 grid gap-1 border-t border-line pt-3 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-1"
-          >
-            {TOC_SECTIONS.map((section) => (
-              <li
-                key={section.id}
-                className="min-w-0 border-b border-line/70 last:border-b-0 sm:border-b-0 lg:border-b-0"
-              >
-                <a
-                  href={`#${section.id}`}
-                  className="group flex min-h-11 items-center gap-2.5 rounded-lg px-1 py-2 text-sm leading-snug text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 font-mono text-[0.65rem] font-semibold tabular-nums text-accent"
-                  >
-                    {section.index}
-                  </span>
-                  <span className="min-w-0 break-words group-hover:text-accent">
-                    {t(section.label)}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="grid min-w-0 gap-10 sm:gap-12">
-          <section
+          <SectionHeading
             id="apps"
-            aria-labelledby="apps-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                01
-              </span>
-              <h2
-                id="apps-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.appsTitle)}
-              </h2>
-            </div>
+            index="01"
+            label={t(PRIVACY_COPY.appsTitle)}
+          />
 
-            <div className="mt-5 grid gap-5">
-              <p className={PARAGRAPH_CLASS}>
-                {t(PRIVACY_COPY.appsIntro)}
-              </p>
+          <div className="grid min-w-0 max-w-3xl gap-5">
+            <p className={PARAGRAPH_CLASS}>
+              {t(PRIVACY_COPY.appsIntro)}
+            </p>
 
-              <div className="grid min-w-0 gap-8 sm:gap-10">
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.sprintariaDesc)}
-                  </p>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Código de Policía Colombia
-                  </h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.policeDesc)}
-                  </p>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Código de Tránsito Colombia
-                  </h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.transitDesc)}
-                  </p>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Calendario Festivo de Colombia
-                  </h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.calendarDesc)}
-                  </p>
-                </div>
+            <div className="grid min-w-0 gap-6">
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
+                <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                  {t(PRIVACY_COPY.sprintariaDesc)}
+                </p>
               </div>
 
-              <p className={PARAGRAPH_CLASS}>
-                {t(PRIVACY_COPY.appsDistributionPrefix)}
-                <a
-                  href={MAILTO_HREF}
-                  className="font-medium break-all text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                .
-              </p>
-            </div>
-          </section>
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Código de Policía Colombia
+                </h3>
+                <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                  {t(PRIVACY_COPY.policeDesc)}
+                </p>
+              </div>
 
-          <section
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Código de Tránsito Colombia
+                </h3>
+                <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                  {t(PRIVACY_COPY.transitDesc)}
+                </p>
+              </div>
+
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Calendario Festivo de Colombia
+                </h3>
+                <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                  {t(PRIVACY_COPY.calendarDesc)}
+                </p>
+              </div>
+            </div>
+
+            <p className={PARAGRAPH_CLASS}>
+              {t(PRIVACY_COPY.appsDistributionPrefix)}
+              <a
+                href={MAILTO_HREF}
+                className="font-medium break-all text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section
+          id="datos"
+          aria-labelledby="datos-title"
+          className={SECTION_CLASS}
+        >
+          <SectionHeading
             id="datos"
-            aria-labelledby="datos-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                02
-              </span>
-              <h2
-                id="datos-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.dataTitle)}
-              </h2>
+            index="02"
+            label={t(PRIVACY_COPY.dataTitle)}
+          />
+
+          <div className="grid min-w-0 max-w-3xl gap-6">
+            <p className={PARAGRAPH_CLASS}>
+              {t(PRIVACY_COPY.dataIntro)}
+            </p>
+
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.localDataTitle)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.localDataBody)}
+              </p>
             </div>
 
-            <div className="mt-5 grid gap-5">
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.sprintariaDataTitle)}
+              </h3>
               <p className={PARAGRAPH_CLASS}>
-                {t(PRIVACY_COPY.dataIntro)}
+                {t(PRIVACY_COPY.sprintariaDataBody)}
               </p>
+            </div>
 
-              <div className={CARD_CLASS}>
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.localDataTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.localDataBody)}
-                </p>
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.noDoTitle)}
+              </h3>
+              <ul role="list" className={LIST_CLASS}>
+                {t(PRIVACY_COPY.noDoItems).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="permisos"
+          aria-labelledby="permisos-title"
+          className={SECTION_CLASS}
+        >
+          <SectionHeading
+            id="permisos"
+            index="03"
+            label={t(PRIVACY_COPY.permissionsTitle)}
+          />
+
+          <div className="grid min-w-0 max-w-3xl gap-5">
+            <p className={PARAGRAPH_CLASS}>
+              {t(PRIVACY_COPY.permissionsIntro)}
+            </p>
+
+            <div className="grid min-w-0 gap-6">
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
+                <ul role="list" className={`mt-2 ${LIST_CLASS}`}>
+                  {SPRINTARIA_PERMISSIONS.map((item, index) => (
+                    <li key={index}>
+                      {item.label ? (
+                        <strong className="font-semibold text-fg">
+                          {t(item.label)}
+                        </strong>
+                      ) : null}
+                      {t(item.text)}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className={CARD_CLASS}>
+              <div className={APP_CARD_CLASS}>
                 <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.sprintariaDataTitle)}
+                  Código de Policía Colombia
                 </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.sprintariaDataBody)}
-                </p>
+                <ul role="list" className={`mt-2 ${LIST_CLASS}`}>
+                  {t(PRIVACY_COPY.policePermissions).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
 
-              <div className={CARD_CLASS}>
+              <div className={APP_CARD_CLASS}>
                 <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.noDoTitle)}
+                  Código de Tránsito Colombia
                 </h3>
-                <ul role="list" className={LIST_CLASS}>
-                  {t(PRIVACY_COPY.noDoItems).map((item) => (
+                <ul role="list" className={`mt-2 ${LIST_CLASS}`}>
+                  {t(PRIVACY_COPY.transitPermissions).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={APP_CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Calendario Festivo de Colombia
+                </h3>
+                <ul role="list" className={`mt-2 ${LIST_CLASS}`}>
+                  {t(PRIVACY_COPY.calendarPermissions).map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section
-            id="permisos"
-            aria-labelledby="permisos-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                03
-              </span>
-              <h2
-                id="permisos-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.permissionsTitle)}
-              </h2>
-            </div>
-
-            <div className="mt-5 grid gap-5">
-              <p className={PARAGRAPH_CLASS}>
-                {t(PRIVACY_COPY.permissionsIntro)}
-              </p>
-
-              <div className="grid min-w-0 gap-8 sm:gap-10">
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
-                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
-                    {SPRINTARIA_PERMISSIONS.map((item, index) => (
-                      <li key={index}>
-                        {item.label ? (
-                          <strong className="font-semibold text-fg">
-                            {t(item.label)}
-                          </strong>
-                        ) : null}
-                        {t(item.text)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Código de Policía Colombia
-                  </h3>
-                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
-                    {t(PRIVACY_COPY.policePermissions).map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Código de Tránsito Colombia
-                  </h3>
-                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
-                    {t(PRIVACY_COPY.transitPermissions).map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={APP_CARD_CLASS}>
-                  <h3 className={SUBHEADING_CLASS}>
-                    Calendario Festivo de Colombia
-                  </h3>
-                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
-                    {t(PRIVACY_COPY.calendarPermissions).map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section
+        <section
+          id="terceros"
+          aria-labelledby="terceros-title"
+          className={SECTION_CLASS}
+        >
+          <SectionHeading
             id="terceros"
-            aria-labelledby="terceros-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                04
-              </span>
-              <h2
-                id="terceros-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.thirdPartiesTitle)}
-              </h2>
-            </div>
+            index="04"
+            label={t(PRIVACY_COPY.thirdPartiesTitle)}
+          />
 
-            <div className="mt-5 grid gap-5">
-              <div className={CARD_CLASS}>
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.sprintariaNetworkTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.sprintariaNetworkBody)}
-                </p>
-              </div>
-
-              <div className={CARD_CLASS}>
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.healthConnectTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.healthConnectBody)}
-                </p>
-              </div>
-
-              <div className={CARD_CLASS}>
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.googlePlayTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.googlePlayBody)}
-                </p>
-              </div>
-
-              <div className={CARD_CLASS}>
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.noServersTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.noServersBody)}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="seguridad"
-            aria-labelledby="seguridad-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                05
-              </span>
-              <h2
-                id="seguridad-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.securityTitle)}
-              </h2>
-            </div>
-
-            <div className="mt-5 grid gap-5">
-              <div className="grid min-w-0 gap-6 sm:grid-cols-2">
-                <div className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>
-                    {t(PRIVACY_COPY.localStorageTitle)}
-                  </h3>
-                  <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.localStorageBody)}
-                  </p>
-                </div>
-                <div className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>
-                    {t(PRIVACY_COPY.exportedCopiesTitle)}
-                  </h3>
-                  <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.exportedCopiesBody)}
-                  </p>
-                </div>
-                <div className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>
-                    {t(PRIVACY_COPY.offlineTitle)}
-                  </h3>
-                  <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.offlineBody)}
-                  </p>
-                </div>
-                <div className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>
-                    {t(PRIVACY_COPY.securityChangesTitle)}
-                  </h3>
-                  <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    {t(PRIVACY_COPY.securityChangesBody)}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="derechos"
-            aria-labelledby="derechos-title"
-            className={SECTION_CLASS}
-          >
-            <div className={SECTION_HEADER_CLASS}>
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
-              >
-                06
-              </span>
-              <h2
-                id="derechos-title"
-                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
-              >
-                {t(PRIVACY_COPY.rightsTitle)}
-              </h2>
-            </div>
-
-            <div className="mt-5 grid gap-5">
-              <div className="grid gap-4">
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.rightsHeading)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.rightsBody)}
-                </p>
-              </div>
-
-              <ul role="list" className={LIST_CLASS}>
-                {t(PRIVACY_COPY.rightsItems).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-
+          <div className="grid min-w-0 max-w-3xl gap-6">
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.sprintariaNetworkTitle)}
+              </h3>
               <p className={PARAGRAPH_CLASS}>
-                {t(PRIVACY_COPY.rightsLocalNote)}
+                {t(PRIVACY_COPY.sprintariaNetworkBody)}
               </p>
-
-              <div className="grid min-w-0 gap-3 border-t border-b border-line py-5 sm:py-6">
-                <h3 className={SUBHEADING_CLASS}>
-                  {t(PRIVACY_COPY.contactTitle)}
-                </h3>
-                <p className={PARAGRAPH_CLASS}>
-                  {t(PRIVACY_COPY.contactIntro)}
-                </p>
-                <a
-                  href={MAILTO_HREF}
-                  className="inline-flex min-h-11 w-fit max-w-full items-center gap-2.5 py-1 font-display text-[clamp(1.25rem,4.5vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] break-all text-fg transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                >
-                  <MailIcon className="size-5 shrink-0 sm:size-6" />
-                  <span className="min-w-0 break-all">{CONTACT_EMAIL}</span>
-                </a>
-              </div>
             </div>
-          </section>
 
-          <footer className="border-t border-line pt-5 text-sm leading-relaxed text-fg-subtle">
-            <p className="max-w-2xl">
-              {t(PRIVACY_COPY.footerNote)}
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.healthConnectTitle)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.healthConnectBody)}
+              </p>
+            </div>
+
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.googlePlayTitle)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.googlePlayBody)}
+              </p>
+            </div>
+
+            <div className="grid min-w-0 gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.noServersTitle)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.noServersBody)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="seguridad"
+          aria-labelledby="seguridad-title"
+          className={SECTION_CLASS}
+        >
+          <SectionHeading
+            id="seguridad"
+            index="05"
+            label={t(PRIVACY_COPY.securityTitle)}
+          />
+
+          <div className="grid min-w-0 max-w-3xl gap-6 sm:grid-cols-2">
+            <div className="min-w-0 border-t border-line pt-4">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.localStorageTitle)}
+              </h3>
+              <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                {t(PRIVACY_COPY.localStorageBody)}
+              </p>
+            </div>
+            <div className="min-w-0 border-t border-line pt-4">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.exportedCopiesTitle)}
+              </h3>
+              <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                {t(PRIVACY_COPY.exportedCopiesBody)}
+              </p>
+            </div>
+            <div className="min-w-0 border-t border-line pt-4">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.offlineTitle)}
+              </h3>
+              <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                {t(PRIVACY_COPY.offlineBody)}
+              </p>
+            </div>
+            <div className="min-w-0 border-t border-line pt-4">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.securityChangesTitle)}
+              </h3>
+              <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                {t(PRIVACY_COPY.securityChangesBody)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="derechos"
+          aria-labelledby="derechos-title"
+          className={SECTION_CLASS}
+        >
+          <SectionHeading
+            id="derechos"
+            index="06"
+            label={t(PRIVACY_COPY.rightsTitle)}
+          />
+
+          <div className="grid min-w-0 max-w-3xl gap-5">
+            <div className="grid gap-2">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.rightsHeading)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.rightsBody)}
+              </p>
+            </div>
+
+            <ul role="list" className={LIST_CLASS}>
+              {t(PRIVACY_COPY.rightsItems).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <p className={PARAGRAPH_CLASS}>
+              {t(PRIVACY_COPY.rightsLocalNote)}
             </p>
-          </footer>
-        </div>
+
+            <div className="grid min-w-0 gap-3 border-t border-b border-line py-5 sm:py-6">
+              <h3 className={SUBHEADING_CLASS}>
+                {t(PRIVACY_COPY.contactTitle)}
+              </h3>
+              <p className={PARAGRAPH_CLASS}>
+                {t(PRIVACY_COPY.contactIntro)}
+              </p>
+              <a
+                href={MAILTO_HREF}
+                className="inline-flex min-h-11 w-fit max-w-full items-center gap-2.5 py-1 font-display text-[clamp(1.25rem,4.5vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] break-all text-fg transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              >
+                <MailIcon className="size-5 shrink-0 sm:size-6" />
+                <span className="min-w-0 break-all">{CONTACT_EMAIL}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-line py-6 text-sm leading-relaxed text-fg-subtle">
+          <p className="max-w-3xl">
+            {t(PRIVACY_COPY.footerNote)}
+          </p>
+        </footer>
       </div>
     </article>
   );

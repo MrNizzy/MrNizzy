@@ -15,7 +15,7 @@ const HERO_COPY = {
   letsTalk: localized("Let's talk", 'Hablemos'),
   profileTitle: localized(
     'Systems Engineer · Full-Stack Developer',
-    'Ingeniero de Sistemas · Desarrollador Full-Stack',
+    'Ingeniero de Sistemas · Full-Stack',
   ),
   profileContact: localized('Email me', 'Escríbeme'),
   github: localized('MrNizzy on GitHub', 'MrNizzy en GitHub'),
@@ -26,7 +26,7 @@ const HERO_COPY = {
 };
 
 export function HeroSection() {
-  const { t } = useI18n();
+  const { language, t } = useI18n();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const roleWords = t(ROLE_WORDS);
@@ -90,7 +90,12 @@ export function HeroSection() {
 
           <h1
             id="hero-title"
-            className="max-w-[15ch] font-display text-[clamp(2.35rem,10.8vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.05em] text-balance text-fg"
+            className={[
+              'font-display text-fg text-balance',
+              language === 'es'
+                ? 'max-w-[19ch] text-[clamp(2rem,7.6vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.045em]'
+                : 'max-w-[15ch] text-[clamp(2.35rem,10.8vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.05em]',
+            ].join(' ')}
           >
             <span className="text-accent">{t(HERO.lead)}</span>{' '}
             <span>{t(HERO.headline)}</span>

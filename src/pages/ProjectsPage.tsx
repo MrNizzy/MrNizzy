@@ -230,33 +230,84 @@ export function ProjectsPage() {
   }, [selectedCategory]);
 
   const count = filteredProjects.length;
+  const privateCount = useMemo(
+    () => PROJECTS.filter((project) => Boolean(project.status)).length,
+    []
+  );
 
   return (
     <section
       aria-labelledby="projects-title"
       className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8"
     >
-      <header className="grid gap-5">
-        <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="flex items-center gap-1">
-            <span className="size-2 rounded-[2px] bg-accent" />
-            <span className="size-2 rounded-[2px] bg-iris" />
-            <span className="size-2 rounded-[2px] bg-accent/50" />
-          </span>
-          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-            02 / Archive
-          </span>
+      <header className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface/40 px-5 py-8 shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(244,114,182,0.16),transparent_46%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.2),transparent_50%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-5 right-5 flex items-center gap-1.5 sm:top-7 sm:right-7"
+        >
+          <span className="size-2 rounded-[2px] bg-accent" />
+          <span className="size-2 rounded-[2px] bg-iris" />
+          <span className="size-2 rounded-[2px] bg-accent/50" />
         </div>
-        <div className="grid gap-4">
-          <h1
-            id="projects-title"
-            className="max-w-[18ch] font-display text-[clamp(2.25rem,7.5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-balance text-fg"
+
+        <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+          <div className="grid gap-4">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="flex items-center gap-1">
+                <span className="size-2 rounded-[2px] bg-accent" />
+                <span className="size-2 rounded-[2px] bg-iris" />
+              </span>
+              <span className="inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
+                02 / Archive
+              </span>
+            </div>
+            <h1
+              id="projects-title"
+              className="max-w-[18ch] font-display text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[0.88] tracking-[-0.055em] text-balance text-fg"
+            >
+              Projects
+            </h1>
+            <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+              Things I've built for clients, courses and fun.
+            </p>
+          </div>
+
+          <dl
+            aria-label="Archive summary"
+            className="grid grid-cols-3 gap-5 border-t border-line pt-5 lg:min-w-[19rem] lg:grid-cols-1 lg:gap-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
           >
-            Projects
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            Things I've built for clients, courses and fun.
-          </p>
+            <div className="flex flex-col-reverse gap-0.5">
+              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+                <span aria-hidden="true" className="size-1.5 rounded-[2px] bg-accent" />
+                Projects
+              </dt>
+              <dd className="font-display text-3xl font-bold leading-none tracking-[-0.04em] text-fg sm:text-4xl">
+                {PROJECTS.length}
+              </dd>
+            </div>
+            <div className="flex flex-col-reverse gap-0.5">
+              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+                <span aria-hidden="true" className="size-1.5 rounded-[2px] bg-iris" />
+                Private builds
+              </dt>
+              <dd className="font-display text-3xl font-bold leading-none tracking-[-0.04em] text-fg sm:text-4xl">
+                {privateCount}
+              </dd>
+            </div>
+            <div className="flex flex-col-reverse gap-0.5">
+              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
+                <span aria-hidden="true" className="size-1.5 rounded-[2px] bg-accent/60" />
+                Categories
+              </dt>
+              <dd className="font-display text-3xl font-bold leading-none tracking-[-0.04em] text-fg sm:text-4xl">
+                {categories.length - 1}
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
 

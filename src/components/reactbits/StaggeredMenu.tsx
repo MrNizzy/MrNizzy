@@ -608,7 +608,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
             <span
               ref={iconRef}
-              className="sm-icon relative w-[14px] h-[14px] shrink-0 inline-flex items-center justify-center [will-change:transform]"
+              className="sm-icon relative w-4 h-4 shrink-0 inline-flex items-center justify-center [will-change:transform]"
               aria-hidden="true"
             >
               <span
@@ -709,15 +709,15 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-logo:focus-visible { outline: 2px solid var(--sm-accent, #f472b6); outline-offset: 4px; }
 .sm-scope .sm-logo-img { display: block; width: 32px; height: 32px; flex: none; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.15); object-fit: cover; }
 .sm-scope .sm-logo-text { font-family: var(--font-display, "Bricolage Grotesque", sans-serif); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #f4f4f5; text-shadow: 0 1px 12px rgba(10, 10, 15, 0.65); }
-.sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 0.5rem 1rem; color: #f4f4f5; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1; cursor: pointer; overflow: visible; pointer-events: auto; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background-color 200ms ease, border-color 200ms ease; }
+.sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.85rem; min-height: 2.75rem; background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 0.5rem 1rem; color: #f4f4f5; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1; cursor: pointer; overflow: visible; pointer-events: auto; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background-color 200ms ease, border-color 200ms ease; }
 .sm-scope .sm-toggle:hover { border-color: rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.1); }
 .sm-scope .sm-toggle:focus-visible { outline: 2px solid var(--sm-accent, #f472b6); outline-offset: 3px; }
 .sm-scope .staggered-menu-wrapper[data-open] .sm-toggle { border-color: rgba(255, 255, 255, 0.2); background-color: rgba(255, 255, 255, 0.08); }
 .sm-scope .sm-line:last-of-type { margin-top: 6px; }
-.sm-scope .sm-toggle-textWrap { position: relative; margin-right: 0; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; width: var(--sm-toggle-width, auto); min-width: var(--sm-toggle-width, auto); }
+.sm-scope .sm-toggle-textWrap { position: relative; margin-right: 0.15em; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; width: var(--sm-toggle-width, auto); min-width: var(--sm-toggle-width, auto); }
 .sm-scope .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
 .sm-scope .sm-toggle-line { display: block; height: 1em; line-height: 1; }
-.sm-scope .sm-icon { position: relative; width: 14px; height: 14px; flex: 0 0 14px; display: inline-flex; align-items: center; justify-content: center; will-change: transform; }
+.sm-scope .sm-icon { position: relative; width: 16px; height: 16px; flex: 0 0 16px; display: inline-flex; align-items: center; justify-content: center; will-change: transform; }
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .sm-line { display: none !important; }

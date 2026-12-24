@@ -98,8 +98,7 @@
     background-image:
       radial-gradient(circle at 78% 18%, rgb(244 114 182 / 0.16), transparent 42%),
       radial-gradient(circle at 18% 72%, rgb(124 58 237 / 0.18), transparent 46%),
-      repeating-conic-gradient(rgb(255 255 255 / 0.05) 0% 25%, transparent 0% 50%);
-    background-size: auto, auto, 8px 8px;
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.04), transparent 60%);
   }
 
   .glyph-lottery {
@@ -157,21 +156,18 @@
     height: 1em;
   }
 
-  .project-deck-scrim {
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-canvas) 96%, transparent) 0%,
-      color-mix(in srgb, var(--color-canvas) 82%, transparent) 44%,
-      transparent 100%
-    );
+  .project-globe-stage {
+    background-color: #0a0a0f;
+    background-image:
+      radial-gradient(circle at 50% 42%, rgb(244 114 182 / 0.16), transparent 55%),
+      radial-gradient(circle at 18% 76%, rgb(124 58 237 / 0.22), transparent 50%),
+      radial-gradient(circle at 82% 16%, rgb(76 29 149 / 0.3), transparent 46%);
   }
 
-  .project-deck-topfade {
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-canvas) 42%, transparent) 0%,
-      transparent 100%
-    );
+  .project-globe-scrim {
+    background:
+      radial-gradient(ellipse at 50% 46%, transparent 0%, rgb(10 10 15 / 0.18) 52%, rgb(10 10 15 / 0.72) 100%),
+      linear-gradient(180deg, rgb(10 10 15 / 0.34) 0%, transparent 28%, transparent 70%, rgb(10 10 15 / 0.58) 100%);
   }
 }
 

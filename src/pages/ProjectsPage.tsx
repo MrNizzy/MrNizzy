@@ -110,6 +110,15 @@ function ProjectCard({
             <h2 className="font-display text-heading font-bold break-words text-balance text-fg">
               {project.title}
             </h2>
+            {project.status ? (
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-accent">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-[2px] bg-accent"
+                />
+                {project.status}
+              </span>
+            ) : null}
           </div>
           {project.description ? (
             <p className="text-pretty leading-relaxed text-fg-muted">

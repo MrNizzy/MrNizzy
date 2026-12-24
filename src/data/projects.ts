@@ -32,6 +32,8 @@ export interface Project {
   details?: string[];
   categories?: string[];
   tags?: string[];
+  /** Optional short status chip, e.g. for private builds. */
+  status?: string;
   links: ProjectLink[];
 }
 
@@ -73,8 +75,53 @@ export function screenshotSources(
 
 export const PROJECTS: Project[] = [
   {
+    title: 'Sprintaria',
+    images: ['/screenshots/Sprintaria-banner.webp'],
+    hoverImage: '/screenshots/Sprintaria-banner-hover.webp',
+    categories: ['Mobile'],
+    status: 'In private development',
+    tags: ['Kotlin', 'Jetpack Compose', 'Room', 'PMTiles', 'Health Connect'],
+    description:
+      'Offline-first running and walking tracker with a foreground GPS service, offline city maps and GPX/Health Connect export. No accounts and no telemetry; currently in private development for Android.',
+    links: [],
+  },
+  {
+    title: 'Código de Policía Colombia',
+    images: ['/screenshots/Codigo-policia-banner.webp'],
+    hoverImage: '/screenshots/Codigo-policia-banner-hover.webp',
+    categories: ['Mobile'],
+    status: 'Private build',
+    tags: ['Kotlin', 'Jetpack Compose', 'Glance', 'Offline'],
+    description:
+      'Offline reader for Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana): 249 articles with amendments and struck-down passages marked in place, search, situation-based guidance, fines with the minimum wage, favorites, sharing and home-screen widgets. No accounts, permissions or tracking.',
+    links: [],
+  },
+  {
+    title: 'Código de Tránsito Colombia',
+    images: ['/screenshots/Codigo-transito-banner.webp'],
+    hoverImage: '/screenshots/Codigo-transito-banner-hover.webp',
+    categories: ['Mobile'],
+    status: 'Private build',
+    tags: ['Kotlin', 'Jetpack Compose', 'Offline', 'Content pipeline'],
+    description:
+      'Offline reader for the Código Nacional de Tránsito (Ley 769 de 2002): 179 articles and 40 divisions verbatim with source and version date, hierarchical browsing, search by number or word, fine calculator and favorites, fed by a build pipeline with independent verification.',
+    links: [],
+  },
+  {
+    title: 'Calendario Festivo de Colombia',
+    images: ['/screenshots/calendario-festivo-colombia-banner.webp'],
+    hoverImage: '/screenshots/calendario-festivo-colombia-banner-hover.webp',
+    categories: ['Mobile', 'Tool'],
+    status: 'Private build',
+    tags: ['Kotlin', 'Jetpack Compose', 'WorkManager', 'Glance'],
+    description:
+      'Colombian holiday calendar that computes dates from the law (Ley Emiliani, Meeus/Jones Easter) instead of hardcoding them, with a year explorer from 1984 to 2100, local reminders and home-screen widgets. Fully offline: no network permission, analytics or backend.',
+    links: [],
+  },
+  {
     title: 'Caffy: A Magical World',
-    images: ['/screenshots/caffy.jpg'],
+    images: ['/screenshots/caffy-banner.webp'],
+    hoverImage: '/screenshots/caffy-banner-hover.webp',
     icon: '/icons/caffy.png',
     categories: ['Mobile', 'Web'],
     tags: ['Ionic', 'Angular', 'NestJS'],
@@ -89,7 +136,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Repos Trackr',
-    images: ['/screenshots/repos-trackr.png'],
+    images: ['/screenshots/repos-trackr-banner.webp'],
+    hoverImage: '/screenshots/repos-trackr-banner-hover.webp',
     icon: '/icons/repos-trackr.png',
     iconOnLight: true,
     categories: ['Web', 'Open Source'],
@@ -125,7 +173,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Promediar',
-    images: ['/screenshots/promediar.png'],
+    images: ['/screenshots/promediar-banner.webp'],
+    hoverImage: '/screenshots/promediar-banner-hover.webp',
     icon: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People%20with%20professions/Man%20Teacher%20Medium%20Skin%20Tone.png',
     categories: ['Web', 'Open Source'],
     tags: ['Angular', 'Reactive Forms'],
@@ -144,7 +193,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'NShorts',
-    images: ['/screenshots/nshorts.png'],
+    images: ['/screenshots/nshorts-banner.webp'],
+    hoverImage: '/screenshots/nshorts-banner-hover.webp',
     categories: ['Web', 'Tool'],
     tags: ['Cloudflare Workers', 'D1', 'Hono'],
     description:
@@ -158,8 +208,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Ninja Frog',
-    images: ['/screenshots/ninja_frog.png'],
-    screenshotWidths: [508],
+    images: ['/screenshots/ninja_frog-banner.webp'],
+    hoverImage: '/screenshots/ninja_frog-banner-hover.webp',
     categories: ['Game'],
     tags: ['Python', 'Pygame'],
     description:
@@ -173,7 +223,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'MiniZinc Converter',
-    images: ['/screenshots/minizinc.png'],
+    images: ['/screenshots/minizinc-banner.webp'],
+    hoverImage: '/screenshots/minizinc-banner-hover.webp',
     categories: ['Academic', 'Tool'],
     tags: ['MiniZinc', 'Optimization'],
     description:
@@ -187,7 +238,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'TODO 16',
-    images: ['/screenshots/todo-16.png'],
+    images: ['/screenshots/todo-16-banner.webp'],
+    hoverImage: '/screenshots/todo-16-banner-hover.webp',
     categories: ['Web', 'Open Source'],
     tags: ['Angular', 'Forms'],
     description:
@@ -205,7 +257,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'FLP Language (Pyscheme)',
-    images: ['/screenshots/pyscheme.png'],
+    images: ['/screenshots/pyscheme-banner.webp'],
+    hoverImage: '/screenshots/pyscheme-banner-hover.webp',
     categories: ['Academic', 'Open Source'],
     tags: ['Scheme', 'Interpreter', 'Language'],
     description:

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import GlyphLottery from '../components/GlyphLottery';
 import { ArrowUpRightIcon, GithubIcon } from '../components/Icons';
 import { SpotlightPanel } from '../components/SpotlightPanel';
 import {
@@ -230,98 +231,51 @@ export function ProjectsPage() {
   }, [selectedCategory]);
 
   const count = filteredProjects.length;
-  const privateCount = useMemo(
-    () => PROJECTS.filter((project) => Boolean(project.status)).length,
-    []
-  );
 
   return (
     <section
       aria-labelledby="projects-title"
       className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8"
     >
-      <header className="relative border-y border-line">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-px w-24 bg-accent sm:w-36"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-24 h-px w-10 bg-iris sm:left-36"
-        />
-
-        <div className="grid gap-8 py-9 sm:py-11 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14 lg:py-12">
-          <div className="grid content-start gap-6">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="flex items-center gap-1">
-                <span className="size-2 rounded-[2px] bg-accent" />
-                <span className="size-2 rounded-[2px] bg-iris" />
-              </span>
-              <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-                02 / Archive
-              </span>
-              <span aria-hidden="true" className="h-px flex-1 bg-line" />
-            </div>
-
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h1
-                id="projects-title"
-                className="font-display text-[clamp(3.2rem,11vw,8rem)] font-extrabold leading-[0.82] tracking-[-0.06em] text-fg"
-              >
-                Projects
-              </h1>
-              <span
-                aria-hidden="true"
-                className="mb-1 inline-block size-3 rounded-[2px] bg-accent sm:mb-2 sm:size-3.5"
-              />
-            </div>
-
-            <p className="max-w-lg text-base leading-relaxed text-fg-muted sm:text-lg">
-              Things I've built for clients, courses and fun.
-            </p>
-          </div>
-
-          <dl
-            aria-label="Archive summary"
-            className="grid grid-cols-3 gap-4 self-end border-t border-line pt-5 lg:grid-cols-1 lg:gap-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7"
-          >
-            <div className="flex flex-col-reverse gap-1 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:border-b lg:border-line lg:py-3">
-              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-[2px] bg-accent"
-                />
-                Projects
-              </dt>
-              <dd className="font-mono text-xl font-semibold leading-none text-fg lg:text-sm">
-                {String(PROJECTS.length).padStart(2, '0')}
-              </dd>
-            </div>
-            <div className="flex flex-col-reverse gap-1 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:border-b lg:border-line lg:py-3">
-              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-[2px] bg-iris"
-                />
-                Private builds
-              </dt>
-              <dd className="font-mono text-xl font-semibold leading-none text-fg lg:text-sm">
-                {String(privateCount).padStart(2, '0')}
-              </dd>
-            </div>
-            <div className="flex flex-col-reverse gap-1 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-3">
-              <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-fg-subtle">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-[2px] bg-accent/60"
-                />
-                Categories
-              </dt>
-              <dd className="font-mono text-xl font-semibold leading-none text-fg lg:text-sm">
-                {String(categories.length - 1).padStart(2, '0')}
-              </dd>
-            </div>
-          </dl>
+      <header className="grid gap-5">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="flex items-center gap-1">
+            <span className="size-2 rounded-[2px] bg-accent" />
+            <span className="size-2 rounded-[2px] bg-iris" />
+            <span className="size-2 rounded-[2px] bg-accent/50" />
+          </span>
+          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
+            02 / Archive
+          </span>
+        </div>
+        <div className="grid gap-4">
+          <h1 id="projects-title" className="font-display text-fg" aria-label="Projects">
+            <GlyphLottery
+              text="Projects"
+              color="#f4f4f5"
+              accentColor="#f472b6"
+              spinSpeed={16}
+              duration={0.6}
+              stagger={0.055}
+              brake={0.55}
+              bounce={0.45}
+              blur={0.6}
+              fade={0.7}
+              flash={0.6}
+              trigger="mount"
+              clickToSpin
+              fontSize="clamp(3rem, 9vw, 7rem)"
+              fontWeight={700}
+              letterSpacing="0.04em"
+              lineHeight={1}
+              align="left"
+              className="max-w-full"
+              ariaLabel="Projects"
+            />
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            Things I've built for clients, courses and fun.
+          </p>
         </div>
       </header>
 

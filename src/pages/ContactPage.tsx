@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import GlyphLottery from '../components/GlyphLottery';
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -8,7 +9,6 @@ import {
   MailIcon,
   MapPinIcon,
 } from '../components/Icons';
-import { SpotlightPanel } from '../components/SpotlightPanel';
 import { CONTACT_CHANNELS, CONTACT_EMAIL } from '../data/home';
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -99,166 +99,207 @@ export function ContactPage() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="relative mx-auto w-full max-w-5xl px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8"
+      className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6 sm:pt-36 lg:px-8"
     >
-      <div className="grid gap-8 sm:gap-10">
-        <header className="grid gap-5">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="flex items-center gap-1">
-              <span className="size-2 rounded-[2px] bg-accent" />
-              <span className="size-2 rounded-[2px] bg-iris" />
-              <span className="size-2 rounded-[2px] bg-accent/50" />
-            </span>
-            <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
-              05 / Contact
-            </span>
-          </div>
+      <header className="grid gap-5">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="flex items-center gap-1">
+            <span className="size-2 rounded-[2px] bg-accent" />
+            <span className="size-2 rounded-[2px] bg-iris" />
+            <span className="size-2 rounded-[2px] bg-accent/50" />
+          </span>
+          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-fg-subtle">
+            05 / Contact
+          </span>
+        </div>
 
-          <div className="grid gap-4">
-            <h1
-              id="contact-title"
-              className="font-display text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-fg"
+        <div className="grid gap-4">
+          <h1
+            id="contact-title"
+            aria-label="Contact"
+            className="font-display text-fg pb-[0.16em]"
+          >
+            <GlyphLottery
+              text="Contact"
+              color="#f4f4f5"
+              accentColor="#f472b6"
+              spinSpeed={16}
+              duration={0.6}
+              stagger={0.055}
+              brake={0.55}
+              bounce={0.45}
+              blur={0.6}
+              fade={0.7}
+              flash={0.6}
+              trigger="mount"
+              clickToSpin
+              fontSize="clamp(3.2rem, 11vw, 8rem)"
+              fontWeight={700}
+              letterSpacing="0.04em"
+              lineHeight={1}
+              align="left"
+              className="max-w-full"
+              ariaLabel="Contact"
+            />
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            Have a project in mind or a question about Angular or NestJS? Pick
+            the channel that works best for you.
+          </p>
+          <p className="flex items-center gap-1.5 text-sm text-fg-subtle">
+            <MapPinIcon className="size-4 shrink-0" />
+            <span>Based in Colombia (UTC−5)</span>
+          </p>
+        </div>
+      </header>
+
+      <section
+        aria-labelledby="direct-email-title"
+        className="relative mt-10 border-y border-line py-8 sm:mt-12 sm:py-10"
+      >
+        <span
+          aria-hidden="true"
+          className="absolute top-0 left-0 h-px w-16 bg-accent sm:w-24"
+        />
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+          <div className="grid min-w-0 gap-3">
+            <p
+              id="direct-email-title"
+              className="flex items-center gap-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent"
             >
-              Contact
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-              Have a project in mind or a question about Angular or NestJS? Pick
-              the channel that works best for you.
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-[2px] bg-accent"
+              />
+              Email is the fastest way to reach me
             </p>
-            <p className="flex items-center gap-1.5 text-sm text-fg-subtle">
-              <MapPinIcon className="size-4 shrink-0" />
-              <span>Based in Colombia (UTC−5)</span>
-            </p>
-          </div>
-        </header>
 
-        <SpotlightPanel
-          className="relative rounded-card border border-accent/50 p-6 sm:p-8"
-          spotlightColor="#f472b6"
-          spotlightSize={420}
-          intensity={0.18}
-          borderGlow={0.75}
-        >
-          <div className="grid min-w-0 gap-6">
-            <div className="grid min-w-0 gap-2">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-accent">
-                  Email is the fastest way to reach me
-                </p>
-                <span
-                  aria-hidden="true"
-                  className="flex shrink-0 items-center gap-1"
-                >
-                  <span className="size-2 rounded-[2px] bg-accent" />
-                  <span className="size-2 rounded-[2px] bg-iris" />
-                  <span className="size-2 rounded-[2px] bg-fg-subtle" />
-                </span>
-              </div>
-              <p className="font-display text-[clamp(1.5rem,4vw,2.5rem)] leading-tight font-bold tracking-[-0.03em] break-all text-fg select-all">
-                {CONTACT_EMAIL}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover sm:w-auto"
-              >
-                {copyState === 'copied' ? (
-                  <CheckIcon className="size-4 shrink-0" />
-                ) : copyState === 'failed' ? (
-                  <CloseIcon className="size-4 shrink-0" />
-                ) : (
-                  <CopyIcon className="size-4 shrink-0" />
-                )}
-                <span>
-                  {copyState === 'copied'
-                    ? 'Copied'
-                    : copyState === 'failed'
-                      ? 'Copy failed'
-                      : 'Copy email'}
-                </span>
-              </button>
-
-              <a
-                href={MAILTO_HREF}
-                className="glass-control inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 sm:w-auto"
-              >
-                <MailIcon className="size-4 shrink-0" />
-                <span>Write an email</span>
-              </a>
-            </div>
-
-            <span
-              className="sr-only"
-              aria-live="polite"
-              aria-atomic="true"
+            <a
+              href={MAILTO_HREF}
+              className="block w-fit max-w-full break-all font-display text-[clamp(1.65rem,5.4vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.04em] text-fg transition-colors select-all hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              {copyAnnouncement}
-            </span>
-          </div>
-        </SpotlightPanel>
+              {CONTACT_EMAIL}
+            </a>
 
-        <section aria-labelledby="channels-title" className="grid gap-4">
+            <p className="text-sm text-fg-subtle">
+              Opens your mail app with the subject “Hello Brallan”.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
+            >
+              {copyState === 'copied' ? (
+                <CheckIcon className="size-4 shrink-0" />
+              ) : copyState === 'failed' ? (
+                <CloseIcon className="size-4 shrink-0" />
+              ) : (
+                <CopyIcon className="size-4 shrink-0" />
+              )}
+              <span>
+                {copyState === 'copied'
+                  ? 'Copied'
+                  : copyState === 'failed'
+                    ? 'Copy failed'
+                    : 'Copy email'}
+              </span>
+            </button>
+
+            <a
+              href={MAILTO_HREF}
+              className="glass-control inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
+            >
+              <MailIcon className="size-4 shrink-0" />
+              <span>Write an email</span>
+            </a>
+          </div>
+        </div>
+
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          {copyAnnouncement}
+        </span>
+      </section>
+
+      <section aria-labelledby="channels-title" className="mt-12 sm:mt-14">
+        <div className="flex items-end justify-between gap-4">
           <h2
             id="channels-title"
             className="font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
           >
             Other channels
           </h2>
-
-          <ul role="list" className="grid gap-4 md:grid-cols-3 md:gap-5">
-            {CONTACT_CHANNELS.map((channel) => (
-              <li key={channel.name} className="flex min-w-0">
-                <SpotlightPanel className="h-full w-full rounded-card">
-                  <a
-                    href={channel.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full min-h-40 w-full flex-col gap-4 rounded-card p-5 outline-2 outline-transparent transition-colors focus-visible:outline-accent focus-visible:[outline-offset:-4px] sm:p-6"
-                  >
-                    <span className="flex w-full items-start justify-between gap-3">
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas p-2.5">
-                        <img
-                          src={channel.icon}
-                          alt=""
-                          width="24"
-                          height="24"
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-contain"
-                        />
-                      </span>
-                      <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
-                    </span>
-
-                    <span className="grid gap-1">
-                      <span className="font-display text-lg font-bold tracking-[-0.02em] text-fg">
-                        {channel.name}
-                      </span>
-                      <span className="text-sm leading-relaxed text-fg-muted">
-                        {channel.purpose}
-                      </span>
-                    </span>
-
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </SpotlightPanel>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Link
-            to="/"
-            className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
+          <span
+            aria-hidden="true"
+            className="flex shrink-0 items-center gap-2 pb-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-fg-subtle"
           >
-            <span aria-hidden="true">←</span>
-            Back to home
-          </Link>
+            external ↗
+          </span>
         </div>
+
+        <ul
+          role="list"
+          aria-label="Social channels"
+          className="mt-5 border-t border-line"
+        >
+          {CONTACT_CHANNELS.map((channel, index) => (
+            <li key={channel.name} className="border-b border-line">
+              <a
+                href={channel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group -mx-3 grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-5 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-5 sm:py-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas p-2"
+                >
+                  <img
+                    src={channel.icon}
+                    alt=""
+                    width="24"
+                    height="24"
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-contain"
+                  />
+                </span>
+
+                <span className="grid min-w-0 gap-0.5">
+                  <span className="font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent sm:text-2xl">
+                    {channel.name}
+                  </span>
+                  <span className="text-sm text-fg-muted">
+                    {channel.purpose}
+                  </span>
+                </span>
+
+                <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-10 flex flex-wrap items-center gap-3">
+        <Link
+          to="/"
+          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
+        >
+          <span aria-hidden="true">←</span>
+          Back to home
+        </Link>
       </div>
     </section>
   );

@@ -82,95 +82,116 @@ function ProjectScreenshot({
   );
 }
 
+const TAG_CHIP_CLASS =
+  'inline-flex rounded-full border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-fg-subtle';
+
 function ProjectCard({
   project,
   eager,
+  index,
 }: {
   project: Project;
   eager: boolean;
+  index: number;
 }) {
+  const tags = project.tags ?? [];
+  const visibleTags = tags.slice(0, 4);
+  const hiddenTags = tags.slice(4);
+  const hasLinks = project.links.length > 0;
+  const indexLabel = String(index + 1).padStart(2, '0');
+  const categories = (project.categories ?? []).join(' · ');
+
   return (
-    <li className="grid">
-      <SpotlightPanel className="grid h-full min-w-0 grid-rows-[auto_auto_auto_1fr] content-start gap-4 rounded-card p-4 sm:p-5">
-        <div className="grid content-start gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            {project.icon ? (
-              <img
-                src={project.icon}
-                alt=""
-                width={40}
-                height={40}
-                loading="lazy"
-                decoding="async"
-                className={`h-10 shrink-0 rounded-chip object-contain ${
-                  project.iconOnLight ? 'w-20 bg-white p-1' : 'w-10'
-                }`}
-              />
-            ) : null}
-            <h2 className="font-display text-heading font-bold break-words text-balance text-fg">
-              {project.title}
-            </h2>
-            {project.status ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-accent">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-[2px] bg-accent"
-                />
-                {project.status}
-              </span>
-            ) : null}
-          </div>
-          {project.description ? (
-            <p className="text-pretty leading-relaxed text-fg-muted">
-              {project.description}
-            </p>
-          ) : null}
-        </div>
+    <li className="grid min-w-0">
+      <SpotlightPanel className="flex h-full min-w-0 flex-col gap-4 rounded-card p-4 sm:p-5">
+        <p className="flex min-h-[1.3rem] min-w-0 items-center gap-1.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-fg-subtle">
+          <span className="shrink-0 text-accent">{indexLabel}</span>
+          <span aria-hidden="true" className="shrink-0">
+            ·
+          </span>
+          <span className="min-w-0 break-words">{categories}</span>
+        </p>
+
+        <h2
+          title={project.title}
+          className="line-clamp-2 min-h-[3.4rem] font-display text-xl font-bold leading-[1.2] tracking-[-0.02em] break-words text-fg sm:min-h-[3.5rem] sm:text-[1.35rem]"
+        >
+          {project.title}
+        </h2>
+
+        <p
+          title={project.description}
+          className="line-clamp-4 min-h-[5.7rem] text-sm leading-relaxed break-words text-fg-muted"
+        >
+          {project.description ?? ''}
+        </p>
 
         <ProjectScreenshot project={project} eager={eager} />
 
-        {project.tags?.length ? (
-          <ul role="list" className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="inline-flex rounded-full border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-fg-subtle"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ul
+          role="list"
+          aria-label={`Technologies used in ${project.title}`}
+          className="flex min-h-[1.9rem] flex-wrap content-start gap-1.5 overflow-hidden"
+        >
+          {visibleTags.map((tag) => (
+            <li key={tag} className={TAG_CHIP_CLASS}>
+              {tag}
+            </li>
+          ))}
+          {hiddenTags.length > 0 ? (
+            <li
+              className={TAG_CHIP_CLASS}
+              title={hiddenTags.join(', ')}
+              aria-label={`${hiddenTags.length} more: ${hiddenTags.join(', ')}`}
+            >
+              +{hiddenTags.length}
+            </li>
+          ) : null}
+        </ul>
 
-        <div className="flex flex-wrap gap-2 self-end pt-1">
-          {project.links.map((link, linkIndex) => {
-            const isGithub = isGithubUrl(link.url);
-            const isPrimary = linkIndex === 0;
+        <div className="mt-auto flex min-h-[2.75rem] flex-wrap items-center gap-2">
+          {hasLinks
+            ? project.links.map((link, linkIndex) => {
+                const isGithub = isGithubUrl(link.url);
+                const isPrimary = linkIndex === 0;
 
-            return (
-              <a
-                key={`${link.text}-${link.url}`}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                  isPrimary
-                    ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
-                    : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10'
-                }
-              >
-                {isGithub ? <GithubIcon className="size-4 shrink-0" /> : null}
-                {link.text}
-                {!isGithub ? (
-                  <ArrowUpRightIcon className="size-4 shrink-0" />
-                ) : null}
-                <span className="sr-only">
-                  {' '}
-                  for {project.title} (opens in a new tab)
-                </span>
-              </a>
-            );
-          })}
+                return (
+                  <a
+                    key={`${link.text}-${link.url}`}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      isPrimary
+                        ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
+                        : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10'
+                    }
+                  >
+                    {isGithub ? (
+                      <GithubIcon className="size-4 shrink-0" />
+                    ) : null}
+                    {link.text}
+                    {!isGithub ? (
+                      <ArrowUpRightIcon className="size-4 shrink-0" />
+                    ) : null}
+                    <span className="sr-only">
+                      {' '}
+                      for {project.title} (opens in a new tab)
+                    </span>
+                  </a>
+                );
+              })
+            : project.status
+              ? (
+                  <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-[2px] bg-accent"
+                    />
+                    {project.status}
+                  </span>
+                )
+              : null}
         </div>
       </SpotlightPanel>
     </li>
@@ -266,12 +287,16 @@ export function ProjectsPage() {
 
       <div className="mt-6">
         {count > 0 ? (
-          <ul className="grid gap-4 md:grid-cols-2 md:gap-6" role="list">
+          <ul
+            className="grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-3"
+            role="list"
+          >
             {filteredProjects.map((project, index) => (
               <ProjectCard
                 key={project.title}
                 project={project}
-                eager={index === 0}
+                eager={index < 3}
+                index={index}
               />
             ))}
           </ul>

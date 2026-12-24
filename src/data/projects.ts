@@ -80,9 +80,9 @@ export const PROJECTS: Project[] = [
     hoverImage: '/screenshots/Sprintaria-banner-hover.webp',
     categories: ['Mobile'],
     status: 'In private development',
-    tags: ['Kotlin', 'Jetpack Compose', 'Room', 'PMTiles', 'Health Connect'],
+    tags: ['Kotlin', 'Jetpack Compose', 'Room', 'PMTiles'],
     description:
-      'Offline-first running and walking tracker with a foreground GPS service, offline city maps and GPX/Health Connect export. No accounts and no telemetry; currently in private development for Android.',
+      'Offline-first running and walking tracker with foreground GPS, offline city maps and GPX/Health Connect export. No accounts, no telemetry; in private development.',
     links: [],
   },
   {
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     status: 'Private build',
     tags: ['Kotlin', 'Jetpack Compose', 'Glance', 'Offline'],
     description:
-      'Offline reader for Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana): 249 articles with amendments and struck-down passages marked in place, search, situation-based guidance, fines with the minimum wage, favorites, sharing and home-screen widgets. No accounts, permissions or tracking.',
+      'Offline reader for Ley 1801 de 2016: 249 articles with amendments marked in place, search, situation-based guidance, fines, favorites and widgets. No accounts or tracking.',
     links: [],
   },
   {
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     status: 'Private build',
     tags: ['Kotlin', 'Jetpack Compose', 'Offline', 'Content pipeline'],
     description:
-      'Offline reader for the Código Nacional de Tránsito (Ley 769 de 2002): 179 articles and 40 divisions verbatim with source and version date, hierarchical browsing, search by number or word, fine calculator and favorites, fed by a build pipeline with independent verification.',
+      'Offline reader for Ley 769 de 2002: 179 articles and 40 divisions verbatim, hierarchical browsing, search, fine calculator and favorites, built by a verified content pipeline.',
     links: [],
   },
   {
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     status: 'Private build',
     tags: ['Kotlin', 'Jetpack Compose', 'WorkManager', 'Glance'],
     description:
-      'Colombian holiday calendar that computes dates from the law (Ley Emiliani, Meeus/Jones Easter) instead of hardcoding them, with a year explorer from 1984 to 2100, local reminders and home-screen widgets. Fully offline: no network permission, analytics or backend.',
+      'Offline Colombian holiday calendar that computes dates from Ley Emiliani and Meeus/Jones Easter, with a 1984–2100 explorer, local reminders and home-screen widgets.',
     links: [],
   },
   {
@@ -126,7 +126,7 @@ export const PROJECTS: Project[] = [
     categories: ['Mobile', 'Web'],
     tags: ['Ionic', 'Angular', 'NestJS'],
     description:
-      'Android mobile app built with Ionic that showcases Colombia’s culture, gastronomy, landmarks, and more. Powered by Angular with a NestJS API, featuring a responsive, mobile‑first design and optimized performance.',
+      "Android app built with Ionic and Angular that showcases Colombia's culture, gastronomy and landmarks, backed by a NestJS API and mobile-first UI.",
     links: [
       {
         text: 'Visit website',
@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
     categories: ['Web', 'Open Source'],
     tags: ['Angular', 'NestJS', 'GitHub API', 'Laravel Proxy'],
     description:
-      'Web application to explore a user’s GitHub repositories, including stars, forks, and commit insights. Built with Angular and NestJS, integrating the GitHub API via a Laravel proxy. Originally developed as part of a technical assessment.',
+      "Angular 19 web app to explore a GitHub user's repositories with stars, forks, language and commit insights, built with Signals, standalone components and Material.",
     links: [
       {
         text: 'Visit website',
@@ -161,9 +161,9 @@ export const PROJECTS: Project[] = [
     hoverImage: '/screenshots/invessoft-banner-hover.webp',
     icon: 'https://invessoft.app/assets/logo/LogoIconBlue.svg',
     categories: ['Company', 'Web'],
-    tags: ['Architecture', 'Performance', 'UI/UX'],
+    tags: ['Angular', 'NestJS', 'PostgreSQL', 'Architecture'],
     description:
-      'Led the migration of Invessoft’s platform to a decoupled architecture, improving load times by ~50%, enhancing software quality, and driving key UI/UX and database optimizations.',
+      "Led the migration of Invessoft's platform to a decoupled Angular + NestJS architecture, cutting load times ~50% and improving quality and UX over 40%.",
     links: [
       {
         text: 'Visit website',
@@ -177,9 +177,9 @@ export const PROJECTS: Project[] = [
     hoverImage: '/screenshots/promediar-banner-hover.webp',
     icon: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People%20with%20professions/Man%20Teacher%20Medium%20Skin%20Tone.png',
     categories: ['Web', 'Open Source'],
-    tags: ['Angular', 'Reactive Forms'],
+    tags: ['Angular', 'Reactive Forms', 'PWA'],
     description:
-      'Web application for computing weighted averages and estimating required grades, built with Angular and reactive forms.',
+      'Angular PWA that calculates weighted averages and estimates the grade needed to pass, installable on mobile and desktop, with configurable grading scales.',
     links: [
       {
         text: 'Visit website',
@@ -196,9 +196,9 @@ export const PROJECTS: Project[] = [
     images: ['/screenshots/nshorts-banner.webp'],
     hoverImage: '/screenshots/nshorts-banner-hover.webp',
     categories: ['Web', 'Tool'],
-    tags: ['Cloudflare Workers', 'D1', 'Hono'],
+    tags: ['Cloudflare Workers', 'Hono', 'D1'],
     description:
-      'URL shortener powered by Cloudflare Workers with D1 as the data store, designed for low-latency edge execution.',
+      'Edge URL shortener built with Cloudflare Workers, Hono and D1, designed for low-latency reads and writes at the edge with Wrangler-managed migrations.',
     links: [
       {
         text: 'Open API (URL preview)',
@@ -213,7 +213,7 @@ export const PROJECTS: Project[] = [
     categories: ['Game'],
     tags: ['Python', 'Pygame'],
     description:
-      '2D platformer built in Python with Pygame to practice game logic and core programming concepts.',
+      '2D platformer built in Python with Pygame: collect fruit for points, dodge enemies, earn extra lives every five fruits and beat your high score.',
     links: [
       {
         text: 'View code',
@@ -226,9 +226,9 @@ export const PROJECTS: Project[] = [
     images: ['/screenshots/minizinc-banner.webp'],
     hoverImage: '/screenshots/minizinc-banner-hover.webp',
     categories: ['Academic', 'Tool'],
-    tags: ['MiniZinc', 'Optimization'],
+    tags: ['Angular', 'MiniZinc', 'Optimization'],
     description:
-      'Parameter converter for MiniZinc optimization problems, developed as an academic project.',
+      'Angular 17 academic tool that converts chemistry optimization inputs into MiniZinc models, built for a complexity and optimization course.',
     links: [
       {
         text: 'View code',
@@ -241,9 +241,9 @@ export const PROJECTS: Project[] = [
     images: ['/screenshots/todo-16-banner.webp'],
     hoverImage: '/screenshots/todo-16-banner-hover.webp',
     categories: ['Web', 'Open Source'],
-    tags: ['Angular', 'Forms'],
+    tags: ['Angular', 'Angular Material', 'RxJS'],
     description:
-      'Technical assessment built with Angular 16 that uses reactive forms to manage tasks with validation and state handling.',
+      'Angular 16 task manager with reactive forms, priorities, assignees, filters and completion states, built with Angular Material and RxJS for a technical assessment.',
     links: [
       {
         text: 'Visit website',
@@ -262,7 +262,7 @@ export const PROJECTS: Project[] = [
     categories: ['Academic', 'Open Source'],
     tags: ['Scheme', 'Interpreter', 'Language'],
     description:
-      'Basic interpreted programming language built with Scheme, supporting math operations, conditionals, loops, and data structures.',
+      'Scheme/Racket interpreter for a course-designed language with variables, conditionals, loops, strings, structs and procedures, implemented from scratch.',
     links: [
       {
         text: 'View code',

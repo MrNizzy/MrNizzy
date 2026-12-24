@@ -10,6 +10,7 @@ type Palette = 'dark' | 'light';
 
 interface ProfileCardProps {
   avatarUrl?: string;
+  avatarFit?: 'cover' | 'contain';
   iconUrl?: string;
   miniAvatarUrl?: string;
   name?: string;
@@ -196,7 +197,7 @@ const TILE =
 const LAYER = 'pointer-events-none absolute inset-0 rounded-[inherit]';
 const HOLO = `${LAYER} [mix-blend-mode:var(--pc-blend)]`;
 const HOLO_LAYER = 'absolute inset-0';
-const PHOTO = 'pointer-events-none absolute select-none object-cover object-center';
+const PHOTO = 'pointer-events-none absolute select-none object-center';
 const INFO = 'absolute bottom-[18px] left-5 right-5 text-white';
 const NAME = 'm-0 text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[inherit]';
 const TITLE = 'mx-0 mb-0 mt-1 text-[14px] leading-[1.45] text-white/78';
@@ -227,6 +228,7 @@ const isDark = (color: string): boolean | null => {
 
 const ProfileCard = ({
   avatarUrl = '',
+  avatarFit = 'cover',
   iconUrl,
   miniAvatarUrl,
   name = 'Javi A. Torres',
@@ -483,7 +485,7 @@ const ProfileCard = ({
           </span>
           {avatarUrl && (
             <img
-              className={PHOTO}
+              className={`${PHOTO} ${avatarFit === 'contain' ? 'object-contain' : 'object-cover'}`}
               style={PHOTO_STYLE}
               src={avatarUrl}
               alt={name || ''}

@@ -189,7 +189,8 @@ export function HeroSection() {
                 className="pointer-events-none absolute top-1/2 -left-3 z-10 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
               />
               <ProfileCard
-                avatarUrl="/profile-badge-960.jpg"
+                avatarUrl="/mrnizzy-640.webp"
+                avatarFit="contain"
                 miniAvatarUrl="/mrnizzy-96.webp"
                 name="Brallan Hernandez"
                 title="Systems Engineer · Full-Stack Developer"

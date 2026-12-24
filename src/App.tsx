@@ -1,5 +1,4 @@
 import { ConnectSection } from './components/ConnectSection';
-import { DesktopSideNav } from './components/DesktopSideNav';
 import { ExperienceSection } from './components/ExperienceSection';
 import { HeroSection } from './components/HeroSection';
 import { OffClockSection } from './components/OffClockSection';
@@ -9,7 +8,7 @@ import { TechStackSection } from './components/TechStackSection';
 
 export default function App() {
   return (
-    <div id="top" className="relative min-h-svh bg-canvas xl:pl-56">
+    <div id="top" className="relative min-h-svh bg-canvas">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
@@ -17,7 +16,6 @@ export default function App() {
         Skip to content
       </a>
 
-      <DesktopSideNav />
       <SiteHeader />
 
       <main id="main">

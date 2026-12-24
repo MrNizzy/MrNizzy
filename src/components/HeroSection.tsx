@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react';
 import Counter from './reactbits/Counter';
 import Dither from './reactbits/Dither';
 import ProfileCard from './reactbits/ProfileCard';
-import SplitFlapText from './reactbits/SplitFlapText';
+import GlyphLottery from './GlyphLottery';
 import { SpotlightPanel } from './SpotlightPanel';
 import { HERO, ROLE_WORDS } from '../data/home';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -9,6 +10,21 @@ import { ArrowDownIcon } from './Icons';
 
 export function HeroSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const intervalId = window.setInterval(() => {
+      setRoleIndex((current) => (current + 1) % ROLE_WORDS.length);
+    }, 3400);
+
+    return () => window.clearInterval(intervalId);
+  }, [prefersReducedMotion]);
+
+  const activeRole = prefersReducedMotion
+    ? ROLE_WORDS[0]
+    : ROLE_WORDS[roleIndex];
 
   return (
     <section
@@ -66,28 +82,28 @@ export function HeroSection() {
                 <span className="size-1.5 rounded-[2px] bg-fg-subtle" />
               </span>
             </div>
-            <SpotlightPanel className="max-w-full rounded-xl px-3 py-2.5 sm:px-4 sm:py-3">
-              <SplitFlapText
-                words={[...ROLE_WORDS]}
-                padTo={20}
+            <SpotlightPanel className="w-fit max-w-full rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3">
+              <GlyphLottery
+                text={activeRole}
+                color="#f4f4f5"
+                accentColor="#f472b6"
+                spinSpeed={18}
+                duration={0.55}
+                stagger={0.055}
+                brake={0.55}
+                bounce={0.45}
+                blur={0.6}
+                fade={0.7}
+                flash={0.6}
+                trigger="mount"
+                clickToSpin
+                fontSize="clamp(0.7rem, 2.9vw, 0.98rem)"
+                fontWeight={700}
+                letterSpacing="0.08em"
+                lineHeight={1.35}
                 align="left"
-                loop={!prefersReducedMotion}
-                intro={!prefersReducedMotion}
-                flipDuration={0.1}
-                stagger={0.035}
-                cycleDelay={2400}
-                flipsPerChar={6}
-                charset="alphanumeric"
-                tileColor="#171722"
-                textColor="#f4f4f5"
-                tileRadius={4}
-                gap="clamp(2px, 0.6vw, 4px)"
-                fontSize="clamp(8.5px, 2.8vw, 13px)"
-                depth={0.55}
-                glare={0.22}
-                order="left"
                 className="max-w-full"
-                aria-label="Current roles: Full-stack developer, Angular and NestJS, Kotlin and Compose, offline-first"
+                ariaLabel={`Current role: ${activeRole}`}
               />
             </SpotlightPanel>
           </div>

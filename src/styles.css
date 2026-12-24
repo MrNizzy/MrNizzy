@@ -98,4 +98,59 @@
       repeating-conic-gradient(rgb(255 255 255 / 0.05) 0% 25%, transparent 0% 50%);
     background-size: auto, auto, 8px 8px;
   }
+
+  .glyph-lottery {
+    font-family:
+      'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', 'Liberation Mono', Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 0.18em;
+  }
+
+  .glyph-lottery__col {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1ch;
+    overflow: hidden;
+    border-radius: 0.12em;
+  }
+
+  .glyph-lottery__col.is-spinning {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 var(--gl-fade-stop, 18%),
+      #000 calc(100% - var(--gl-fade-stop, 18%)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 var(--gl-fade-stop, 18%),
+      #000 calc(100% - var(--gl-fade-stop, 18%)),
+      transparent 100%
+    );
+  }
+
+  .glyph-lottery__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+    will-change: transform, filter;
+    backface-visibility: hidden;
+  }
+
+  .glyph-lottery__space {
+    display: inline-block;
+    flex: none;
+    width: 0.55ch;
+    height: 1em;
+  }
 }

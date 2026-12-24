@@ -211,6 +211,17 @@ export function ProjectsPage() {
     return ['All', ...Array.from(set).sort()];
   }, []);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: PROJECTS.length };
+    for (const category of categories) {
+      if (category === 'All') continue;
+      counts[category] = PROJECTS.filter((project) =>
+        (project.categories ?? []).includes(category)
+      ).length;
+    }
+    return counts;
+  }, [categories]);
+
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return PROJECTS;
     return PROJECTS.filter((project) =>
@@ -257,32 +268,61 @@ export function ProjectsPage() {
         >
           {categories.map((category) => {
             const active = selectedCategory === category;
+            const categoryCount = categoryCounts[category] ?? 0;
 
             return (
               <button
                 key={category}
                 type="button"
                 aria-pressed={active}
+                aria-label={`${category}, ${categoryCount} ${categoryCount === 1 ? 'project' : 'projects'}`}
                 onClick={() => setSelectedCategory(category)}
-                className={`inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent ${
                   active
                     ? 'border-transparent bg-accent-fill text-white hover:bg-accent-fill-hover'
                     : 'glass-control border-line text-fg-muted hover:border-line-strong hover:bg-white/5 hover:text-fg'
                 }`}
               >
                 {category}
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold leading-none tabular-nums ${
+                    active
+                      ? 'bg-white/20 text-white'
+                      : 'bg-white/[0.06] text-fg-subtle'
+                  }`}
+                >
+                  {categoryCount}
+                </span>
               </button>
             );
           })}
         </div>
-        <p
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="text-sm text-fg-subtle"
-        >
-          Showing {count} {count === 1 ? 'project' : 'projects'}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-sm text-fg-subtle"
+          >
+            {selectedCategory === 'All'
+              ? `Showing ${count} ${count === 1 ? 'project' : 'projects'}`
+              : `Showing ${count} ${selectedCategory} ${count === 1 ? 'project' : 'projects'}`}
+          </p>
+          {selectedCategory !== 'All' ? (
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('All')}
+              aria-label="Clear category filter"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            >
+              Clear filter
+              <span aria-hidden="true" className="leading-none">
+                ×
+              </span>
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="mt-6">

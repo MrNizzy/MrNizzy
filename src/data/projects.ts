@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     status: 'Private build',
     tags: ['Kotlin', 'Jetpack Compose', 'WorkManager', 'Glance'],
     description:
-      'Offline Colombian holiday calendar that computes dates from Ley Emiliani and Meeus/Jones Easter, with a 1984–2100 explorer, local reminders and home-screen widgets.',
+      'Offline Colombian holiday calendar computing dates from Ley Emiliani and Meeus/Jones Easter, with a 1984–2100 explorer, reminders and home-screen widgets.',
     links: [],
   },
   {

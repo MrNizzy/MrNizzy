@@ -1,8 +1,7 @@
 import { MailIcon } from '../components/Icons';
 import { CONTACT_EMAIL } from '../data/home';
 
-const APP_NAME = 'MrNizzy';
-const LAST_UPDATED_ISO = '2025-04-05';
+const LAST_UPDATED_ISO = '2026-12-24';
 const LAST_UPDATED_FORMAT = new Intl.DateTimeFormat('es-CO', {
   day: 'numeric',
   month: 'long',
@@ -16,24 +15,34 @@ const MAILTO_HREF = `mailto:${CONTACT_EMAIL}`;
 
 const TOC_SECTIONS = [
   {
-    id: 'informacion',
+    id: 'apps',
     index: '01',
-    label: 'Qué información recogemos y por qué',
+    label: 'Aplicaciones cubiertas',
   },
   {
-    id: 'proximas',
+    id: 'datos',
     index: '02',
-    label: 'Próximas funcionalidades y tu privacidad',
+    label: 'Qué datos tratamos y para qué',
+  },
+  {
+    id: 'permisos',
+    index: '03',
+    label: 'Permisos y funciones por aplicación',
+  },
+  {
+    id: 'terceros',
+    index: '04',
+    label: 'Red, terceros y servicios de plataforma',
   },
   {
     id: 'seguridad',
-    index: '03',
-    label: 'Nuestras medidas de seguridad',
+    index: '05',
+    label: 'Conservación, eliminación y seguridad',
   },
   {
     id: 'derechos',
-    index: '04',
-    label: 'Ejercicio de derechos y contacto',
+    index: '06',
+    label: 'Tus derechos y contacto (Ley 1581 de 2012)',
   },
 ] as const;
 
@@ -51,6 +60,12 @@ const SECTION_HEADER_CLASS =
 
 const SECTION_CLASS =
   'scroll-mt-28 border-t border-line pt-7 sm:pt-9';
+
+const APP_CARD_CLASS =
+  'min-w-0 border-l-2 border-line pl-4 sm:pl-5';
+
+const CARD_CLASS =
+  'grid min-w-0 gap-4 rounded-xl border border-line bg-surface/30 p-5';
 
 export function PrivacyPage() {
   return (
@@ -76,8 +91,7 @@ export function PrivacyPage() {
             id="privacy-title"
             className="font-display text-[clamp(2rem,5.6vw,3.9rem)] font-bold leading-[1.02] tracking-[-0.035em] text-balance text-fg"
           >
-            Nuestro Compromiso con Tu Privacidad en {APP_NAME} y en App
-            Colombia
+            Política de Privacidad — Aplicaciones Android de MrNizzy
           </h1>
 
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] tracking-[0.02em] text-fg-subtle sm:text-xs">
@@ -90,13 +104,27 @@ export function PrivacyPage() {
             <span aria-hidden="true" className="text-line-strong">
               ·
             </span>
-            <span>Tiempo de lectura: 8 minutos</span>
+            <span>Tiempo de lectura: 7 minutos</span>
           </p>
 
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            En {APP_NAME}, tu privacidad es fundamental. Esta política explica
-            detalladamente cómo manejamos la información en nuestra aplicación
-            dedicada a la riqueza cultural, histórica y natural de Colombia.
+            Esta política describe cómo las cuatro aplicaciones Android
+            desarrolladas por MrNizzy (Brallan Hernandez) tratan los datos:
+            qué información manejan, con qué finalidad, qué permisos solicitan
+            y cómo puedes ejercer tus derechos. Las aplicaciones son{' '}
+            <strong className="font-semibold text-fg">Sprintaria</strong>,{' '}
+            <strong className="font-semibold text-fg">
+              Código de Policía Colombia
+            </strong>
+            ,{' '}
+            <strong className="font-semibold text-fg">
+              Código de Tránsito Colombia
+            </strong>{' '}
+            y{' '}
+            <strong className="font-semibold text-fg">
+              Calendario Festivo de Colombia
+            </strong>
+            .
           </p>
         </div>
       </header>
@@ -139,8 +167,8 @@ export function PrivacyPage() {
 
         <div className="grid min-w-0 gap-10 sm:gap-12">
           <section
-            id="informacion"
-            aria-labelledby="informacion-title"
+            id="apps"
+            aria-labelledby="apps-title"
             className={SECTION_CLASS}
           >
             <div className={SECTION_HEADER_CLASS}>
@@ -151,50 +179,83 @@ export function PrivacyPage() {
                 01
               </span>
               <h2
-                id="informacion-title"
+                id="apps-title"
                 className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
               >
-                Qué información recogemos y por qué
+                Aplicaciones cubiertas
               </h2>
             </div>
 
             <div className="mt-5 grid gap-5">
               <p className={PARAGRAPH_CLASS}>
-                Como aplicación informativa sin requisitos de registro inicial,
-                nuestra recolección de datos se limita estrictamente a:
+                Esta política aplica a las siguientes aplicaciones para Android
+                desarrolladas por MrNizzy (Brallan Hernandez), Colombia:
               </p>
 
-              <div className="grid min-w-0 gap-4 rounded-xl border border-line bg-surface/30 p-5">
-                <h3 className={SUBHEADING_CLASS}>
-                  Datos esenciales de funcionamiento:
-                </h3>
-                <ul role="list" className={LIST_CLASS}>
-                  <li>
-                    Información técnica del dispositivo (modelo, versión de
-                    Android)
-                  </li>
-                  <li>
-                    Métricas de uso anonimizadas (funcionalidades más accedidas)
-                  </li>
-                  <li>Registro de errores para mejorar estabilidad</li>
-                  <li>
-                    Preferencias regionales para contenido localizado
-                  </li>
-                </ul>
-                <div className="border-t border-line pt-4">
-                  <p className={PARAGRAPH_CLASS}>
-                    Estos datos nos ayudan a entender cómo nuestros usuarios
-                    interactúan con los contenidos sobre departamentos
-                    colombianos, especies nativas y patrimonio cultural.
+              <div className="grid min-w-0 gap-8 sm:gap-10">
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
+                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
+                    Aplicación Android para registrar entrenamientos de carrera
+                    y caminata. Funciona con un enfoque offline-first: guarda
+                    las rutas y sesiones localmente en el dispositivo y no
+                    requiere cuentas ni backend.
+                  </p>
+                </div>
+
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>
+                    Código de Policía Colombia
+                  </h3>
+                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
+                    Lector completamente offline de la Ley 1801 de 2016.
+                    Permite consultar el articulado, guardar favoritos y
+                    compartir artículos mediante el menú de compartir de
+                    Android.
+                  </p>
+                </div>
+
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>
+                    Código de Tránsito Colombia
+                  </h3>
+                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
+                    Lector completamente offline de la Ley 769 de 2002. El
+                    contenido normativo se incluye como activo empaquetado en
+                    la aplicación y se puede consultar sin conexión a internet.
+                  </p>
+                </div>
+
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>
+                    Calendario Festivo de Colombia
+                  </h3>
+                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
+                    Calendario offline de festivos colombianos. Permite
+                    consultar fechas festivas y configurar recordatorios
+                    locales opcionales, sin conexión a internet.
                   </p>
                 </div>
               </div>
+
+              <p className={PARAGRAPH_CLASS}>
+                Todas las aplicaciones se distribuyen para la plataforma
+                Android a través de Google Play Store. El responsable es
+                MrNizzy (Brallan Hernandez), con correo de contacto{' '}
+                <a
+                  href={MAILTO_HREF}
+                  className="font-medium break-all text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
             </div>
           </section>
 
           <section
-            id="proximas"
-            aria-labelledby="proximas-title"
+            id="datos"
+            aria-labelledby="datos-title"
             className={SECTION_CLASS}
           >
             <div className={SECTION_HEADER_CLASS}>
@@ -205,68 +266,294 @@ export function PrivacyPage() {
                 02
               </span>
               <h2
-                id="proximas-title"
+                id="datos-title"
                 className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
               >
-                Próximas funcionalidades y tu privacidad
+                Qué datos tratamos y para qué
               </h2>
             </div>
 
-            <div className="mt-5 grid gap-6">
+            <div className="mt-5 grid gap-5">
               <p className={PARAGRAPH_CLASS}>
-                Estamos trabajando en mejoras que requerirán nuevos flujos de
-                datos:
+                En las cuatro aplicaciones los datos permanecen almacenados
+                localmente en el dispositivo. Ninguna aplicación crea cuentas
+                de usuario, presenta telemetría o analítica, muestra anuncios
+                ni vende o comparte datos personales con terceros. Las
+                aplicaciones no dependen de servidores del desarrollador.
+              </p>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Datos locales en todas las aplicaciones
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  Las preferencias, los ajustes y la configuración de cada
+                  aplicación se guardan en el almacenamiento local del
+                  dispositivo. En los lectores normativos y en el calendario,
+                  esto incluye favoritos, ajustes de apariencia, recordatorios
+                  y datos de widgets locales.
+                </p>
+              </div>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Datos de actividad y ubicación en Sprintaria
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  Sprintaria es la única aplicación que trata datos de
+                  sensores y ubicación. Para registrar un entrenamiento, la
+                  aplicación almacena localmente los puntos de ruta GPS, los
+                  resúmenes derivados de cada sesión, los paquetes de mapas sin
+                  conexión descargados, las preferencias y, si el usuario lo
+                  decide, las fotos asociadas a una sesión. Estos datos se
+                  guardan en el almacenamiento privado de la aplicación
+                  (incluida la base de datos local Room).
+                </p>
+              </div>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Lo que no hacemos con los datos
+                </h3>
+                <ul role="list" className={LIST_CLASS}>
+                  <li>No solicitamos registro ni creamos cuentas de usuario.</li>
+                  <li>
+                    No recopilamos telemetría ni utilizamos SDK de analítica.
+                  </li>
+                  <li>No mostramos anuncios ni vendemos datos personales.</li>
+                  <li>
+                    No sincronizamos datos entre dispositivos ni los enviamos a
+                    servidores del desarrollador.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="permisos"
+            aria-labelledby="permisos-title"
+            className={SECTION_CLASS}
+          >
+            <div className={SECTION_HEADER_CLASS}>
+              <span
+                aria-hidden="true"
+                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
+              >
+                03
+              </span>
+              <h2
+                id="permisos-title"
+                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
+              >
+                Permisos y funciones por aplicación
+              </h2>
+            </div>
+
+            <div className="mt-5 grid gap-5">
+              <p className={PARAGRAPH_CLASS}>
+                Cada aplicación declara únicamente los permisos necesarios para
+                sus funciones. El detalle por aplicación es el siguiente:
               </p>
 
               <div className="grid min-w-0 gap-8 sm:gap-10">
-                <div className="min-w-0 border-l-2 border-line pl-4 sm:pl-5">
-                  <h3 className={SUBHEADING_CLASS}>
-                    Sistema de Cuentas (2025)
-                  </h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    Cuando implementemos el inicio de sesión:
-                  </p>
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>Sprintaria</h3>
                   <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
-                    <li>Almacenaremos solo el email y preferencias de usuario</li>
-                    <li>Permitiremos eliminación completa de cuenta</li>
                     <li>
-                      Implementaremos autenticación segura mediante
-                      autenticación de dos factores
-                    </li>
-                    <li>Ofreceremos opciones de privacidad personalizadas</li>
-                  </ul>
-                  <blockquote className="mt-4 max-w-2xl border-l-2 border-accent pl-4 text-base leading-relaxed text-fg-muted">
-                    <p>
                       <strong className="font-semibold text-fg">
-                        Importante:
+                        Ubicación precisa y aproximada
                       </strong>{' '}
-                      Nunca compartiremos tu dirección de email con terceros
-                      sin tu consentimiento explícito.
-                    </p>
-                  </blockquote>
+                      junto con un servicio de ubicación en primer plano para
+                      registrar rutas de carrera o caminata mientras la sesión
+                      está activa.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">
+                        Reconocimiento de actividad
+                      </strong>{' '}
+                      para detectar la actividad física durante el
+                      entrenamiento.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">
+                        Notificaciones
+                      </strong>{' '}
+                      para mostrar el estado de la grabación y avisos
+                      relacionados con la sesión.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">
+                        Recibir el inicio del sistema
+                      </strong>{' '}
+                      para mantener el funcionamiento previsto de los servicios
+                      y recordatorios de la aplicación tras reiniciar el
+                      dispositivo.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">
+                        Escritura en Health Connect
+                      </strong>{' '}
+                      (ejercicio, ruta de ejercicio y distancia) solicitada
+                      solo cuando el usuario inicia una exportación. Health
+                      Connect es un servicio de terceros de Google.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">Internet</strong>{' '}
+                      y estado de red utilizados únicamente para descargar
+                      paquetes opcionales de mapas sin conexión por ciudad. No
+                      existe cuenta ni backend asociado a esa descarga.
+                    </li>
+                    <li>
+                      <strong className="font-semibold text-fg">
+                        Fotos opcionales
+                      </strong>{' '}
+                      adjuntas a una sesión, almacenadas localmente en el
+                      dispositivo.
+                    </li>
+                    <li>
+                      Las exportaciones a GPX o a Health Connect son
+                      iniciadas por el usuario y los archivos o registros
+                      resultantes quedan fuera del control de la aplicación.
+                    </li>
+                  </ul>
                 </div>
 
-                <div className="min-w-0 border-l-2 border-line pl-4 sm:pl-5">
+                <div className={APP_CARD_CLASS}>
                   <h3 className={SUBHEADING_CLASS}>
-                    Suscripciones Premium (2025)
+                    Código de Policía Colombia
                   </h3>
-                  <p className={`mt-3 ${PARAGRAPH_CLASS}`}>
-                    Para acceder a contenido exclusivo:
-                  </p>
                   <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
                     <li>
-                      Procesaremos pagos mediante plataformas certificadas
-                      (Google Pay)
+                      No solicita permisos de ejecución (en tiempo de
+                      ejecución) ni declara permiso de internet.
                     </li>
                     <li>
-                      Almacenaremos solo el estado de suscripción, no datos
-                      financieros
+                      Guarda favoritos y ajustes localmente en el dispositivo.
                     </li>
+                    <li>No requiere cuentas ni sincronización.</li>
                     <li>
-                      Implementaremos sincronización segura entre dispositivos
+                      Compartir artículos solo ocurre cuando el usuario lo
+                      inicia mediante el menú de compartir de Android.
                     </li>
                   </ul>
                 </div>
+
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>
+                    Código de Tránsito Colombia
+                  </h3>
+                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
+                    <li>
+                      No solicita permisos de ejecución ni declara permiso de
+                      internet; no tiene acceso a la red en tiempo de
+                      ejecución.
+                    </li>
+                    <li>
+                      Guarda favoritos y ajustes localmente en el dispositivo.
+                    </li>
+                    <li>No requiere cuentas ni sincronización.</li>
+                    <li>
+                      El contenido normativo es un activo incluido en la
+                      aplicación y verificado por el proceso de construcción;
+                      las herramientas de autoría no forman parte del
+                      funcionamiento en tiempo de ejecución.
+                    </li>
+                  </ul>
+                </div>
+
+                <div className={APP_CARD_CLASS}>
+                  <h3 className={SUBHEADING_CLASS}>
+                    Calendario Festivo de Colombia
+                  </h3>
+                  <ul role="list" className={`mt-3 ${LIST_CLASS}`}>
+                    <li>
+                      Solicita únicamente el permiso opcional de notificaciones
+                      para los recordatorios locales que el usuario decida
+                      activar.
+                    </li>
+                    <li>No declara permiso de internet.</li>
+                    <li>
+                      Guarda apariencia, recordatorios y preferencias localmente
+                      en el dispositivo (DataStore), y los widgets funcionan de
+                      forma local.
+                    </li>
+                    <li>No requiere cuentas ni sincronización.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="terceros"
+            aria-labelledby="terceros-title"
+            className={SECTION_CLASS}
+          >
+            <div className={SECTION_HEADER_CLASS}>
+              <span
+                aria-hidden="true"
+                className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
+              >
+                04
+              </span>
+              <h2
+                id="terceros-title"
+                className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
+              >
+                Red, terceros y servicios de plataforma
+              </h2>
+            </div>
+
+            <div className="mt-5 grid gap-5">
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Uso de la red en Sprintaria
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  El único uso de la red en Sprintaria es la descarga opcional
+                  de paquetes de mapas sin conexión por ciudad. Esa descarga no
+                  requiere cuenta de usuario y no está asociada a un backend
+                  del desarrollador. Las otras tres aplicaciones funcionan
+                  completamente sin conexión.
+                </p>
+              </div>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Exportaciones a Health Connect (Google)
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  Si el usuario decide exportar una sesión a Health Connect, la
+                  escritura se realiza en un servicio de terceros de Google.
+                  El tratamiento posterior de esos registros se rige por los
+                  términos y las políticas de privacidad de Health Connect y de
+                  Google.
+                </p>
+              </div>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Distribución en Google Play
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  Las aplicaciones se distribuyen a través de Google Play
+                  Store. Los datos procesados por Google Play como plataforma
+                  de distribución están sujetos a las políticas y los términos
+                  de Google.
+                </p>
+              </div>
+
+              <div className={CARD_CLASS}>
+                <h3 className={SUBHEADING_CLASS}>
+                  Sin servidores propios ni venta de datos
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  El desarrollador no opera servidores ni backend para estas
+                  aplicaciones. No vendemos ni compartimos datos personales con
+                  terceros, no incluimos anuncios y no integramos SDK de
+                  analítica.
+                </p>
               </div>
             </div>
           </section>
@@ -281,45 +568,62 @@ export function PrivacyPage() {
                 aria-hidden="true"
                 className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
               >
-                03
+                05
               </span>
               <h2
                 id="seguridad-title"
                 className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
               >
-                Nuestras medidas de seguridad
+                Conservación, eliminación y seguridad
               </h2>
             </div>
 
             <div className="mt-5 grid gap-5">
-              <p className={PARAGRAPH_CLASS}>Protegemos tus datos mediante:</p>
-
-              <ul
-                role="list"
-                aria-label="Medidas de seguridad"
-                className="grid gap-6 sm:grid-cols-3"
-              >
-                <li className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>Cifrado Avanzado</h3>
+              <div className="grid min-w-0 gap-6 sm:grid-cols-2">
+                <div className="min-w-0 border-t border-line pt-4">
+                  <h3 className={SUBHEADING_CLASS}>
+                    Almacenamiento local y eliminación
+                  </h3>
                   <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    Implementación de protocolos de cifrado de vanguardia
+                    Los datos se guardan en el almacenamiento local o privado
+                    de cada aplicación. Desinstalar la aplicación o borrar sus
+                    datos almacenados elimina la información local asociada.
                   </p>
-                </li>
-                <li className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>Almacenamiento Seguro</h3>
+                </div>
+                <div className="min-w-0 border-t border-line pt-4">
+                  <h3 className={SUBHEADING_CLASS}>
+                    Copias exportadas y Health Connect
+                  </h3>
                   <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    Protección de datos en reposo mediante tecnologías de
-                    cifrado avanzadas
+                    Los archivos GPX exportados y los registros enviados a
+                    Health Connect son copias controladas por el usuario fuera
+                    de la aplicación. No existe información en servidores del
+                    desarrollador que deba eliminarse.
                   </p>
-                </li>
-                <li className="min-w-0 border-t border-line pt-4">
-                  <h3 className={SUBHEADING_CLASS}>Auditorías Regulares</h3>
+                </div>
+                <div className="min-w-0 border-t border-line pt-4">
+                  <h3 className={SUBHEADING_CLASS}>
+                    Diseño offline-first y sin telemetría
+                  </h3>
                   <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
-                    Realización de revisiones periódicas de seguridad por
-                    expertos
+                    Las aplicaciones están diseñadas para funcionar localmente,
+                    sin telemetría ni analítica. La recopilación se limita a
+                    los datos necesarios para las funciones descritas en esta
+                    política.
                   </p>
-                </li>
-              </ul>
+                </div>
+                <div className="min-w-0 border-t border-line pt-4">
+                  <h3 className={SUBHEADING_CLASS}>
+                    Seguridad razonable y cambios
+                  </h3>
+                  <p className={`mt-2 ${PARAGRAPH_CLASS}`}>
+                    Aplicamos medidas razonables para proteger la información,
+                    aunque ningún sistema es completamente infalible ni 100 %
+                    seguro. Los cambios en esta política se publicarán en esta
+                    página con la fecha de actualización correspondiente.
+                  </p>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -333,20 +637,28 @@ export function PrivacyPage() {
                 aria-hidden="true"
                 className="shrink-0 font-mono text-[0.68rem] font-semibold tabular-nums text-accent"
               >
-                04
+                06
               </span>
               <h2
                 id="derechos-title"
                 className="min-w-0 font-display text-2xl font-bold tracking-[-0.03em] text-fg sm:text-3xl"
               >
-                Ejercicio de derechos y contacto
+                Tus derechos y contacto (Ley 1581 de 2012)
               </h2>
             </div>
 
             <div className="mt-5 grid gap-5">
-              <p className={PARAGRAPH_CLASS}>
-                De acuerdo con la Ley 1581 de 2012 de Colombia, puedes:
-              </p>
+              <div className="grid gap-4">
+                <h3 className={SUBHEADING_CLASS}>
+                  Derechos de acceso, corrección y eliminación
+                </h3>
+                <p className={PARAGRAPH_CLASS}>
+                  De acuerdo con la Ley 1581 de 2012 de Colombia, puedes
+                  solicitar el acceso a tus datos, pedir la corrección de
+                  información inexacta y solicitar la eliminación de tus datos
+                  personales.
+                </p>
+              </div>
 
               <ul role="list" className={LIST_CLASS}>
                 <li>Solicitar acceso a tus datos almacenados</li>
@@ -354,7 +666,16 @@ export function PrivacyPage() {
                 <li>Solicitar eliminación de datos personales</li>
               </ul>
 
+              <p className={PARAGRAPH_CLASS}>
+                Como los datos se almacenan localmente en tu dispositivo, la
+                mayoría de las acciones se realizan directamente en el mismo
+                dispositivo, por ejemplo al borrar los datos de la aplicación o
+                desinstalarla. Para consultas o solicitudes sobre privacidad
+                también puedes escribir al correo de contacto.
+              </p>
+
               <div className="grid min-w-0 gap-3 border-t border-b border-line py-5 sm:py-6">
+                <h3 className={SUBHEADING_CLASS}>Canal de contacto</h3>
                 <p className={PARAGRAPH_CLASS}>
                   Para ejercer tus derechos o consultas sobre privacidad:
                 </p>
@@ -371,8 +692,10 @@ export function PrivacyPage() {
 
           <footer className="border-t border-line pt-5 text-sm leading-relaxed text-fg-subtle">
             <p className="max-w-2xl">
-              Esta política aplica para todas las versiones disponibles en
-              Google Play Store y futuras actualizaciones.
+              Esta política aplica a las versiones distribuidas a través de
+              Google Play Store y a futuras actualizaciones. Recomendamos
+              revisar la ficha de la tienda y las declaraciones de privacidad
+              aplicables de cada aplicación.
             </p>
           </footer>
         </div>

@@ -88,7 +88,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
 export const SOCIAL_ITEMS: readonly SocialItem[] = [
   { label: 'GitHub', link: 'https://github.com/MrNizzy' },
   { label: 'LinkedIn', link: 'https://www.linkedin.com/in/mrnizzy/' },
-  { label: 'YouTube', link: 'https://www.youtube.com/@MrNizzy' },
 ];
 
 export const ROLE_WORDS = [
@@ -507,14 +506,6 @@ export const OFF_CLOCK_ITEMS: readonly OffClockItem[] = [
     text: 'I like to write, watch anime and play video games',
   },
   {
-    icon: '/icons/Nerd Face.png',
-    text: 'I have a',
-    link: {
-      text: 'YouTube Channel',
-      url: 'https://www.youtube.com/@MrNizzy',
-    },
-  },
-  {
     icon: '/icons/Smiling Face with Heart-Eyes.png',
     text: 'Love the science and cats 😺',
   },
@@ -534,11 +525,5 @@ export const CONTACT_CHANNELS: readonly ContactChannel[] = [
     url: 'https://github.com/MrNizzy',
     purpose: 'Code and open source',
     icon: '/icons/github.svg',
-  },
-  {
-    name: 'YouTube',
-    url: 'https://www.youtube.com/@MrNizzy',
-    purpose: 'Tutorials and videos',
-    icon: '/icons/youtube.svg',
   },
 ];

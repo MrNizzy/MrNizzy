@@ -74,7 +74,7 @@ export function ConnectSection() {
           </span>
         </div>
 
-        <ul role="list" className="grid gap-2 sm:grid-cols-3 sm:gap-3">
+        <ul role="list" className="grid gap-2 sm:grid-cols-2 sm:gap-3">
           {CONTACT_CHANNELS.map((channel) => (
             <li key={channel.name}>
               <a

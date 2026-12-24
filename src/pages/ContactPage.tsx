@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
+import StarBorder from '../components/reactbits/StarBorder';
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -188,10 +189,34 @@ export function ContactPage() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+            <StarBorder
+              as="a"
+              href={MAILTO_HREF}
+              color="#fbcfe8"
+              trailColor="#f472b6"
+              duration={3.4}
+              thickness={1.5}
+              radius={999}
+              trailLength={0.35}
+              stars={2}
+              glow={0.7}
+              direction="clockwise"
+              hover="lap"
+              clickPulse
+              theme="dark"
+              backgroundColor="#db2777"
+              textColor="#ffffff"
+              borderColor="rgba(255, 255, 255, 0.28)"
+              className="w-full px-7 py-3.5 text-base font-semibold sm:w-auto"
+            >
+              <MailIcon className="size-5" />
+              Email me
+            </StarBorder>
+
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
+              className="glass-control inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
             >
               {copyState === 'copied' ? (
                 <CheckIcon className="size-4 shrink-0" />
@@ -208,14 +233,6 @@ export function ContactPage() {
                     : 'Copy email'}
               </span>
             </button>
-
-            <a
-              href={MAILTO_HREF}
-              className="glass-control inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
-            >
-              <MailIcon className="size-4 shrink-0" />
-              <span>Write an email</span>
-            </a>
           </div>
         </div>
 

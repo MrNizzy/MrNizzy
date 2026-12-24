@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { AmbientBackground } from './components/AmbientBackground';
 import StaggeredMenu from './components/reactbits/StaggeredMenu';
 import { MENU_ITEMS, SOCIAL_ITEMS } from './data/home';
 import { AboutPage } from './pages/AboutPage';
@@ -21,8 +22,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
   return (
     <div id="top" className="relative flex min-h-svh flex-col bg-canvas">
+      <AmbientBackground variant={isHome ? 'home' : 'page'} />
+
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
@@ -50,7 +56,7 @@ export default function App() {
         socialItems={SOCIAL_ITEMS}
       />
 
-      <main id="main" className="flex-1">
+      <main id="main" className="relative z-10 flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
@@ -62,7 +68,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="relative z-10 border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>Designed and built by MrNizzy · 2026</p>
           <div className="flex items-center justify-between gap-6 sm:justify-end">

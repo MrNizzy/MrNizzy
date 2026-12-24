@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import Counter from './reactbits/Counter';
-import Dither from './reactbits/Dither';
 import ProfileCard from './reactbits/ProfileCard';
 import GlyphLottery from './GlyphLottery';
 import { SpotlightPanel } from './SpotlightPanel';
@@ -32,45 +31,6 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] overflow-hidden lg:min-h-[calc(100svh-4rem)]"
     >
-      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
-        <div className="hero-fallback absolute inset-0" />
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_100%)]">
-          <Dither
-            waveSpeed={0.06}
-            waveFrequency={2.6}
-            waveAmplitude={0.32}
-            waveColor="#f472b6"
-            backgroundColor="#0a0a0f"
-            colorNum={4}
-            pixelSize={4}
-            scale={0.95}
-            contrast={1.1}
-            brightness={-0.02}
-            palette={[
-              '#0a0a0f',
-              '#0f0a17',
-              '#181024',
-              '#25133d',
-              '#3f1d7a',
-              '#6d28d9',
-              '#9d174d',
-              '#f472b6',
-            ]}
-            ditherMode="bayer4"
-            disableAnimation={prefersReducedMotion}
-            enableMouseInteraction={!prefersReducedMotion}
-            mouseRadius={0.85}
-            mouseStrength={0.9}
-            mouseEffect="reveal"
-            trail={0.55}
-            clickRipple
-            intro
-            className="pointer-events-none opacity-70"
-          />
-        </div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.08),transparent_54%),linear-gradient(180deg,rgba(10,10,15,0.38)_0%,rgba(10,10,15,0.76)_58%,#0a0a0f_100%)]" />
-      </div>
-
       <div className="relative z-10 mx-auto grid w-full max-w-6xl content-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
         <div className="grid min-w-0 gap-6 sm:gap-7">
           <div className="flex w-fit max-w-full flex-col gap-2">

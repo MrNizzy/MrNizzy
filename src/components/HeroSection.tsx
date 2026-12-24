@@ -1,12 +1,59 @@
+import { lazy, Suspense } from 'react';
 import Counter from './reactbits/Counter';
 import Dither from './reactbits/Dither';
 import SplitFlapText from './reactbits/SplitFlapText';
+import { SpotlightPanel } from './SpotlightPanel';
 import { HERO, ROLE_WORDS } from '../data/home';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { ArrowDownIcon } from './Icons';
 
+const Lanyard = lazy(() => import('./reactbits/Lanyard'));
+
+function ProfileBadge() {
+  return (
+    <div className="relative w-fit p-3">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 left-0.5 size-2.5 rounded-[2px] bg-accent"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 right-0.5 size-2.5 rounded-[2px] bg-iris"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1.5 left-1.5 size-2.5 rounded-[2px] bg-iris"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1.5 bottom-1.5 size-2.5 rounded-[2px] bg-accent"
+      />
+      <SpotlightPanel className="rounded-2xl p-2.5" spotlightSize={220}>
+        <picture>
+          <source
+            srcSet="/profile-badge-480.jpg 480w, /profile-badge-960.jpg 960w"
+            sizes="(min-width: 40rem) 12rem, 10rem"
+          />
+          <img
+            src="/profile-badge-480.jpg"
+            alt="Brallan Hernandez (MrNizzy)"
+            width={960}
+            height={1280}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[3/4] w-40 rounded-2xl object-cover sm:w-48"
+          />
+        </picture>
+      </SpotlightPanel>
+    </div>
+  );
+}
+
 export function HeroSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const showLanyard = isDesktop && !prefersReducedMotion;
 
   return (
     <section
@@ -53,7 +100,7 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.08),transparent_54%),linear-gradient(180deg,rgba(10,10,15,0.38)_0%,rgba(10,10,15,0.76)_58%,#0a0a0f_100%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl content-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl content-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
         <div className="grid min-w-0 gap-6 sm:gap-7">
           <div className="flex w-fit max-w-full flex-col gap-2">
             <div className="flex items-center justify-between gap-4 px-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-fg-subtle">
@@ -64,7 +111,7 @@ export function HeroSection() {
                 <span className="size-1.5 rounded-[2px] bg-fg-subtle" />
               </span>
             </div>
-            <div className="glass-panel max-w-full rounded-xl px-3 py-2.5 sm:px-4 sm:py-3">
+            <SpotlightPanel className="max-w-full rounded-xl px-3 py-2.5 sm:px-4 sm:py-3">
               <SplitFlapText
                 words={[...ROLE_WORDS]}
                 padTo={20}
@@ -87,7 +134,7 @@ export function HeroSection() {
                 className="max-w-full"
                 aria-label="Current roles: Full-stack developer, Angular and NestJS, Kotlin and Compose, offline-first"
               />
-            </div>
+            </SpotlightPanel>
           </div>
 
           <h1
@@ -118,81 +165,95 @@ export function HeroSection() {
             </a>
           </div>
 
-          <dl className="glass-panel mt-1 grid overflow-hidden rounded-2xl sm:grid-cols-3">
-            {HERO.metrics.map((metric, index) => (
-              <div
-                key={metric.label}
-                className={[
-                  'grid gap-1 px-4 py-4',
-                  index > 0
-                    ? 'border-t border-line sm:border-l sm:border-t-0'
-                    : '',
-                ].join(' ')}
-              >
-                <dt className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-fg">
-                  <Counter
-                    value={metric.value}
-                    suffix={metric.suffix}
-                    duration={1.15}
-                    bounce={0.18}
-                    stagger={0.05}
-                    fontSize="1em"
-                    motionBlur
-                    intro
-                  />
-                </dt>
-                <dd className="text-sm leading-snug text-fg-muted">
-                  {metric.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <SpotlightPanel className="mt-1 rounded-2xl" spotlightSize={320}>
+            <dl className="grid overflow-hidden sm:grid-cols-3">
+              {HERO.metrics.map((metric, index) => (
+                <div
+                  key={metric.label}
+                  className={[
+                    'grid gap-1 px-4 py-4',
+                    index > 0
+                      ? 'border-t border-line sm:border-l sm:border-t-0'
+                      : '',
+                  ].join(' ')}
+                >
+                  <dt className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-fg">
+                    <Counter
+                      value={metric.value}
+                      suffix={metric.suffix}
+                      duration={1.15}
+                      bounce={0.18}
+                      stagger={0.05}
+                      fontSize="1em"
+                      motionBlur
+                      intro
+                    />
+                  </dt>
+                  <dd className="text-sm leading-snug text-fg-muted">
+                    {metric.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </SpotlightPanel>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
+        <div className="flex w-full flex-col items-center gap-4">
+          {showLanyard ? (
+            <Suspense fallback={<ProfileBadge />}>
+              <div className="relative h-[30rem] w-full max-w-[20rem] lg:h-[34rem]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 -left-1 z-10 size-2.5 rounded-[2px] bg-accent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 -right-1 z-10 size-2.5 rounded-[2px] bg-iris"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2 bottom-8 z-10 size-2.5 rounded-[2px] bg-accent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 -left-2.5 z-10 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
+                />
+                <Lanyard
+                  frontImage="/profile-badge-960.jpg"
+                  orientation="portrait"
+                  imageFit="cover"
+                  cardColor="#171722"
+                  finish="glossy"
+                  cornerRadius={0.28}
+                  size={0.95}
+                  anchor="center"
+                  strapLength={0.55}
+                  strapColor="#111118"
+                  strapWidth={0.6}
+                  metal="silver"
+                  interactive
+                  intro
+                  breeze={0.35}
+                  gravity={1}
+                  damping={0.55}
+                  elasticity={0.5}
+                  className="h-full w-full"
+                />
+              </div>
+            </Suspense>
+          ) : (
+            <ProfileBadge />
+          )}
+
           <a
             href="https://github.com/MrNizzy"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative mx-auto block aspect-square w-36 rounded-full border border-line-strong bg-surface/60 p-2 shadow-[0_24px_70px_-32px_rgba(0,0,0,0.95)] sm:w-44 lg:mx-0 lg:w-full lg:max-w-[17rem]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/40 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-1.5 -left-1.5 size-2.5 rounded-[2px] bg-accent"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-1.5 -right-1.5 size-2.5 rounded-[2px] bg-iris"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -bottom-1.5 size-2.5 rounded-[2px] bg-accent"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 -left-2.5 size-1.5 -translate-y-1/2 rounded-[2px] bg-iris"
-            />
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/mrnizzy-96.avif 96w, /mrnizzy-192.avif 192w, /mrnizzy-320.avif 320w, /mrnizzy-640.avif 640w"
-                sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 11rem, 9rem"
-              />
-              <source
-                type="image/webp"
-                srcSet="/mrnizzy-96.webp 96w, /mrnizzy-192.webp 192w, /mrnizzy-320.webp 320w, /mrnizzy-640.webp 640w"
-                sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 11rem, 9rem"
-              />
-              <img
-                src="/mrnizzy-320.webp"
-                alt="MrNizzy"
-                width="320"
-                height="320"
-                className="size-full rounded-full object-cover"
-                decoding="async"
-              />
-            </picture>
-            <span className="sr-only">on GitHub (opens in a new tab)</span>
+            GitHub
+            <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>

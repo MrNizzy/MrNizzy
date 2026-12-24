@@ -1,14 +1,18 @@
 import StarBorder from './reactbits/StarBorder';
+import { SpotlightPanel } from './SpotlightPanel';
 import { CONTACT_CHANNELS, CONTACT_EMAIL } from '../data/home';
 import { ArrowUpRightIcon, MailIcon } from './Icons';
 
 export function ConnectSection() {
   return (
-    <section
-      id="connect"
-      aria-labelledby="connect-title"
-      className="glass-panel relative scroll-mt-24 overflow-hidden rounded-[1.75rem] p-6 sm:p-8 lg:p-10"
-    >
+    <section id="connect" aria-labelledby="connect-title" className="scroll-mt-24">
+      <SpotlightPanel
+        className="relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 lg:p-10"
+        spotlightColor="#f472b6"
+        spotlightSize={460}
+        intensity={0.16}
+        borderGlow={0.7}
+      >
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-5 right-5 flex items-center gap-1"
@@ -101,6 +105,7 @@ export function ConnectSection() {
           ))}
         </ul>
       </div>
+      </SpotlightPanel>
     </section>
   );
 }

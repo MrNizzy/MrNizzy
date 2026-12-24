@@ -1,5 +1,6 @@
 import { CAREER_ROLES, EDUCATION } from '../data/home';
 import { SectionHeading } from './SectionHeading';
+import { SpotlightPanel } from './SpotlightPanel';
 
 interface TextSegment {
   text: string;
@@ -44,7 +45,8 @@ export function ExperienceSection() {
                 aria-hidden="true"
                 className="absolute top-7 -left-[1.6rem] size-3 rounded-[2px] border border-canvas bg-accent sm:-left-[2.375rem]"
               />
-              <article className="glass-panel grid items-start gap-4 rounded-card p-5 sm:p-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-x-8">
+              <article>
+                <SpotlightPanel className="grid items-start gap-4 rounded-card p-5 sm:p-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-x-8">
                 <div className="grid content-start gap-1.5">
                   <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-fg">
                     {role.company}
@@ -99,20 +101,26 @@ export function ExperienceSection() {
                     ))}
                   </ul>
                 </div>
+                </SpotlightPanel>
               </article>
             </li>
           ))}
         </ol>
 
-        <aside className="glass-panel flex items-start gap-3 rounded-card px-5 py-4 text-sm leading-relaxed text-fg-muted">
-          <span
-            aria-hidden="true"
-            className="mt-1.5 size-2 shrink-0 rounded-[2px] bg-iris"
-          />
-          <p>
-            <strong className="font-semibold text-fg">Education.</strong>{' '}
-            {EDUCATION}
-          </p>
+        <aside>
+          <SpotlightPanel
+            className="flex items-start gap-3 rounded-card px-5 py-4 text-sm leading-relaxed text-fg-muted"
+            spotlightColor="#7c3aed"
+          >
+            <span
+              aria-hidden="true"
+              className="mt-1.5 size-2 shrink-0 rounded-[2px] bg-iris"
+            />
+            <p>
+              <strong className="font-semibold text-fg">Education.</strong>{' '}
+              {EDUCATION}
+            </p>
+          </SpotlightPanel>
         </aside>
       </div>
     </section>

@@ -51,7 +51,7 @@
   --ds-glass-panel-highlight: rgb(255 255 255 / 0.06);
   --ds-glass-panel-shadow: 0 24px 60px -34px rgb(0 0 0 / 0.9);
   --ds-glass-control-bg: color-mix(in srgb, var(--ds-surface) 66%, transparent);
-  --ds-glass-menu-bg: rgb(12 12 18 / 0.94);
+  --ds-glass-menu-bg: var(--ds-surface);
   --ds-glass-menu-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.9);
   --ds-glass-bar-bg: color-mix(in srgb, var(--ds-canvas) 82%, transparent);
   --ds-glass-bar-border: rgb(255 255 255 / 0.08);
@@ -114,7 +114,7 @@
   --ds-glass-panel-highlight: rgb(255 255 255 / 0.7);
   --ds-glass-panel-shadow: 0 24px 60px -34px rgb(24 24 27 / 0.18);
   --ds-glass-control-bg: color-mix(in srgb, var(--ds-surface) 66%, transparent);
-  --ds-glass-menu-bg: color-mix(in srgb, var(--ds-surface) 94%, transparent);
+  --ds-glass-menu-bg: var(--ds-surface);
   --ds-glass-menu-shadow: -24px 0 60px -30px rgb(24 24 27 / 0.18);
   --ds-glass-bar-bg: color-mix(in srgb, var(--ds-canvas) 82%, transparent);
   --ds-glass-bar-border: rgb(0 0 0 / 0.08);
@@ -178,7 +178,7 @@
     --ds-glass-panel-highlight: rgb(255 255 255 / 0.7);
     --ds-glass-panel-shadow: 0 24px 60px -34px rgb(24 24 27 / 0.18);
     --ds-glass-control-bg: color-mix(in srgb, var(--ds-surface) 66%, transparent);
-    --ds-glass-menu-bg: color-mix(in srgb, var(--ds-surface) 94%, transparent);
+    --ds-glass-menu-bg: var(--ds-surface);
     --ds-glass-menu-shadow: -24px 0 60px -30px rgb(24 24 27 / 0.18);
     --ds-glass-bar-bg: color-mix(in srgb, var(--ds-canvas) 82%, transparent);
     --ds-glass-bar-border: rgb(0 0 0 / 0.08);
@@ -225,7 +225,7 @@
 :root[data-perf="low"] {
   --ds-glass-panel-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
   --ds-glass-control-bg: color-mix(in srgb, var(--ds-surface) 96%, transparent);
-  --ds-glass-menu-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
+  --ds-glass-menu-bg: var(--ds-surface);
   --ds-glass-bar-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
   --ds-spotlight-surface: color-mix(in srgb, var(--ds-surface) 95%, transparent);
   --glass-blur-panel: none;
@@ -242,7 +242,7 @@
   :root {
     --ds-glass-panel-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
     --ds-glass-control-bg: color-mix(in srgb, var(--ds-surface) 96%, transparent);
-    --ds-glass-menu-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
+    --ds-glass-menu-bg: var(--ds-surface);
     --ds-glass-bar-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
     --ds-spotlight-surface: color-mix(in srgb, var(--ds-surface) 95%, transparent);
     --glass-blur-panel: none;

@@ -795,7 +795,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   .sm-scope .sm-toggle { gap: 0.5rem; padding: 0.5rem 0.7rem; font-size: 0.78rem; }
 }
 .sm-scope .staggered-menu-wrapper[data-scrolled]:not([data-open]) .staggered-menu-header { background-color: var(--ds-glass-bar-bg); -webkit-backdrop-filter: var(--glass-blur-panel); backdrop-filter: var(--glass-blur-panel); border-bottom-color: var(--ds-line); box-shadow: var(--ds-glass-bar-shadow); }
-.sm-scope .staggered-menu-wrapper[data-open] .staggered-menu-header { background-color: transparent; border-bottom-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sm-scope .staggered-menu-wrapper[data-open] .staggered-menu-header { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom-color: transparent !important; box-shadow: none !important; transition: none; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding-left: 0.25rem; padding-right: 0.75rem; user-select: none; pointer-events: auto; color: var(--ds-fg); text-decoration: none; border-radius: 999px; }
 .sm-scope .sm-logo:focus-visible { outline: 2px solid var(--sm-accent, var(--ds-accent)); outline-offset: 4px; }
@@ -814,10 +814,10 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .sm-line { display: none !important; }
-.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(260px, 38vw, 420px); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); backdrop-filter: var(--glass-blur-panel); -webkit-backdrop-filter: var(--glass-blur-panel); display: flex; flex-direction: column; padding: 6em 2em 2em 2em; overflow-y: auto; overflow-x: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(430px, 38vw, 460px); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); display: flex; flex-direction: column; padding: 6em 2em 2em 2em; overflow-y: auto; overflow-x: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
 .sm-scope .staggered-menu-panel[aria-hidden='true'] { pointer-events: none; }
 .sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--ds-line); }
-.sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(260px, 38vw, 420px); pointer-events: none; z-index: 5; }
+.sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(430px, 38vw, 460px); pointer-events: none; z-index: 5; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
 .sm-scope .sm-prelayer { position: absolute; top: 0; right: 0; height: 100%; width: 100%; transform: translateX(0); }
 .sm-scope .sm-panel-inner { flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
@@ -842,8 +842,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-item:focus-visible { outline: 2px solid var(--sm-accent, var(--ds-accent)); outline-offset: 4px; border-radius: 4px; }
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
 .sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.14em; right: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(0.7rem, 2.2vw, 0.9rem); font-weight: 400; color: var(--sm-accent, var(--ds-accent)); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
-@media (max-width: 1024px) {
-  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; }
+@media (max-width: 767px) {
+  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; border-right: 0; }
   .sm-scope .sm-prelayers { width: 100%; }
 }
       `}</style>

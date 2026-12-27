@@ -12,6 +12,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { ProjectCaseStudyPage } from './pages/ProjectCaseStudyPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 
@@ -79,6 +80,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/contact" element={<ContactPage />} />

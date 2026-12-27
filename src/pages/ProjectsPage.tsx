@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
-import { ArrowUpRightIcon, GithubIcon } from '../components/Icons';
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GithubIcon,
+} from '../components/Icons';
 import { SpotlightPanel } from '../components/SpotlightPanel';
 import {
   PROJECTS,
@@ -62,6 +67,7 @@ const PROJECTS_COPY = {
     'Tecnologías usadas en',
   ),
   more: localized('more', 'más'),
+  viewCaseStudy: localized('View case study', 'Ver caso de estudio'),
 };
 
 function ProjectScreenshot({
@@ -80,24 +86,13 @@ function ProjectScreenshot({
   const alt = `${t(PROJECTS_COPY.screenshotOf)} ${project.title}`;
 
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-xl border border-line bg-canvas">
-      {failed || !sources.srcset ? (
-        <img
-          src={sources.src}
-          alt={alt}
-          width={1280}
-          height={720}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          className={imageClassName}
-        />
-      ) : (
-        <picture>
-          <source
-            type="image/webp"
-            srcSet={sources.srcset}
-            sizes={SCREENSHOT_SIZES}
-          />
+    <Link
+      to={`/projects/${project.slug}`}
+      aria-label={`${t(PROJECTS_COPY.viewCaseStudy)}: ${project.title}`}
+      className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+    >
+      <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-canvas">
+        {failed || !sources.srcset ? (
           <img
             src={sources.src}
             alt={alt}
@@ -105,25 +100,42 @@ function ProjectScreenshot({
             height={720}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
-            onError={() => setFailed(true)}
             className={imageClassName}
           />
-        </picture>
-      )}
+        ) : (
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={sources.srcset}
+              sizes={SCREENSHOT_SIZES}
+            />
+            <img
+              src={sources.src}
+              alt={alt}
+              width={1280}
+              height={720}
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+              onError={() => setFailed(true)}
+              className={imageClassName}
+            />
+          </picture>
+        )}
 
-      {project.hoverImage ? (
-        <img
-          src={project.hoverImage}
-          alt=""
-          aria-hidden="true"
-          width={1920}
-          height={1440}
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 size-full translate-y-2 scale-[0.97] object-cover object-center opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100"
-        />
-      ) : null}
-    </div>
+        {project.hoverImage ? (
+          <img
+            src={project.hoverImage}
+            alt=""
+            aria-hidden="true"
+            width={1920}
+            height={1440}
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 size-full translate-y-2 scale-[0.97] object-cover object-center opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100"
+          />
+        ) : null}
+      </div>
+    </Link>
   );
 }
 
@@ -165,7 +177,12 @@ function ProjectCard({
           title={project.title}
           className="line-clamp-2 min-h-[3.4rem] font-display text-xl font-bold leading-[1.2] tracking-[-0.02em] break-words text-fg sm:min-h-[3.5rem] sm:text-[1.35rem]"
         >
-          {project.title}
+          <Link
+            to={`/projects/${project.slug}`}
+            className="rounded-sm transition-colors hover:text-accent"
+          >
+            {project.title}
+          </Link>
         </h2>
 
         <p
@@ -199,49 +216,63 @@ function ProjectCard({
         </ul>
 
         <div className="mt-auto flex min-h-[2.75rem] flex-wrap items-center gap-2">
-          {hasLinks
-            ? project.links.map((link, linkIndex) => {
-                const isGithub = isGithubUrl(link.url);
-                const isPrimary = linkIndex === 0;
+          {project.links.map((link, linkIndex) => {
+            const isGithub = isGithubUrl(link.url);
+            const isPrimary = linkIndex === 0;
 
-                return (
-                  <a
-                    key={`${link.url}`}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={
-                      isPrimary
-                        ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
-                        : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10'
-                    }
-                  >
-                    {isGithub ? (
-                      <GithubIcon className="size-4 shrink-0" />
-                    ) : null}
-                    {t(link.text)}
-                    {!isGithub ? (
-                      <ArrowUpRightIcon className="size-4 shrink-0" />
-                    ) : null}
-                    <span className="sr-only">
-                      {' '}
-                      {t(PROJECTS_COPY.forItem)} {project.title}
-                      {t(PROJECTS_COPY.opensNewTab)}
-                    </span>
-                  </a>
-                );
-              })
-            : project.status
-              ? (
-                  <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 shrink-0 rounded-[2px] bg-accent"
-                    />
-                    {t(project.status)}
-                  </span>
-                )
-              : null}
+            return (
+              <a
+                key={`${link.url}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  isPrimary
+                    ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
+                    : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10'
+                }
+              >
+                {isGithub ? (
+                  <GithubIcon className="size-4 shrink-0" />
+                ) : null}
+                {t(link.text)}
+                {!isGithub ? (
+                  <ArrowUpRightIcon className="size-4 shrink-0" />
+                ) : null}
+                <span className="sr-only">
+                  {' '}
+                  {t(PROJECTS_COPY.forItem)} {project.title}
+                  {t(PROJECTS_COPY.opensNewTab)}
+                </span>
+              </a>
+            );
+          })}
+
+          <Link
+            to={`/projects/${project.slug}`}
+            className={
+              hasLinks
+                ? 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10'
+                : 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
+            }
+          >
+            {t(PROJECTS_COPY.viewCaseStudy)}
+            <ArrowRightIcon className="size-4 shrink-0" />
+            <span className="sr-only">
+              {' '}
+              {t(PROJECTS_COPY.forItem)} {project.title}
+            </span>
+          </Link>
+
+          {!hasLinks && project.status ? (
+            <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-[2px] bg-accent"
+              />
+              {t(project.status)}
+            </span>
+          ) : null}
         </div>
       </SpotlightPanel>
     </li>

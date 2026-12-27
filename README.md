@@ -7,16 +7,16 @@
 
 <p>
   <a href="https://mrnizzy.pages.dev/">
-    <img height="28" src="https://img.shields.io/badge/Portfolio-D61F69?style=flat-square&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMiAxMmgyME0xMiAyYTE1IDE1IDAgMCAxIDAgMjBNMTIgMmExNSAxNSAwIDAgMCAwIDIwIi8%2BPC9zdmc%2B" alt="Portfolio" />
+    <img height="28" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/portfolio.svg" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/mrnizzy/">
-    <img height="28" src="https://img.shields.io/badge/LinkedIn-30363D?style=flat-square&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMSAxIDAtNC4xMjUgMi4wNjIgMi4wNjIgMCAwIDEgMCA0LjEyNXpNNy4xMTkgMjAuNDUySDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B" alt="LinkedIn" />
+    <img height="28" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/linkedin.svg" alt="LinkedIn" />
   </a>
   <a href="https://github.com/MrNizzy">
-    <img height="28" src="https://img.shields.io/badge/GitHub-30363D?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub" />
+    <img height="28" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/github.svg" alt="GitHub" />
   </a>
   <a href="mailto:mr.nizzy@proton.me">
-    <img height="28" src="https://img.shields.io/badge/Email-30363D?style=flat-square&amp;logo=protonmail&amp;logoColor=white" alt="Email" />
+    <img height="28" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/email.svg" alt="Email" />
   </a>
 </p>
 
@@ -71,10 +71,10 @@ const nizzy: Developer = {
       </a>
       <h3 align="center"><a href="https://mrnizzy.pages.dev/projects/sprintaria">Sprintaria</a></h3>
       <p align="center">
-        <img src="https://img.shields.io/badge/Kotlin-30363D?style=flat-square&amp;logo=kotlin&amp;logoColor=white" alt="Kotlin" />
-        <img src="https://img.shields.io/badge/Jetpack%20Compose-30363D?style=flat-square&amp;logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose" />
-        <img src="https://img.shields.io/badge/Room-30363D?style=flat-square" alt="Room" />
-        <img src="https://img.shields.io/badge/PMTiles-30363D?style=flat-square" alt="PMTiles" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/kotlin.svg" alt="Kotlin" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/jetpack-compose.svg" alt="Jetpack Compose" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/room.svg" alt="Room" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/pmtiles.svg" alt="PMTiles" />
       </p>
       <p>Offline-first running and walking tracker with foreground GPS, local city maps and GPX/Health Connect export. No accounts and no telemetry.</p>
     </td>
@@ -84,9 +84,9 @@ const nizzy: Developer = {
       </a>
       <h3 align="center"><a href="https://repo-trackr-angular.pages.dev/">Repos Trackr</a> · <a href="https://mrnizzy.pages.dev/projects/repos-trackr">case study</a></h3>
       <p align="center">
-        <img src="https://img.shields.io/badge/Angular-30363D?style=flat-square&amp;logo=angular&amp;logoColor=white" alt="Angular" />
-        <img src="https://img.shields.io/badge/NestJS-30363D?style=flat-square&amp;logo=nestjs&amp;logoColor=white" alt="NestJS" />
-        <img src="https://img.shields.io/badge/GitHub%20API-30363D?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub API" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/angular.svg" alt="Angular" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/nestjs.svg" alt="NestJS" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/github-api.svg" alt="GitHub API" />
       </p>
       <p>Angular 19 app to explore a GitHub user's repositories with stars, forks, language and commit insights, built with Signals and standalone components.</p>
     </td>
@@ -98,9 +98,9 @@ const nizzy: Developer = {
       </a>
       <h3 align="center"><a href="https://invessoft.app/">Invessoft</a> · <a href="https://mrnizzy.pages.dev/projects/invessoft">case study</a></h3>
       <p align="center">
-        <img src="https://img.shields.io/badge/Angular-30363D?style=flat-square&amp;logo=angular&amp;logoColor=white" alt="Angular" />
-        <img src="https://img.shields.io/badge/NestJS-30363D?style=flat-square&amp;logo=nestjs&amp;logoColor=white" alt="NestJS" />
-        <img src="https://img.shields.io/badge/PostgreSQL-30363D?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/angular.svg" alt="Angular" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/nestjs.svg" alt="NestJS" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/postgresql.svg" alt="PostgreSQL" />
       </p>
       <p>Migrated 85% of the platform to Angular + NestJS, delivering a 50% performance gain and a 40% UI/UX improvement. Tuned VPS, Nginx and PM2 for reliable deployments.</p>
     </td>
@@ -108,8 +108,8 @@ const nizzy: Developer = {
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/screenshots/nshorts.png" width="100%" alt="NShorts screenshot" />
       <h3 align="center">NShorts · <a href="https://mrnizzy.pages.dev/projects/nshorts">case study</a></h3>
       <p align="center">
-        <img src="https://img.shields.io/badge/Cloudflare%20Workers-30363D?style=flat-square&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare Workers" />
-        <img src="https://img.shields.io/badge/D1-30363D?style=flat-square&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare D1" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/cloudflare-workers.svg" alt="Cloudflare Workers" />
+        <img height="24" src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/badges/d1.svg" alt="Cloudflare D1" />
       </p>
       <p>A URL shortener running on the edge with Cloudflare Workers and D1, deployed and managed through Wrangler.</p>
     </td>
@@ -168,7 +168,16 @@ const nizzy: Developer = {
   <tr>
     <td align="center" width="120"><b>Frontend</b></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=react,vite,angular,ts,js,tailwind,bootstrap,sass,html,css,threejs&amp;theme=dark" alt="React, Vite, Angular, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Sass, HTML, CSS, Three.js" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/react.svg" height="48" alt="React" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/angular.svg" height="48" alt="Angular" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/typescript.svg" height="48" alt="TypeScript" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/javascript.svg" height="48" alt="JavaScript" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/tailwindcss.svg" height="48" alt="Tailwind CSS" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/bootstrap.svg" height="48" alt="Bootstrap" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/sass.svg" height="48" alt="Sass" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/html5.svg" height="48" alt="HTML5" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/css.svg" height="48" alt="CSS3" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/threejs.svg" height="48" alt="Three.js" />
     </td>
   </tr>
   <tr>
@@ -184,7 +193,10 @@ const nizzy: Developer = {
   <tr>
     <td align="center" width="120"><b>Backend</b></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=nestjs,nodejs,python,cloudflare&amp;theme=dark" alt="NestJS, Node.js, Python, Cloudflare" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/nestjs.svg" height="48" alt="NestJS" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/nodejs.svg" height="48" alt="Node.js" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/python.svg" height="48" alt="Python" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/cloudflare.svg" height="48" alt="Cloudflare" />
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/hono.svg" height="48" alt="Hono" />
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/cloudflare-d1.svg" height="48" alt="Cloudflare D1" />
     </td>
@@ -192,13 +204,18 @@ const nizzy: Developer = {
   <tr>
     <td align="center" width="120"><b>Databases</b></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite&amp;theme=dark" alt="PostgreSQL, MySQL, SQLite" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/postgresql.svg" height="48" alt="PostgreSQL" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/mysql.svg" height="48" alt="MySQL" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/sqlite.svg" height="48" alt="SQLite" />
     </td>
   </tr>
   <tr>
     <td align="center" width="120"><b>Tooling</b></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=git,linux,nginx,figma,vscode&amp;theme=dark" alt="Git, Linux, Nginx, Figma, VS Code" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/git.svg" height="48" alt="Git" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/linux.svg" height="48" alt="Linux" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/nginx.svg" height="48" alt="Nginx" />
+      <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/figma.svg" height="48" alt="Figma" />
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/eslint.svg" height="48" alt="ESLint" />
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/prettier-icon-light.svg" height="48" alt="Prettier" />
       <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/public/icons/latex.svg" height="48" alt="LaTeX" />

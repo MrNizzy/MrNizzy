@@ -3,12 +3,13 @@ import Counter from './reactbits/Counter';
 import ProfileCard from './reactbits/ProfileCard';
 import GlyphLottery from './GlyphLottery';
 import { SpotlightPanel } from './SpotlightPanel';
+import { getCvPath, DOWNLOAD_CV_LABEL } from '../data/documents';
 import { HERO, ROLE_WORDS } from '../data/home';
 import { localized, useI18n } from '../i18n';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { THEME_PALETTES } from '../theme/theme';
 import { useTheme } from '../theme/ThemeContext';
-import { ArrowDownIcon } from './Icons';
+import { ArrowDownIcon, DownloadIcon } from './Icons';
 
 const HERO_COPY = {
   nowBoarding: localized('Now boarding', 'Ahora abordando'),
@@ -120,6 +121,15 @@ export function HeroSection() {
               className="inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
             >
               {t(HERO_COPY.letsTalk)}
+            </a>
+            <a
+              href={getCvPath(language)}
+              download
+              type="application/pdf"
+              className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            >
+              <DownloadIcon className="size-4 shrink-0 text-accent" />
+              {t(DOWNLOAD_CV_LABEL)}
             </a>
           </div>
 

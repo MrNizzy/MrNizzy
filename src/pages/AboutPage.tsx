@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
-import { ArrowUpRightIcon } from '../components/Icons';
+import { ArrowUpRightIcon, DownloadIcon } from '../components/Icons';
+import { DOWNLOAD_CV_LABEL, getCvPath } from '../data/documents';
 import { localized, useI18n, type Localized } from '../i18n';
 
 interface OnlineProfile {
@@ -110,7 +111,7 @@ const SECTION_CLASS =
   'mt-10 grid gap-4 border-t border-line py-8 sm:mt-12 sm:py-10 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10';
 
 export function AboutPage() {
-  const { t } = useI18n();
+  const { language, t } = useI18n();
 
   return (
     <section
@@ -335,6 +336,15 @@ export function AboutPage() {
         >
           {t(ABOUT_COPY.contact)}
         </Link>
+        <a
+          href={getCvPath(language)}
+          download
+          type="application/pdf"
+          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+        >
+          <DownloadIcon className="size-4 shrink-0 text-accent" />
+          {t(DOWNLOAD_CV_LABEL)}
+        </a>
       </div>
     </section>
   );

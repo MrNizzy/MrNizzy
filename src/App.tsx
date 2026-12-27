@@ -4,6 +4,7 @@ import { AmbientBackground } from './components/AmbientBackground';
 import { BackToTopButton } from './components/BackToTopButton';
 import StaggeredMenu from './components/reactbits/StaggeredMenu';
 import { SOCIAL_ITEMS, getMenuItems } from './data/home';
+import { RouteMetadata } from './seo/RouteMetadata';
 import { localized, useI18n } from './i18n';
 import { THEME_PALETTES } from './theme/theme';
 import { useTheme } from './theme/ThemeContext';
@@ -57,6 +58,7 @@ export default function App() {
       </a>
 
       <ScrollToTop />
+      <RouteMetadata />
 
       <StaggeredMenu
         position="right"

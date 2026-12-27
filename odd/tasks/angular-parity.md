@@ -10,20 +10,26 @@ User scope (approved): "**CI, lint y tests** — la versión Angular tenía suit
 ### S2 — Light theme and selector
 User scope (approved): "**Tema claro y selector Sistema/Claro/Oscuro** — Angular tenía `ThemeService` + script pre-paint para evitar flash + preferencia persistida en `localStorage` (`theme`). La versión React es dark-only por concepto; si quieres paridad, hay que definir tokens claros y adaptar los componentes glass/Dither."
 
+Acceptance details: light/dark tokens in `src/styles.css` via `data-theme`; pre-paint script in `index.html`; `ThemeProvider` persistence under `theme`; three-state selector (`System/Light/Dark` — `Sistema/Claro/Oscuro`); all current React components, glass surfaces, Dither and FluidGlass adapt to both themes; default system preference.
+
 ### S3 — Low-performance mode
 User scope (approved): "**Modo de bajo rendimiento** — Angular detectaba `save-data`, poca memoria/cores, WebGL por software y frames lentos (`data-perf="low"`) para simplificar vidrio/animaciones. React solo contempla `prefers-reduced-motion`, pausa por `visibilitychange`, límite de DPR y fallback WebGL2."
+
+Acceptance details: pure detection thresholds (`saveData`, `deviceMemory <= 4`, `hardwareConcurrency <= 2`, software/no hardware WebGL2, slow frames > 40 ms); sessionStorage `perf-tier`; `data-perf="low"` on `<html>` before first render; glass becomes near-opaque with no backdrop blur and Dither is not mounted in low mode; reduced transparency shares the solid glass variables.
 
 ### S4 — Resources dialog is out of scope
 User scope (approved): "el del dialogo descartemoslo"
 
 ## Tasks
 
-- T1 — S1 — CI, lint, Vitest test suite and workflow — worker/parent — commit: pending
-- T2 — S2 — Light theme tokens, pre-paint script, ThemeProvider and System/Light/Dark selector — parent — commit: pending
-- T3 — S3 — Low-performance detection, `data-perf="low"` styling and background adaptation — parent — commit: pending
+- T1 — S1 — CI, lint, Vitest test suite and workflow — parent — commit: 351e0a7
+- T2 — S2 — Light theme tokens, pre-paint script, ThemeProvider and System/Light/Dark selector — worker/parent — commit: 6bcfbc4
+- T3 — S3 — Low-performance detection, `data-perf="low"` styling and background adaptation — worker/parent — commit: 6bcfbc4
 
 ## Log
 
 - L1 (user): "Hagamos los 3 primeros, el del dialogo descartemoslo"
 - L2 (prior user): "¿Falta algo para traer de la otra versión?"
 - L3 (decision): The three approved items are the proposed CI/lint/tests, light theme + System/Light/Dark selector, and low-performance mode. The resources detail dialog is explicitly discarded.
+- L4 (scope detail): T2 default preference is system and the selector has three explicit states; T3 low mode skips Dither and turns glass solid. Worker implemented T2/T3 integration; parent added 15 theme/performance tests and verified light/dark/low-perf screenshots.
+- L5 (commit note): T2 and T3 share src/styles.css, index.html and main providers, so they ship together in commit 6bcfbc4.

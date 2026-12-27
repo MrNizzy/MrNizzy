@@ -5,6 +5,8 @@ import { BackToTopButton } from './components/BackToTopButton';
 import StaggeredMenu from './components/reactbits/StaggeredMenu';
 import { SOCIAL_ITEMS, getMenuItems } from './data/home';
 import { localized, useI18n } from './i18n';
+import { THEME_PALETTES } from './theme/theme';
+import { useTheme } from './theme/ThemeContext';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -37,6 +39,8 @@ function ScrollToTop() {
 export default function App() {
   const { pathname } = useLocation();
   const { language, t } = useI18n();
+  const { resolved } = useTheme();
+  const palette = THEME_PALETTES[resolved];
   const isHome = pathname === '/';
   const menuItems = useMemo(() => getMenuItems(language), [language]);
 
@@ -58,10 +62,10 @@ export default function App() {
         isFixed={true}
         logoUrl="/mrnizzy-96.webp"
         logoText="MrNizzy"
-        colors={['#7c3aed', '#db2777']}
-        accentColor="#f472b6"
-        menuButtonColor="#f4f4f5"
-        openMenuButtonColor="#f4f4f5"
+        colors={[palette.iris, palette.accentFill]}
+        accentColor={palette.accent}
+        menuButtonColor={palette.fg}
+        openMenuButtonColor={palette.fg}
         changeMenuColorOnOpen={false}
         displaySocials={true}
         displayItemNumbering={true}

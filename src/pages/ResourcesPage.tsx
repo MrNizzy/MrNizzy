@@ -180,7 +180,7 @@ function ResourceCard({
               href={resource.repository}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
+              className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10"
             >
               <GithubIcon className="size-4 shrink-0" />
               {t(RESOURCES_COPY.repository)}
@@ -315,8 +315,6 @@ export function ResourcesPage() {
           >
             <GlyphLottery
               text={t(RESOURCES_COPY.title)}
-              color="#f4f4f5"
-              accentColor="#f472b6"
               spinSpeed={16}
               duration={0.6}
               stagger={0.055}
@@ -370,7 +368,7 @@ export function ResourcesPage() {
                   type="button"
                   aria-label={t(RESOURCES_COPY.clearSearch)}
                   onClick={clearSearch}
-                  className="absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-fg/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <CloseIcon className="size-4" />
                 </button>
@@ -508,7 +506,7 @@ export function ResourcesPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="glass-control inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              className="glass-control inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
               {t(RESOURCES_COPY.clearFilters)}
             </button>

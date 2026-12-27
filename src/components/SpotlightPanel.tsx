@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useTheme } from '../theme/ThemeContext';
 import SpotlightCard, { type SpotlightCardProps } from './reactbits/SpotlightCard';
 
 export type SpotlightPanelProps = Omit<
@@ -7,23 +8,25 @@ export type SpotlightPanelProps = Omit<
 >;
 
 const panelStyle = {
-  '--spotlight-card-surface': 'rgba(20,20,27,0.72)',
-  '--spotlight-card-border': 'rgba(255,255,255,0.10)',
-  '--spotlight-card-shadow': '0 24px 60px -34px rgba(0,0,0,0.9)',
+  '--spotlight-card-surface': 'var(--ds-spotlight-surface)',
+  '--spotlight-card-border': 'var(--ds-spotlight-border)',
+  '--spotlight-card-shadow': 'var(--ds-shadow-float)',
 } as CSSProperties;
 
 export function SpotlightPanel({
   className = '',
   style,
-  spotlightColor = '#f472b6',
+  spotlightColor = 'var(--ds-accent)',
   spotlightSize = 260,
   intensity = 0.13,
   borderGlow = 0.55,
   ...rest
 }: SpotlightPanelProps) {
+  const { resolved } = useTheme();
+
   return (
     <SpotlightCard
-      theme="dark"
+      theme={resolved}
       spotlightColor={spotlightColor}
       spotlightSize={spotlightSize}
       intensity={intensity}
@@ -31,7 +34,7 @@ export function SpotlightPanel({
       proximity={0}
       ambient={false}
       grain={0}
-      className={`backdrop-blur-xl${className ? ` ${className}` : ''}`}
+      className={`spotlight-panel${className ? ` ${className}` : ''}`}
       style={{ ...panelStyle, ...style }}
       {...rest}
     />

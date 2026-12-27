@@ -163,8 +163,6 @@ export function ContactPage() {
           >
             <GlyphLottery
               text={t(CONTACT_COPY.title)}
-              color="#f4f4f5"
-              accentColor="#f472b6"
               spinSpeed={16}
               duration={0.6}
               stagger={0.055}
@@ -256,7 +254,7 @@ export function ContactPage() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="glass-control inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
+              className="glass-control inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:w-auto"
             >
               {copyState === 'copied' ? (
                 <CheckIcon className="size-4 shrink-0" />
@@ -356,7 +354,7 @@ export function ContactPage() {
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <Link
           to="/"
-          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
+          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10"
         >
           <span aria-hidden="true">←</span>
           {t(CONTACT_COPY.backToHome)}

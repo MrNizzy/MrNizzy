@@ -1,6 +1,8 @@
 import PixelCard from './reactbits/PixelCard';
 import { SELECTED_WORK } from '../data/home';
 import { localized, useI18n } from '../i18n';
+import { THEME_PALETTES } from '../theme/theme';
+import { useTheme } from '../theme/ThemeContext';
 import { ArrowUpRightIcon } from './Icons';
 import { SectionHeading } from './SectionHeading';
 
@@ -20,6 +22,8 @@ const WORK_COPY = {
 
 export function SelectedWorkSection() {
   const { t } = useI18n();
+  const { resolved } = useTheme();
+  const palette = THEME_PALETTES[resolved];
 
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-24">
@@ -40,14 +44,14 @@ export function SelectedWorkSection() {
                 <PixelCard
                   variant="pink"
                   trigger="click"
-                  theme="dark"
+                  theme={resolved}
                   radius={24}
                   colors={
                     index === 0
-                      ? ['#fbcfe8', '#f472b6', '#7c3aed']
-                      : ['#c4b5fd', '#7c3aed', '#db2777']
+                      ? ['#fbcfe8', palette.accent, palette.iris]
+                      : ['#c4b5fd', palette.iris, palette.accentFill]
                   }
-                  glowColor={index === 0 ? '#f472b6' : '#7c3aed'}
+                  glowColor={index === 0 ? palette.accent : palette.iris}
                   gap={6}
                   speed={70}
                   pixelSize={2}
@@ -76,7 +80,7 @@ export function SelectedWorkSection() {
                           {t(project.status)}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-fg/[0.04] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
                           <span
                             aria-hidden="true"
                             className="size-1.5 rounded-[2px] bg-iris"
@@ -107,7 +111,7 @@ export function SelectedWorkSection() {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="glass-control inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-white/10"
+                            className="glass-control inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-fg/10"
                           >
                             {t(link.text)}
                             <ArrowUpRightIcon className="size-4" />

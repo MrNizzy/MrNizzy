@@ -157,7 +157,7 @@ export function ExperienceSection() {
         <aside>
           <SpotlightPanel
             className="flex items-start gap-3 rounded-card px-5 py-4 text-sm leading-relaxed text-fg-muted"
-            spotlightColor="#7c3aed"
+            spotlightColor="var(--ds-iris)"
           >
             <span
               aria-hidden="true"

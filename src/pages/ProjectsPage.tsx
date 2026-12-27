@@ -213,7 +213,7 @@ function ProjectCard({
                     className={
                       isPrimary
                         ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover'
-                        : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10'
+                        : 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10'
                     }
                   >
                     {isGithub ? (
@@ -325,8 +325,6 @@ export function ProjectsPage() {
           >
             <GlyphLottery
               text={t(PROJECTS_COPY.title)}
-              color="#f4f4f5"
-              accentColor="#f472b6"
               spinSpeed={16}
               duration={0.6}
               stagger={0.055}
@@ -380,7 +378,7 @@ export function ProjectsPage() {
                 className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent ${
                   active
                     ? 'border-transparent bg-accent-fill text-white hover:bg-accent-fill-hover'
-                    : 'glass-control border-line text-fg-muted hover:border-line-strong hover:bg-white/5 hover:text-fg'
+                    : 'glass-control border-line text-fg-muted hover:border-line-strong hover:bg-fg/5 hover:text-fg'
                 }`}
               >
                 {categoryLabel}
@@ -388,8 +386,8 @@ export function ProjectsPage() {
                   aria-hidden="true"
                   className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold leading-none tabular-nums ${
                     active
-                      ? 'bg-white/20 text-white'
-                      : 'bg-white/[0.06] text-fg-subtle'
+                      ? 'bg-fg/20 text-white'
+                      : 'bg-fg/[0.06] text-fg-subtle'
                   }`}
                 >
                   {categoryCount}

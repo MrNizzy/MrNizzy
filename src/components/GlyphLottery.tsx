@@ -56,8 +56,8 @@ const toLineHeightNumber = (value: string | number | undefined) => {
 
 export function GlyphLottery({
   text,
-  color = '#f4f4f5',
-  accentColor = '#f472b6',
+  color = 'var(--ds-fg)',
+  accentColor = 'var(--ds-accent)',
   spinSpeed = 18,
   duration = 0.5,
   stagger = 0.06,

@@ -407,8 +407,6 @@ export function PrivacyPage() {
           >
             <GlyphLottery
               text={t(PRIVACY_COPY.title)}
-              color="#f4f4f5"
-              accentColor="#f472b6"
               spinSpeed={16}
               duration={0.6}
               stagger={0.055}

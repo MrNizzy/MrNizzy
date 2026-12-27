@@ -9,6 +9,45 @@
       content="MrNizzy — Systems Engineer building software end to end: Angular interfaces, NestJS APIs, PostgreSQL schemas and Kotlin/Compose Android apps."
     />
     <title>MrNizzy — Systems Engineer</title>
+    <script>
+      (function () {
+        var lightEnabled = true;
+        var preference = 'system';
+        try {
+          var stored = window.localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') {
+            preference = stored;
+          }
+        } catch (error) {
+          // Storage can be unavailable; fall back to the system preference.
+        }
+        var prefersDark = true;
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (error) {
+          // Keep the dark default when matchMedia is unavailable.
+        }
+        var resolved = !lightEnabled
+          ? 'dark'
+          : preference === 'system'
+            ? prefersDark
+              ? 'dark'
+              : 'light'
+            : preference;
+        document.documentElement.dataset.theme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', resolved === 'light' ? '#f7f7f8' : '#0a0a0f');
+        }
+        try {
+          if (window.sessionStorage.getItem('perf-tier') === 'low') {
+            document.documentElement.setAttribute('data-perf', 'low');
+          }
+        } catch (error) {
+          // Session storage can be unavailable; the provider still detects at runtime.
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

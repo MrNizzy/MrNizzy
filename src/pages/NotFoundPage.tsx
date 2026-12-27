@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import FluidGlass from '../components/reactbits/FluidGlass';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { localized, useI18n } from '../i18n';
+import { THEME_PALETTES } from '../theme/theme';
+import { useTheme } from '../theme/ThemeContext';
 
 const NOT_FOUND_COPY = {
   eyebrow: localized('404 / Not found', '404 / No encontrado'),
@@ -27,8 +29,14 @@ function detectWebGL2(): boolean {
 
 export function NotFoundPage() {
   const { t } = useI18n();
+  const { resolved } = useTheme();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [webgl2Available, setWebgl2Available] = useState(true);
+  const glassTextColor = THEME_PALETTES[resolved].fg;
+  const glassColor =
+    resolved === 'light'
+      ? THEME_PALETTES.light.accentFill
+      : THEME_PALETTES.dark.accent;
 
   useEffect(() => {
     setWebgl2Available(detectWebGL2());
@@ -41,7 +49,7 @@ export function NotFoundPage() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(244,114,182,0.14),transparent_58%),radial-gradient(ellipse_at_70%_70%,rgba(124,58,237,0.14),transparent_55%)]"
+        className="not-found-glow pointer-events-none absolute inset-0 z-0"
       />
       <div
         aria-hidden="true"
@@ -50,13 +58,13 @@ export function NotFoundPage() {
         {webgl2Available ? (
           <FluidGlass
             text="404"
-            textColor="#f4f4f5"
+            textColor={glassTextColor}
             fontFamily='"Bricolage Grotesque", sans-serif'
             fontWeight={800}
             shape="lens"
             background="transparent"
             size={320}
-            color="#f472b6"
+            color={glassColor}
             tint={0.32}
             dispersion={0.45}
             reflection={1.2}
@@ -84,7 +92,7 @@ export function NotFoundPage() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[58%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,10,15,0.72)_55%,#0a0a0f_100%)]"
+        className="not-found-fade pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[58%]"
       />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-6xl flex-1 flex-col px-4 pt-24 pb-14 sm:px-6 sm:pt-28 lg:px-8">
@@ -132,7 +140,7 @@ export function NotFoundPage() {
             </Link>
             <Link
               to="/projects"
-              className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
               {t(NOT_FOUND_COPY.viewProjects)}
               <span aria-hidden="true">→</span>

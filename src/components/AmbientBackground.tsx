@@ -1,13 +1,48 @@
 import Dither from './reactbits/Dither';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { usePerformanceTier } from '../performance/PerformanceTierContext';
+import { useTheme } from '../theme/ThemeContext';
 
 interface AmbientBackgroundProps {
   variant?: 'home' | 'page';
 }
 
+const DARK_DITHER = {
+  waveColor: '#f472b6',
+  backgroundColor: '#0a0a0f',
+  palette: [
+    '#0a0a0f',
+    '#0f0a17',
+    '#181024',
+    '#25133d',
+    '#3f1d7a',
+    '#6d28d9',
+    '#9d174d',
+    '#f472b6',
+  ],
+};
+
+const LIGHT_DITHER = {
+  waveColor: '#be185d',
+  backgroundColor: '#f7f7f8',
+  palette: [
+    '#f7f7f8',
+    '#f5eef2',
+    '#f1e3ea',
+    '#ebd2e0',
+    '#e1b7d0',
+    '#cf7eae',
+    '#be185d',
+    '#7c3aed',
+  ],
+};
+
 export function AmbientBackground({ variant = 'page' }: AmbientBackgroundProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { resolved } = useTheme();
+  const { isLow } = usePerformanceTier();
   const isHome = variant === 'home';
+  const dither = resolved === 'light' ? LIGHT_DITHER : DARK_DITHER;
 
   return (
     <div
@@ -19,51 +54,43 @@ export function AmbientBackground({ variant = 'page' }: AmbientBackgroundProps) 
       }`}
     >
       <div className="hero-fallback absolute inset-0" />
+      {!isLow && (
+        <div
+          className={`absolute inset-0 ${
+            isHome
+              ? '[mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_100%)]'
+              : '[mask-image:linear-gradient(to_bottom,black_0%,black_46%,transparent_94%)]'
+          }`}
+        >
+          <Dither
+            key={resolved}
+            waveSpeed={0.06}
+            waveFrequency={2.6}
+            waveAmplitude={0.32}
+            waveColor={dither.waveColor}
+            backgroundColor={dither.backgroundColor}
+            colorNum={4}
+            pixelSize={4}
+            scale={0.95}
+            contrast={1.1}
+            brightness={-0.02}
+            palette={dither.palette}
+            ditherMode="bayer4"
+            disableAnimation={prefersReducedMotion}
+            enableMouseInteraction={!prefersReducedMotion && isHome}
+            mouseRadius={0.85}
+            mouseStrength={0.9}
+            mouseEffect="reveal"
+            trail={0.55}
+            clickRipple={isHome}
+            intro
+            className={`pointer-events-none ${isHome ? 'opacity-70' : 'opacity-45'}`}
+          />
+        </div>
+      )}
       <div
         className={`absolute inset-0 ${
-          isHome
-            ? '[mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_100%)]'
-            : '[mask-image:linear-gradient(to_bottom,black_0%,black_46%,transparent_94%)]'
-        }`}
-      >
-        <Dither
-          waveSpeed={0.06}
-          waveFrequency={2.6}
-          waveAmplitude={0.32}
-          waveColor="#f472b6"
-          backgroundColor="#0a0a0f"
-          colorNum={4}
-          pixelSize={4}
-          scale={0.95}
-          contrast={1.1}
-          brightness={-0.02}
-          palette={[
-            '#0a0a0f',
-            '#0f0a17',
-            '#181024',
-            '#25133d',
-            '#3f1d7a',
-            '#6d28d9',
-            '#9d174d',
-            '#f472b6',
-          ]}
-          ditherMode="bayer4"
-          disableAnimation={prefersReducedMotion}
-          enableMouseInteraction={!prefersReducedMotion && isHome}
-          mouseRadius={0.85}
-          mouseStrength={0.9}
-          mouseEffect="reveal"
-          trail={0.55}
-          clickRipple={isHome}
-          intro
-          className={`pointer-events-none ${isHome ? 'opacity-70' : 'opacity-45'}`}
-        />
-      </div>
-      <div
-        className={`absolute inset-0 ${
-          isHome
-            ? 'bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.08),transparent_54%),linear-gradient(180deg,rgba(10,10,15,0.38)_0%,rgba(10,10,15,0.76)_58%,#0a0a0f_100%)]'
-            : 'bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.06),transparent_54%),linear-gradient(180deg,rgba(10,10,15,0.42)_0%,rgba(10,10,15,0.68)_46%,#0a0a0f_100%)]'
+          isHome ? 'ambient-overlay-home' : 'ambient-overlay-page'
         }`}
       />
     </div>

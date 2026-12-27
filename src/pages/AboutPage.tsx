@@ -138,8 +138,6 @@ export function AboutPage() {
             >
               <GlyphLottery
                 text={t(ABOUT_COPY.title)}
-                color="#f4f4f5"
-                accentColor="#f472b6"
                 spinSpeed={16}
                 duration={0.6}
                 stagger={0.055}
@@ -173,7 +171,7 @@ export function AboutPage() {
               aria-hidden="true"
               className="absolute -right-2 -bottom-2 size-2 rounded-[2px] bg-iris"
             />
-            <div className="rounded-card border border-line bg-surface/50 p-2 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.9)]">
+            <div className="rounded-card border border-line bg-surface/50 p-2 shadow-[var(--ds-shadow-float)]">
               <div className="aspect-[4/5] overflow-hidden rounded-xl bg-canvas">
                 <img
                   src="/mrnizzy-card.webp"
@@ -326,7 +324,7 @@ export function AboutPage() {
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <Link
           to="/"
-          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-white/10"
+          className="glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10"
         >
           <span aria-hidden="true">←</span>
           {t(ABOUT_COPY.backToHome)}

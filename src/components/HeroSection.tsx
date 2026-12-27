@@ -6,6 +6,8 @@ import { SpotlightPanel } from './SpotlightPanel';
 import { HERO, ROLE_WORDS } from '../data/home';
 import { localized, useI18n } from '../i18n';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { THEME_PALETTES } from '../theme/theme';
+import { useTheme } from '../theme/ThemeContext';
 import { ArrowDownIcon } from './Icons';
 
 const HERO_COPY = {
@@ -27,6 +29,8 @@ const HERO_COPY = {
 
 export function HeroSection() {
   const { language, t } = useI18n();
+  const { resolved } = useTheme();
+  const palette = THEME_PALETTES[resolved];
   const prefersReducedMotion = usePrefersReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const roleWords = t(ROLE_WORDS);
@@ -65,8 +69,6 @@ export function HeroSection() {
             <SpotlightPanel className="w-fit max-w-full rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3">
               <GlyphLottery
                 text={activeRole}
-                color="#f4f4f5"
-                accentColor="#f472b6"
                 spinSpeed={18}
                 duration={0.55}
                 stagger={0.055}
@@ -180,10 +182,10 @@ export function HeroSection() {
                 title={t(HERO_COPY.profileTitle)}
                 handle="mr.nizzy"
                 status="Colombia"
-                statusColor="#f472b6"
+                statusColor={palette.accent}
                 contactText={t(HERO_COPY.profileContact)}
                 contactHref="mailto:mr.nizzy@proton.me"
-                theme="dark"
+                theme={resolved}
                 radius={24}
                 holo={0.7}
                 glare={0.5}

@@ -22,6 +22,7 @@ export const RESOURCE_CATEGORY_LABELS = {
   Performance: localized('Performance', 'Rendimiento'),
   Debugging: localized('Debugging', 'Depuración'),
   Software: localized('Software', 'Software'),
+  Utilities: localized('Utilities', 'Utilidades'),
 } as const satisfies Record<string, Localized<string>>;
 
 export type ResourceCategory = keyof typeof RESOURCE_CATEGORY_LABELS;
@@ -490,6 +491,24 @@ export const RESOURCES: readonly Resource[] = [
       localized('experiments', 'experimentos'),
       localized('google', 'google'),
       localized('tools', 'herramientas'),
+    ],
+  },
+  {
+    id: 'jellykit',
+    added: '2026-12-24',
+    name: 'Jellykit',
+    url: 'https://jellykit.site/',
+    description: localized(
+      '552 free browser tools for photos, PDFs, data, code and files — everything runs locally in your browser and your files never leave the device. No sign-up, no install.',
+      '552 herramientas gratuitas en el navegador para fotos, PDF, datos, código y archivos: todo se procesa localmente y tus archivos nunca salen del dispositivo. Sin registro ni instalación.',
+    ),
+    type: 'Tool',
+    category: 'Utilities',
+    tags: [
+      localized('tools', 'herramientas'),
+      localized('privacy', 'privacidad'),
+      localized('pdf', 'pdf'),
+      localized('images', 'imágenes'),
     ],
   },
 ];

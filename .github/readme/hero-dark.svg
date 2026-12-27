@@ -41,5 +41,5 @@
   <rect x="380" y="220" width="414" height="44" rx="22" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="1" />
   <circle class="halo" cx="406" cy="242" r="6" fill="#22D3EE" />
   <circle cx="406" cy="242" r="6" fill="#22D3EE" />
-  <text x="424" y="249" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#E6EDF3">Building at WittyPlus from Colombia</text>
+  <text x="424" y="249" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#E6EDF3">Based in Colombia · building web and Android products</text>
 </svg>

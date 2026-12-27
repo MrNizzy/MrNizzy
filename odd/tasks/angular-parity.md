@@ -23,8 +23,8 @@ User scope (approved): "el del dialogo descartemoslo"
 ## Tasks
 
 - T1 — S1 — CI, lint, Vitest test suite and workflow — parent — commit: 351e0a7
-- T2 — S2 — Light theme tokens, pre-paint script, ThemeProvider and System/Light/Dark selector — worker/parent — commit: 6bcfbc4
-- T3 — S3 — Low-performance detection, `data-perf="low"` styling and background adaptation — worker/parent — commit: 6bcfbc4
+- T2 — S2 — Light theme tokens, pre-paint script, ThemeProvider and System/Light/Dark selector — worker/parent — commit: 1323cc5
+- T3 — S3 — Low-performance detection, `data-perf="low"` styling and background adaptation — worker/parent — commit: 1323cc5
 
 ## Log
 
@@ -32,4 +32,4 @@ User scope (approved): "el del dialogo descartemoslo"
 - L2 (prior user): "¿Falta algo para traer de la otra versión?"
 - L3 (decision): The three approved items are the proposed CI/lint/tests, light theme + System/Light/Dark selector, and low-performance mode. The resources detail dialog is explicitly discarded.
 - L4 (scope detail): T2 default preference is system and the selector has three explicit states; T3 low mode skips Dither and turns glass solid. Worker implemented T2/T3 integration; parent added 15 theme/performance tests and verified light/dark/low-perf screenshots.
-- L5 (commit note): T2 and T3 share src/styles.css, index.html and main providers, so they ship together in commit 6bcfbc4.
+- L5 (commit note): T2 and T3 share src/styles.css, index.html and main providers, so they ship together in commit 1323cc5.

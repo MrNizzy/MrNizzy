@@ -16,6 +16,16 @@ pnpm install
 pnpm dev
 ```
 
+## Checks
+
+```bash
+pnpm lint
+pnpm test
+pnpm build
+```
+
+CI runs the same lint, unit test and production build steps for pull requests and `main`.
+
 ## Build
 
 ```bash

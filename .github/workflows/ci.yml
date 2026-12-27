@@ -40,14 +40,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: pnpm exec ng lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
 
       - name: Build
-        run: pnpm exec ng build
-
-      # Vitest runs the specs in headless Chrome through Playwright. The runner image
-      # already ships Google Chrome, so no Playwright browser download is needed.
-      - name: Unit tests
-        run: pnpm exec ng test --watch=false
-        env:
-          CHROME_BIN: /usr/bin/google-chrome
+        run: pnpm build

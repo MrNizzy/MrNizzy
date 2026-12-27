@@ -21,6 +21,7 @@ export const RESOURCE_CATEGORY_LABELS = {
   Accessibility: localized('Accessibility', 'Accesibilidad'),
   Performance: localized('Performance', 'Rendimiento'),
   Debugging: localized('Debugging', 'Depuración'),
+  Software: localized('Software', 'Software'),
 } as const satisfies Record<string, Localized<string>>;
 
 export type ResourceCategory = keyof typeof RESOURCE_CATEGORY_LABELS;
@@ -419,6 +420,77 @@ export const RESOURCES: readonly Resource[] = [
       localized('cli', 'cli'),
     ],
     repository: 'https://github.com/ollama/ollama',
+  },
+  {
+    id: 'rustyard',
+    added: '2026-12-24',
+    name: 'Rustyard',
+    url: 'https://rustyard.store/',
+    description: localized(
+      'Catalog of free Rust-based apps for Windows, macOS and Linux, with verified installs and a desktop helper that replaces everyday programs with Rust alternatives.',
+      'Catálogo de aplicaciones gratuitas hechas en Rust para Windows, macOS y Linux, con instalaciones verificadas y una app de escritorio que reemplaza programas por alternativas en Rust.',
+    ),
+    type: 'Tool',
+    category: 'Software',
+    tags: [
+      localized('rust', 'rust'),
+      localized('desktop apps', 'apps de escritorio'),
+      localized('open source', 'código abierto'),
+    ],
+  },
+  {
+    id: 'shots',
+    added: '2026-12-24',
+    name: 'Shots',
+    url: 'https://shots.so/',
+    description: localized(
+      'Free browser mockup generator: drop in screenshots to frame them in iPhone, Android, MacBook or browser mockups, with backgrounds, animations and App Store-ready exports.',
+      'Generador de mockups gratuito en el navegador: coloca capturas en marcos de iPhone, Android, MacBook o navegador, con fondos, animaciones y exportaciones listas para App Store.',
+    ),
+    type: 'Tool',
+    category: 'Design',
+    tags: [
+      localized('mockups', 'mockups'),
+      localized('screenshots', 'capturas'),
+      localized('design', 'diseño'),
+      localized('video', 'video'),
+    ],
+  },
+  {
+    id: 'gemini-developer-solutions',
+    added: '2026-12-24',
+    name: 'Gemini Developer Solutions',
+    url: 'https://developers.google.com/solutions/catalog',
+    description: localized(
+      "Google's catalog of recommended architectures, guides and code labs for building AI-powered apps with Gemini, Firebase and Google Cloud.",
+      'Catálogo de Google con arquitecturas recomendadas, guías y labs para construir aplicaciones con IA usando Gemini, Firebase y Google Cloud.',
+    ),
+    type: 'Reference',
+    category: 'AI',
+    tags: [
+      localized('ai', 'ia'),
+      localized('gemini', 'gemini'),
+      localized('google cloud', 'google cloud'),
+      localized('architecture', 'arquitectura'),
+    ],
+  },
+  {
+    id: 'google-labs',
+    added: '2026-12-24',
+    name: 'Google Labs',
+    url: 'https://labs.google/',
+    description: localized(
+      "Google's hub of experimental AI tools and research prototypes across games, music, learning, coding and creative experiments, open for early testing.",
+      'Centro de herramientas experimentales de IA y prototipos de investigación de Google en juegos, música, aprendizaje, código y experimentos creativos, abiertos para pruebas tempranas.',
+    ),
+    type: 'Tool',
+    category: 'AI',
+    tags: [
+      localized('ai', 'ia'),
+      localized('experiments', 'experimentos'),
+      localized('google', 'google'),
+      localized('tools', 'herramientas'),
+    ],
   },
 ];
 

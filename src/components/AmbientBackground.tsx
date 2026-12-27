@@ -27,13 +27,13 @@ const LIGHT_DITHER = {
   backgroundColor: '#f7f7f8',
   palette: [
     '#f7f7f8',
-    '#f5eef2',
-    '#f1e3ea',
-    '#ebd2e0',
-    '#e1b7d0',
-    '#cf7eae',
-    '#be185d',
-    '#7c3aed',
+    '#f6f1f5',
+    '#f3e9f2',
+    '#efe0ee',
+    '#e9d7e9',
+    '#e2cce2',
+    '#dac1dc',
+    '#d1b4d5',
   ],
 };
 
@@ -43,6 +43,15 @@ export function AmbientBackground({ variant = 'page' }: AmbientBackgroundProps) 
   const { isLow } = usePerformanceTier();
   const isHome = variant === 'home';
   const dither = resolved === 'light' ? LIGHT_DITHER : DARK_DITHER;
+
+  const ditherOpacity =
+    resolved === 'light'
+      ? isHome
+        ? 'opacity-[0.5] sm:opacity-[0.6]'
+        : 'opacity-[0.38] sm:opacity-[0.45]'
+      : isHome
+        ? 'opacity-70'
+        : 'opacity-45';
 
   return (
     <div
@@ -84,7 +93,7 @@ export function AmbientBackground({ variant = 'page' }: AmbientBackgroundProps) 
             trail={0.55}
             clickRipple={isHome}
             intro
-            className={`pointer-events-none ${isHome ? 'opacity-70' : 'opacity-45'}`}
+            className={`pointer-events-none ${ditherOpacity}`}
           />
         </div>
       )}

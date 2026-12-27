@@ -131,19 +131,19 @@
     radial-gradient(circle at 18% 72%, rgb(109 40 217 / 0.1), transparent 46%),
     radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.5), transparent 60%);
   --ds-ambient-home-overlay:
-    radial-gradient(ellipse at top right, rgb(190 24 93 / 0.08), transparent 54%),
+    radial-gradient(ellipse at top right, rgb(190 24 93 / 0.04), transparent 54%),
     linear-gradient(
       180deg,
-      rgb(247 247 248 / 0.2) 0%,
-      rgb(247 247 248 / 0.68) 58%,
+      rgb(247 247 248 / 0.34) 0%,
+      rgb(247 247 248 / 0.82) 58%,
       #f7f7f8 100%
     );
   --ds-ambient-page-overlay:
-    radial-gradient(ellipse at top right, rgb(190 24 93 / 0.06), transparent 54%),
+    radial-gradient(ellipse at top right, rgb(190 24 93 / 0.03), transparent 54%),
     linear-gradient(
       180deg,
-      rgb(247 247 248 / 0.26) 0%,
-      rgb(247 247 248 / 0.62) 46%,
+      rgb(247 247 248 / 0.44) 0%,
+      rgb(247 247 248 / 0.78) 46%,
       #f7f7f8 100%
     );
   --ds-not-found-glow:
@@ -195,19 +195,19 @@
       radial-gradient(circle at 18% 72%, rgb(109 40 217 / 0.1), transparent 46%),
       radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.5), transparent 60%);
     --ds-ambient-home-overlay:
-      radial-gradient(ellipse at top right, rgb(190 24 93 / 0.08), transparent 54%),
+      radial-gradient(ellipse at top right, rgb(190 24 93 / 0.04), transparent 54%),
       linear-gradient(
         180deg,
-        rgb(247 247 248 / 0.2) 0%,
-        rgb(247 247 248 / 0.68) 58%,
+        rgb(247 247 248 / 0.34) 0%,
+        rgb(247 247 248 / 0.82) 58%,
         #f7f7f8 100%
       );
     --ds-ambient-page-overlay:
-      radial-gradient(ellipse at top right, rgb(190 24 93 / 0.06), transparent 54%),
+      radial-gradient(ellipse at top right, rgb(190 24 93 / 0.03), transparent 54%),
       linear-gradient(
         180deg,
-        rgb(247 247 248 / 0.26) 0%,
-        rgb(247 247 248 / 0.62) 46%,
+        rgb(247 247 248 / 0.44) 0%,
+        rgb(247 247 248 / 0.78) 46%,
         #f7f7f8 100%
       );
     --ds-not-found-glow:

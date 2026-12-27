@@ -22,6 +22,7 @@ const SM_COPY = {
   socials: localized('Social links', 'Enlaces sociales'),
   socialsTitle: localized('Socials', 'Redes sociales'),
   navigation: localized('Navigation', 'Navegación'),
+  preferences: localized('Preferences', 'Preferencias'),
   theme: localized('Theme', 'Tema'),
   opensNewTab: localized(
     ' (opens in a new tab)',
@@ -129,6 +130,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const colorTweenRef = useRef<gsap.core.Tween | null>(null);
 
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef(false);
   const busyRef = useRef(false);
 
   const itemEntranceTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -162,11 +165,9 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
 
       gsap.set(textInner, { yPercent: 0 });
-
-      if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
     });
     return () => ctx.revert();
-  }, [menuButtonColor, position]);
+  }, [position]);
 
   useEffect(() => {
     return () => {
@@ -550,7 +551,28 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       if (event.key === 'Escape') {
         event.preventDefault();
         closeMenu();
-        toggleBtnRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -559,6 +581,22 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, closeMenu]);
+
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      const timer = window.setTimeout(() => {
+        closeBtnRef.current?.focus({ preventScroll: true });
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleBtnRef.current?.focus({ preventScroll: true });
+    }
+    return undefined;
+  }, [open]);
 
   useEffect(() => {
     if (!closeOnClickAway || !open) return;
@@ -620,9 +658,13 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           })()}
         </div>
 
+        <div className="sm-scrim pointer-events-none absolute inset-0 z-[4]" aria-hidden="true" />
+
         <header
           className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between pointer-events-none z-20"
           aria-label={t(SM_COPY.header)}
+          aria-hidden={open || undefined}
+          inert={open || undefined}
         >
           <Link
             to="/"
@@ -652,9 +694,6 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             ref={headerActionsRef}
             className="sm-header-actions flex shrink-0 items-center gap-2 pointer-events-auto"
           >
-            <div className="hidden sm:inline-flex">
-              <ThemeSelector />
-            </div>
             <LanguageToggle />
             <button
               ref={toggleBtnRef}
@@ -709,11 +748,61 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(SM_COPY.navigation)}
           inert={!open}
-          className="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 pointer-events-auto"
+          className="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col overflow-hidden z-10 pointer-events-auto"
           aria-hidden={!open}
         >
-          <div className="sm-panel-inner flex-1 flex flex-col">
+          <div className="sm-panel-top flex items-center justify-between">
+            <Link
+              to="/"
+              className="sm-panel-brand"
+              aria-label={t(SM_COPY.logoHome)}
+              onClick={handleNavigate}
+            >
+              <img
+                src={logoUrl || '/mrnizzy-96.webp'}
+                alt=""
+                className="sm-panel-brand-img"
+                draggable={false}
+                width={32}
+                height={32}
+              />
+              {logoText ? (
+                <span className="sm-panel-brand-text" aria-hidden="true">
+                  {logoText}
+                </span>
+              ) : null}
+            </Link>
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="sm-panel-close"
+              aria-label={t(SM_COPY.closeMenu)}
+              onClick={closeMenu}
+            >
+              <span aria-hidden="true">{t(SM_COPY.close)}</span>
+              <svg
+                className="sm-panel-close-icon"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 3l10 10M13 3L3 13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div className="sm-panel-scroll">
+            <div className="sm-panel-inner flex-1 flex flex-col">
             <div className="sm-panel-heading flex items-center justify-between">
               <span className="sm-panel-eyebrow">{t(SM_COPY.navigation)}</span>
               <span className="sm-panel-pixels" aria-hidden="true">
@@ -791,11 +880,18 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                   </ul>
                 </div>
               )}
-              <div className="sm-panel-theme flex sm:hidden">
-                <span className="sm-panel-meta">{t(SM_COPY.theme)}</span>
-                <ThemeSelector />
+              <div className="sm-panel-prefs">
+                <div className="sm-prefs-head flex items-center justify-between">
+                  <span className="sm-panel-meta">{t(SM_COPY.preferences)}</span>
+                  <LanguageToggle />
+                </div>
+                <div className="sm-panel-theme flex flex-col">
+                  <span className="sm-panel-meta">{t(SM_COPY.theme)}</span>
+                  <ThemeSelector />
+                </div>
               </div>
             </div>
+          </div>
           </div>
         </aside>
       </div>
@@ -816,7 +912,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   .sm-scope .sm-toggle { gap: 0.5rem; padding: 0.5rem 0.7rem; font-size: 0.78rem; }
 }
 .sm-scope .staggered-menu-wrapper[data-scrolled]:not([data-open]) .staggered-menu-header { background-color: var(--ds-glass-bar-bg); -webkit-backdrop-filter: var(--glass-blur-panel); backdrop-filter: var(--glass-blur-panel); border-bottom-color: var(--ds-line); box-shadow: var(--ds-glass-bar-shadow); }
-.sm-scope .staggered-menu-wrapper[data-open] .staggered-menu-header { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom-color: transparent !important; box-shadow: none !important; transition: none; }
+.sm-scope .staggered-menu-wrapper[data-open] .staggered-menu-header { display: none; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding-left: 0.25rem; padding-right: 0.75rem; user-select: none; pointer-events: auto; color: var(--ds-fg); text-decoration: none; border-radius: 999px; }
 .sm-scope .sm-logo:focus-visible { outline: 2px solid var(--sm-accent, var(--ds-accent)); outline-offset: 4px; }
@@ -835,13 +931,25 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--ds-line); }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .sm-line { display: none !important; }
-.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: min(28rem, 100vw); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); display: flex; flex-direction: column; padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overflow-x: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
+.sm-scope .sm-scrim { position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / 0.42); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+.sm-scope .staggered-menu-wrapper[data-open] .sm-scrim { opacity: 1; pointer-events: auto; }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: min(28rem, 100vw); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); display: flex; flex-direction: column; overflow: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
 .sm-scope .staggered-menu-panel[aria-hidden='true'] { pointer-events: none; }
 .sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--ds-line); }
+.sm-scope .sm-panel-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1.25rem 0.75rem; }
+.sm-scope .sm-panel-brand { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding-right: 0.5rem; border-radius: 999px; color: var(--ds-fg); font-family: var(--font-display, "Bricolage Grotesque", sans-serif); font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+.sm-scope .sm-panel-brand:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; }
+.sm-scope .sm-panel-brand-img { display: block; width: 32px; height: 32px; flex: none; border-radius: 9999px; border: 1px solid var(--ds-line); object-fit: cover; }
+.sm-scope .sm-panel-brand-text { font-size: 1.05rem; line-height: 1; }
+.sm-scope .sm-panel-close { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-glass-control-bg); color: var(--ds-fg); font-family: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.sm-scope .sm-panel-close:hover { border-color: var(--ds-line-strong); background: color-mix(in srgb, var(--ds-fg) 10%, transparent); }
+.sm-scope .sm-panel-close:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; }
+.sm-scope .sm-panel-close-icon { flex: none; }
+.sm-scope .sm-panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
 .sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: min(28rem, 100vw); pointer-events: none; z-index: 5; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
 .sm-scope .sm-prelayer { position: absolute; top: 0; right: 0; height: 100%; width: 100%; transform: translateX(0); }
-.sm-scope .sm-panel-inner { flex: 1; display: flex; flex-direction: column; }
+.sm-scope .sm-panel-inner { flex: 1; min-height: 100%; display: flex; flex-direction: column; }
 .sm-scope .sm-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
 .sm-scope .sm-panel-eyebrow,
 .sm-scope .sm-panel-meta,
@@ -872,15 +980,18 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-socials-link:hover .sm-socials-arrow,
 .sm-scope .sm-socials-link:focus-visible .sm-socials-arrow { color: var(--ds-accent); }
 .sm-scope .sm-socials-link:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.sm-scope .sm-panel-prefs { display: flex; flex-direction: column; gap: 0.75rem; }
+.sm-scope .sm-prefs-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; }
 .sm-scope .sm-panel-theme { flex-direction: column; gap: 0.55rem; }
 .sm-scope .sm-panel-theme [role='group'] { display: flex; width: 100%; }
 .sm-scope .sm-panel-theme [role='group'] button { flex: 1 1 0; padding-inline: 0.5rem; }
-@media (max-width: 767px) {
-  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; border-right: 0; border-top: 0; border-bottom: 0; padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
-  .sm-scope .sm-prelayers { width: 100%; }
+@media (min-width: 640px) {
+  .sm-scope .sm-panel-top { padding: calc(1rem + env(safe-area-inset-top, 0px)) 2rem 0.75rem; }
+  .sm-scope .sm-panel-scroll { padding: 0.5rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 }
-@media (min-width: 640px) and (max-width: 767px) {
-  .sm-scope .staggered-menu-panel { padding-inline: 2rem; }
+@media (max-width: 767px) {
+  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; border-right: 0; border-top: 0; border-bottom: 0; }
+  .sm-scope .sm-prelayers { width: 100%; }
 }
       `}</style>
     </div>

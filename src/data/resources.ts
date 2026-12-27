@@ -511,6 +511,24 @@ export const RESOURCES: readonly Resource[] = [
       localized('images', 'imágenes'),
     ],
   },
+  {
+    id: 'angular-material-custom-themes',
+    added: '2026-12-27',
+    name: 'Usando temas personalizados con Angular Material',
+    url: 'https://www.linkedin.com/pulse/usando-temas-personalizados-con-angular-material-en-hernandez-pardo-ymxce/',
+    description: localized(
+      'Hands-on guide to Angular Material 19 custom themes: generate palettes with the Material schematic, apply mat.theme for light/dark, combine multiple themes and reuse the exported CSS system variables in your own components.',
+      'Guía práctica de temas personalizados en Angular Material 19: genera paletas con el schematic de Material, aplica mat.theme para claro/oscuro, combina varios temas y reutiliza las variables CSS del sistema en tus propios componentes.',
+    ),
+    type: 'Blog',
+    category: 'UI components',
+    tags: [
+      localized('angular', 'angular'),
+      localized('angular material', 'angular material'),
+      localized('theming', 'temas'),
+      localized('sass', 'sass'),
+    ],
+  },
 ];
 
 /** The default order comes first. */

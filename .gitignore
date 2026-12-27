@@ -1,15 +1,21 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
-
-# Node
+# Dependencies
 /node_modules
-npm-debug.log
-yarn-error.log
+
+# Build output
+/dist
+/dist-ssr
+/out-tsc
+/.vite
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
 
 # IDEs and editors
 .idea/
@@ -28,22 +34,22 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-# Miscellaneous
+# Misc
 /.angular/cache
+.claude/
+.atl/
 .sass-cache/
 /connect.lock
 /coverage
 /libpeerconnection.log
 testem.log
 /typings
+/todo
+/todo.txt
 
 # System files
 .DS_Store
 Thumbs.db
 
-# Others
-todo
-todo.txt
-
-# Vitest browser-mode failure screenshots
+# Test browser artifacts
 /.vitest

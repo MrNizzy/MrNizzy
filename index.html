@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta
+      name="description"
+      content="MrNizzy — Systems Engineer building software end to end: Angular interfaces, NestJS APIs, PostgreSQL schemas and Kotlin/Compose Android apps."
+    />
+    <title>MrNizzy — Systems Engineer</title>
+    <meta property="og:title" content="MrNizzy — Systems Engineer" />
+    <meta
+      property="og:description"
+      content="MrNizzy — Systems Engineer building software end to end: Angular interfaces, NestJS APIs, PostgreSQL schemas and Kotlin/Compose Android apps."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mrnizzy.pages.dev/" />
+    <meta property="og:site_name" content="MrNizzy" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://mrnizzy.pages.dev/og-image.png" />
+    <meta
+      property="og:image:alt"
+      content="MrNizzy — Brallan Hernandez, Systems Engineer and Full-Stack Developer"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MrNizzy — Systems Engineer" />
+    <meta
+      name="twitter:description"
+      content="MrNizzy — Systems Engineer building software end to end: Angular interfaces, NestJS APIs, PostgreSQL schemas and Kotlin/Compose Android apps."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mrnizzy.pages.dev/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="MrNizzy — Brallan Hernandez, Systems Engineer and Full-Stack Developer"
+    />
+    <script>
+      (function () {
+        var lightEnabled = true;
+        var preference = 'system';
+        try {
+          var stored = window.localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') {
+            preference = stored;
+          }
+        } catch (error) {
+          // Storage can be unavailable; fall back to the system preference.
+        }
+        var prefersDark = true;
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (error) {
+          // Keep the dark default when matchMedia is unavailable.
+        }
+        var resolved = !lightEnabled
+          ? 'dark'
+          : preference === 'system'
+            ? prefersDark
+              ? 'dark'
+              : 'light'
+            : preference;
+        document.documentElement.dataset.theme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', resolved === 'light' ? '#f7f7f8' : '#0a0a0f');
+        }
+        try {
+          if (window.sessionStorage.getItem('perf-tier-v2') === 'low') {
+            document.documentElement.setAttribute('data-perf', 'low');
+          }
+        } catch (error) {
+          // Session storage can be unavailable; the provider still detects at runtime.
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Open+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

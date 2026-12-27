@@ -141,7 +141,7 @@ export function ContactPage() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6 sm:pt-36 lg:px-8"
+      className="relative mx-auto w-full max-w-6xl overflow-x-clip px-4 pt-32 pb-24 sm:px-6 sm:pt-36 lg:px-8"
     >
       <header className="grid gap-5">
         <div className="flex items-center gap-3">

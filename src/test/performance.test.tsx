@@ -54,21 +54,26 @@ afterEach(() => {
 });
 
 describe('performance detection', () => {
-  it('detects save-data, low memory and few cores with priority', () => {
+  it('detects save-data, truly low memory and single-core devices with priority', () => {
     expect(
       detectLowPerformance({
         connection: { saveData: true },
-        deviceMemory: 2,
+        deviceMemory: 1,
         hardwareConcurrency: 1,
       }),
     ).toBe('save-data');
-    expect(detectLowPerformance({ deviceMemory: 4, hardwareConcurrency: 8 })).toBe(
+    expect(detectLowPerformance({ deviceMemory: 2, hardwareConcurrency: 8 })).toBe(
       'low-memory',
     );
-    expect(detectLowPerformance({ deviceMemory: 8, hardwareConcurrency: 2 })).toBe(
+    expect(detectLowPerformance({ deviceMemory: 8, hardwareConcurrency: 1 })).toBe(
       'few-cores',
     );
     expect(detectLowPerformance({ deviceMemory: 8, hardwareConcurrency: 4 })).toBeNull();
+  });
+
+  it('does not flag common 4 GB or 2-core environments as low', () => {
+    expect(detectLowPerformance({ deviceMemory: 4, hardwareConcurrency: 4 })).toBeNull();
+    expect(detectLowPerformance({ deviceMemory: 8, hardwareConcurrency: 2 })).toBeNull();
   });
 
   it('treats missing or meaningless hints as unknown', () => {
@@ -155,6 +160,19 @@ describe('PerformanceTierProvider', () => {
     expect(document.documentElement.getAttribute(PERFORMANCE_ATTRIBUTE)).toBe('low');
     expect(screen.getByTestId('reason')).toHaveTextContent('stored');
     expect(screen.getByTestId('low')).toHaveTextContent('true');
+  });
+
+  it('ignores a stale legacy perf-tier session value', () => {
+    mockWebGL2('ANGLE (NVIDIA)');
+    window.sessionStorage.setItem('perf-tier', 'low');
+    render(
+      <PerformanceTierProvider>
+        <Probe />
+      </PerformanceTierProvider>,
+    );
+
+    expect(document.documentElement.hasAttribute(PERFORMANCE_ATTRIBUTE)).toBe(false);
+    expect(screen.getByTestId('low')).toHaveTextContent('false');
   });
 
   it('marks low performance at runtime and keeps the first reason', () => {

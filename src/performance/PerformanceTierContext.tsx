@@ -10,6 +10,7 @@ import {
 } from 'react';
 import {
   SLOW_FRAME_SAMPLE,
+  SLOW_FRAME_START_DELAY_MS,
   SLOW_FRAME_WARMUP,
   applyPerformanceTier,
   averageTrimmedFrameSeconds,
@@ -63,6 +64,7 @@ export function PerformanceTierProvider({ children }: { children: ReactNode }) {
     if (reason !== null || typeof window === 'undefined') return;
 
     let rafId = 0;
+    let delayId = 0;
     let last = 0;
     let warmup = 0;
     let samples: number[] = [];
@@ -107,10 +109,14 @@ export function PerformanceTierProvider({ children }: { children: ReactNode }) {
       if (document.visibilityState === 'visible') last = 0;
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    // Wait for fonts, images and the intro animations before sampling frames.
+    delayId = window.setTimeout(() => {
+      if (active) rafId = window.requestAnimationFrame(tick);
+    }, SLOW_FRAME_START_DELAY_MS);
     document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       active = false;
+      window.clearTimeout(delayId);
       window.cancelAnimationFrame(rafId);
       document.removeEventListener('visibilitychange', handleVisibility);
     };

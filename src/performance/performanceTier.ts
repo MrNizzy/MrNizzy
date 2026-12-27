@@ -6,12 +6,14 @@ export type LowPerformanceReason =
   | 'no-hardware-webgl'
   | 'stored';
 
-export const LOW_MEMORY_MAX_GB = 4;
-export const LOW_CORES_MAX = 2;
+export const LOW_MEMORY_MAX_GB = 2;
+export const LOW_CORES_MAX = 1;
 export const PERFORMANCE_ATTRIBUTE = 'data-perf';
 export const PERFORMANCE_LOW = 'low';
-export const PERFORMANCE_STORAGE_KEY = 'perf-tier';
+// Versioned so a stale value from an older, too-aggressive heuristic is ignored.
+export const PERFORMANCE_STORAGE_KEY = 'perf-tier-v2';
 
+export const SLOW_FRAME_START_DELAY_MS = 2000;
 export const SLOW_FRAME_WARMUP = 30;
 export const SLOW_FRAME_SAMPLE = 90;
 export const SLOW_FRAME_SECONDS = 0.04;
@@ -61,7 +63,7 @@ export function hasHardwareWebGL2(doc: Document | null = typeof document === 'un
   if (!doc) return false;
   try {
     const canvas = doc.createElement('canvas');
-    const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    const gl = canvas.getContext('webgl2');
     if (!gl) return false;
 
     const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');

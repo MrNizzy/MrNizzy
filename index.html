@@ -40,7 +40,7 @@
           meta.setAttribute('content', resolved === 'light' ? '#f7f7f8' : '#0a0a0f');
         }
         try {
-          if (window.sessionStorage.getItem('perf-tier') === 'low') {
+          if (window.sessionStorage.getItem('perf-tier-v2') === 'low') {
             document.documentElement.setAttribute('data-perf', 'low');
           }
         } catch (error) {

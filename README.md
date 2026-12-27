@@ -1,13 +1,16 @@
-# MrNizzy — Home concept
+# MrNizzy portfolio
 
-A mobile-first, dark Home concept for MrNizzy, built with React, Vite, TypeScript and Tailwind CSS v4. The visual direction is a retro departure board crossed with a dithered signal: split-flap role tiles, square pixel markers, glass panels and a subtle WebGL dither backdrop.
+Personal portfolio for MrNizzy (Brallan Hernandez), a systems engineer and full-stack developer. The site presents selected projects and case studies, experience, resources and contact channels in a responsive, bilingual interface.
 
 ## Stack
 
 - React 19 + TypeScript
 - Vite 8
 - Tailwind CSS v4 via `@tailwindcss/vite`
-- React Bits components vendored locally with zero runtime dependencies (`Dither`, `SplitFlapText`, `PixelCard`, `Counter`, `StarBorder`)
+- React Router
+- GSAP
+- React Bits components vendored in `src/components/reactbits/`
+- Vitest, Testing Library and ESLint
 
 ## Development
 
@@ -24,21 +27,45 @@ pnpm test
 pnpm build
 ```
 
-CI runs the same lint, unit test and production build steps for pull requests and `main`.
+## Routes
 
-## Build
+- `/` — home
+- `/projects` — project index
+- `/projects/:slug` — project case study
+- `/about` — about and experience
+- `/resources` — curated resources
+- `/contact` — contact channels
+- `/privacy` — privacy policy
+- Any unknown route renders the 404 page
 
-```bash
-pnpm build
-pnpm preview
-```
+## Key features
+
+- English/Spanish i18n with persisted language preference and `<html lang>` sync
+- System, Light and Dark theme preferences
+- Low-performance mode that trims heavy visual effects on slow devices
+- Command palette with `Cmd/Ctrl+K`, plus a `/` shortcut on the resources page
+- Bilingual project case studies with screenshots and links
+- CV downloads in English and Spanish
+- Route metadata, Open Graph/Twitter cards and JSON-LD structured data
 
 ## Structure
 
-- `src/data/home.ts` — Home content, experience, selected work, tools, off-clock items and contact channels
-- `src/components/` — Home sections and small inline icons
-- `src/components/reactbits/` — Vendored React Bits components and `LICENSE.md`
-- `public/` — profile photo renditions, favicons, tool icons and screenshots
+- `src/pages/` — route-level pages
+- `src/components/` — shared UI sections and components
+- `src/components/reactbits/` — vendored React Bits components and `LICENSE.md`
+- `src/data/` — projects, home content, resources and document paths
+- `src/i18n/`, `src/theme/`, `src/performance/` — context providers and hooks
+- `src/seo/` — metadata, Open Graph and JSON-LD helpers
+- `src/search/` — command palette search index
+- `src/test/` — Vitest + Testing Library tests
+- `public/` — CV PDFs (`cv-brallan-hernandez.pdf`, `cv-brallan-hernandez-es.pdf`), `og-image.png`, favicons/profile images, tool icons, project screenshots and `robots.txt`/`sitemap.xml`
+
+## Assets
+
+- CV PDFs in `public/` are served directly for language-specific downloads.
+- `public/og-image.png` is the default social share image.
+- Project screenshots live in `public/screenshots/`; tool icons live in `public/icons/`.
+- Vendored React Bits components retain their license in `src/components/reactbits/LICENSE.md`.
 
 ## React Bits attribution
 

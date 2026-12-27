@@ -1,9 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  PerformanceTierProvider,
-  usePerformanceTier,
-} from '../performance/PerformanceTierContext';
+import { usePerformanceTier } from '../performance/PerformanceTierContext';
+import { PerformanceTierProvider } from '../performance/PerformanceTierProvider';
 import {
   PERFORMANCE_ATTRIBUTE,
   PERFORMANCE_STORAGE_KEY,

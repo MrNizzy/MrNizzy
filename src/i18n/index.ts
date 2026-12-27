@@ -1,4 +1,5 @@
-export { LanguageProvider, useI18n, type I18nContextValue } from './LanguageContext';
+export { LanguageProvider } from './LanguageProvider';
+export { useI18n, type I18nContextValue } from './LanguageContext';
 export { LanguageToggle } from './LanguageToggle';
 export {
   DEFAULT_LANGUAGE,

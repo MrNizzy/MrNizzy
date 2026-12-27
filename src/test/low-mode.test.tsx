@@ -4,13 +4,13 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { LanguageProvider } from '../i18n';
-import { PerformanceTierProvider } from '../performance/PerformanceTierContext';
+import { PerformanceTierProvider } from '../performance/PerformanceTierProvider';
 import {
   PERFORMANCE_ATTRIBUTE,
   PERFORMANCE_STORAGE_KEY,
 } from '../performance/performanceTier';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import { ThemeProvider } from '../theme/ThemeContext';
+import { ThemeProvider } from '../theme/ThemeProvider';
 
 const mocks = vi.hoisted(() => ({ ditherRendered: 0, fluidRendered: 0 }));
 

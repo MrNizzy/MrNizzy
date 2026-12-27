@@ -1,13 +1,15 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
+import {
+  PerformanceTierContext,
+  type PerformanceTierContextValue,
+} from './PerformanceTierContext';
 import {
   SLOW_FRAME_SAMPLE,
   SLOW_FRAME_START_DELAY_MS,
@@ -22,14 +24,6 @@ import {
   readStoredPerformanceTier,
   type LowPerformanceReason,
 } from './performanceTier';
-
-interface PerformanceTierContextValue {
-  reason: LowPerformanceReason | null;
-  isLow: boolean;
-  markLow: (reason: LowPerformanceReason) => void;
-}
-
-const PerformanceTierContext = createContext<PerformanceTierContextValue | null>(null);
 
 function detectInitialReason(): LowPerformanceReason | null {
   if (readStoredPerformanceTier()) return 'stored';
@@ -132,12 +126,4 @@ export function PerformanceTierProvider({ children }: { children: ReactNode }) {
       {children}
     </PerformanceTierContext.Provider>
   );
-}
-
-export function usePerformanceTier(): PerformanceTierContextValue {
-  const context = useContext(PerformanceTierContext);
-  if (!context) {
-    throw new Error('usePerformanceTier must be used inside PerformanceTierProvider');
-  }
-  return context;
 }

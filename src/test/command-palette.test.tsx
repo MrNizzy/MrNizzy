@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from '../components/CommandPalette';
 import { LanguageProvider } from '../i18n';
 import { ResourcesPage } from '../pages/ResourcesPage';
-import { ThemeProvider } from '../theme/ThemeContext';
+import { ThemeProvider } from '../theme/ThemeProvider';
 import {
   buildSearchIndex,
   normalizeSearchText,

@@ -1,12 +1,5 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { I18nContext, type I18nContextValue } from './LanguageContext';
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
@@ -14,14 +7,6 @@ import {
   type Language,
   type Localized,
 } from './types';
-
-export interface I18nContextValue {
-  language: Language;
-  setLanguage: (language: Language) => void;
-  t: <T>(value: Localized<T>) => T;
-}
-
-export const I18nContext = createContext<I18nContextValue | null>(null);
 
 function readStoredLanguage(): Language {
   if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
@@ -67,14 +52,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
-
-export function useI18n(): I18nContextValue {
-  const context = useContext(I18nContext);
-
-  if (!context) {
-    throw new Error('useI18n must be used within a LanguageProvider');
-  }
-
-  return context;
 }

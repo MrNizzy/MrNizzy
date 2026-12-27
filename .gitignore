@@ -36,6 +36,8 @@ pnpm-debug.log*
 
 # Misc
 /.angular/cache
+.claude/
+.atl/
 .sass-cache/
 /connect.lock
 /coverage

@@ -23,7 +23,7 @@ export function ThemeSelector({ className = '' }: { className?: string }) {
     <div
       role="group"
       aria-label={t(THEME_COPY.group)}
-      className={`glass-control pointer-events-auto inline-flex h-11 shrink-0 items-center overflow-hidden rounded-full border border-line ${className}`}
+      className={`glass-control pointer-events-auto inline-flex h-11 shrink-0 items-center overflow-hidden rounded-full shadow-[inset_0_0_0_1px_var(--ds-line)] ${className}`}
     >
       {OPTIONS.map((option) => {
         const active = preference === option;

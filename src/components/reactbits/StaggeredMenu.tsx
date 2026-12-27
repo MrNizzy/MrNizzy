@@ -21,6 +21,8 @@ const SM_COPY = {
   noItems: localized('No items', 'Sin elementos'),
   socials: localized('Social links', 'Enlaces sociales'),
   socialsTitle: localized('Socials', 'Redes sociales'),
+  navigation: localized('Navigation', 'Navegación'),
+  theme: localized('Theme', 'Tema'),
   opensNewTab: localized(
     ' (opens in a new tab)',
     ' (se abre en una pestaña nueva)',
@@ -583,7 +585,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   return (
     <div
-      className={`sm-scope z-40 ${open ? 'pointer-events-auto' : 'pointer-events-none'} ${
+      className={`sm-scope sm-root z-40 ${open ? 'pointer-events-auto' : 'pointer-events-none'} ${
         isFixed ? 'fixed top-0 left-0 w-screen h-screen overflow-hidden' : 'w-full h-full'
       }`}
     >
@@ -711,12 +713,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 pointer-events-auto"
           aria-hidden={!open}
         >
-          <div className="sm-panel-inner flex-1 flex flex-col gap-5">
-            <div className="sm-panel-theme flex sm:hidden">
-              <ThemeSelector />
+          <div className="sm-panel-inner flex-1 flex flex-col">
+            <div className="sm-panel-heading flex items-center justify-between">
+              <span className="sm-panel-eyebrow">{t(SM_COPY.navigation)}</span>
+              <span className="sm-panel-pixels" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </div>
             <ul
-              className="sm-panel-list list-none m-0 p-0 flex flex-col gap-2"
+              className="sm-panel-list list-none m-0 p-0 flex flex-col"
               role="list"
               data-numbering={displayItemNumbering || undefined}
             >
@@ -725,9 +732,9 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                   const isActive = location.pathname === it.link;
 
                   return (
-                    <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.link}>
+                    <li className="sm-panel-itemWrap relative overflow-hidden" key={it.link}>
                       <Link
-                        className="sm-panel-item relative font-semibold cursor-pointer leading-none uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline"
+                        className="sm-panel-item relative cursor-pointer uppercase no-underline"
                         to={it.link}
                         aria-label={it.ariaLabel}
                         aria-current={isActive ? 'page' : undefined}
@@ -735,17 +742,21 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                         data-index={idx + 1}
                         onClick={handleNavigate}
                       >
-                        <span className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
+                        <span className="sm-panel-index" aria-hidden="true">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="sm-panel-itemLabel [transform-origin:50%_100%] will-change-transform">
                           {it.label}
                         </span>
+                        <span className="sm-panel-itemMarker" aria-hidden="true" />
                       </Link>
                     </li>
                   );
                 })
               ) : (
-                <li className="sm-panel-itemWrap relative overflow-hidden leading-none" aria-hidden="true">
-                  <span className="sm-panel-item relative font-semibold cursor-pointer leading-none uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline">
-                    <span className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
+                <li className="sm-panel-itemWrap relative overflow-hidden" aria-hidden="true">
+                  <span className="sm-panel-item relative cursor-pointer uppercase no-underline">
+                    <span className="sm-panel-itemLabel [transform-origin:50%_100%] will-change-transform">
                       {t(SM_COPY.noItems)}
                     </span>
                   </span>
@@ -753,42 +764,52 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               )}
             </ul>
 
-            {displaySocials && socialItems && socialItems.length > 0 && (
-              <div className="sm-socials mt-auto pt-8 flex flex-col gap-3" aria-label={t(SM_COPY.socials)}>
-                <h3 className="sm-socials-title m-0 text-base font-medium">{t(SM_COPY.socialsTitle)}</h3>
-                <ul
-                  className="sm-socials-list list-none m-0 p-0 flex flex-row items-center gap-4 flex-wrap"
-                  role="list"
-                >
-                  {socialItems.map((s) => (
-                    <li key={s.link} className="sm-socials-item">
-                      <a
-                        href={s.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sm-socials-link text-[1.2rem] font-medium no-underline relative inline-block py-[2px] transition-[color,opacity] duration-300 ease-linear"
-                      >
-                        {s.label}
-                        <span className="sr-only">{t(SM_COPY.opensNewTab)}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+            <div className="sm-panel-footer mt-auto">
+              {displaySocials && socialItems && socialItems.length > 0 && (
+                <div className="sm-socials" aria-label={t(SM_COPY.socials)}>
+                  <h3 className="sm-socials-title">{t(SM_COPY.socialsTitle)}</h3>
+                  <ul
+                    className="sm-socials-list list-none m-0 p-0 flex flex-row items-center flex-wrap"
+                    role="list"
+                  >
+                    {socialItems.map((s) => (
+                      <li key={s.link} className="sm-socials-item">
+                        <a
+                          href={s.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="sm-socials-link no-underline"
+                        >
+                          {s.label}
+                          <span className="sm-socials-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                          <span className="sr-only">{t(SM_COPY.opensNewTab)}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div className="sm-panel-theme flex sm:hidden">
+                <span className="sm-panel-meta">{t(SM_COPY.theme)}</span>
+                <ThemeSelector />
               </div>
-            )}
+            </div>
           </div>
         </aside>
       </div>
 
       <style>{`
 .sm-scope .staggered-menu-wrapper { position: relative; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; background-color: transparent; border-bottom: 1px solid transparent; box-shadow: none; pointer-events: none; z-index: 20; transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, backdrop-filter 200ms ease, -webkit-backdrop-filter 200ms ease; }
+.sm-scope.sm-root { height: 100vh; height: 100dvh; }
+.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1rem 0.85rem; background-color: transparent; border-bottom: 1px solid transparent; box-shadow: none; pointer-events: none; z-index: 20; transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, backdrop-filter 200ms ease, -webkit-backdrop-filter 200ms ease; }
 .sm-scope .sm-header-actions { display: flex; flex: none; align-items: center; gap: 0.5rem; pointer-events: auto; }
 @media (min-width: 640px) {
-  .sm-scope .staggered-menu-header { padding: 1.1rem 2rem; }
+  .sm-scope .staggered-menu-header { padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 2rem 1.1rem; }
 }
 @media (max-width: 420px) {
-  .sm-scope .staggered-menu-header { gap: 0.5rem; padding: 0.75rem 0.75rem; }
+  .sm-scope .staggered-menu-header { gap: 0.5rem; padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.75rem 0.75rem; }
   .sm-scope .sm-logo { gap: 0.5rem; padding-left: 0.25rem; padding-right: 0.25rem; }
   .sm-scope .sm-logo-text { font-size: 0.98rem; }
   .sm-scope .sm-header-actions { gap: 0.375rem; }
@@ -811,40 +832,55 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
 .sm-scope .sm-toggle-line { display: block; height: 1em; line-height: 1; }
 .sm-scope .sm-icon { position: relative; width: 16px; height: 16px; flex: 0 0 16px; display: inline-flex; align-items: center; justify-content: center; will-change: transform; }
-.sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
+.sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--ds-line); }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .sm-line { display: none !important; }
-.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(430px, 38vw, 460px); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); display: flex; flex-direction: column; padding: 6em 2em 2em 2em; overflow-y: auto; overflow-x: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: min(28rem, 100vw); height: 100%; background: var(--ds-glass-menu-bg); border: 1px solid var(--ds-line); display: flex; flex-direction: column; padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overflow-x: hidden; z-index: 10; box-shadow: var(--ds-glass-menu-shadow); }
 .sm-scope .staggered-menu-panel[aria-hidden='true'] { pointer-events: none; }
 .sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--ds-line); }
-.sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(430px, 38vw, 460px); pointer-events: none; z-index: 5; }
+.sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: min(28rem, 100vw); pointer-events: none; z-index: 5; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
 .sm-scope .sm-prelayer { position: absolute; top: 0; right: 0; height: 100%; width: 100%; transform: translateX(0); }
-.sm-scope .sm-panel-inner { flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
-.sm-scope .sm-socials { margin-top: auto; padding-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.sm-scope .sm-socials-title { margin: 0; font-family: var(--font-display, "Bricolage Grotesque", sans-serif); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; color: var(--sm-accent, var(--ds-accent)); }
-.sm-scope .sm-socials-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.sm-scope .sm-socials-list .sm-socials-link { opacity: 1; transition: opacity 0.3s ease; }
-.sm-scope .sm-socials-list:hover .sm-socials-link:not(:hover) { opacity: 0.35; }
-.sm-scope .sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) { opacity: 0.35; }
-.sm-scope .sm-socials-list .sm-socials-link:hover,
-.sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; }
-.sm-scope .sm-socials-link:focus-visible { outline: 2px solid var(--sm-accent, var(--ds-accent)); outline-offset: 3px; }
-.sm-scope .sm-socials-link { font-size: 1.2rem; font-weight: 500; color: var(--ds-fg); text-decoration: none; position: relative; padding: 2px 0; display: inline-block; transition: color 0.3s ease, opacity 0.3s ease; }
-.sm-scope .sm-socials-link:hover { color: var(--sm-accent, var(--ds-accent)); }
-.sm-scope .sm-panel-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ds-fg); text-transform: uppercase; }
-.sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.sm-scope .sm-panel-item { position: relative; color: var(--ds-fg); font-family: var(--font-display, "Bricolage Grotesque", sans-serif); font-weight: 700; font-size: clamp(2.05rem, 10vw, 3rem); cursor: pointer; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; transition: background 0.25s, color 0.25s; display: inline-block; max-width: 100%; text-decoration: none; padding-right: 0.85em; }
-.sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
-.sm-scope .sm-panel-item:hover { color: var(--sm-accent, var(--ds-accent)); }
+.sm-scope .sm-panel-inner { flex: 1; display: flex; flex-direction: column; }
+.sm-scope .sm-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.sm-scope .sm-panel-eyebrow,
+.sm-scope .sm-panel-meta,
+.sm-scope .sm-socials-title { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ds-fg-subtle); }
+.sm-scope .sm-panel-pixels { display: inline-flex; align-items: center; gap: 0.3rem; }
+.sm-scope .sm-panel-pixels span { display: block; width: 0.4rem; height: 0.4rem; border-radius: 1px; background: var(--ds-fg-subtle); }
+.sm-scope .sm-panel-pixels span:first-child { background: var(--ds-accent); }
+.sm-scope .sm-panel-pixels span:nth-child(2) { background: var(--ds-iris); }
+.sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--ds-line); }
+.sm-scope .sm-panel-item { position: relative; display: flex; align-items: center; gap: 0.85rem; width: 100%; padding: 1rem 0.15rem; color: var(--ds-fg); font-family: var(--font-display, "Bricolage Grotesque", sans-serif); font-weight: 700; font-size: clamp(1.45rem, 1.1rem + 1.35vw, 2.1rem); cursor: pointer; line-height: 1.08; letter-spacing: -0.025em; text-transform: uppercase; transition: color 0.2s ease; text-decoration: none; }
+.sm-scope .sm-panel-index { flex: 0 0 1.75rem; width: 1.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.64rem; font-weight: 600; line-height: 1; letter-spacing: 0.06em; color: var(--ds-accent); opacity: var(--sm-num-opacity, 0); }
+.sm-scope .sm-panel-list:not([data-numbering]) .sm-panel-index { display: none; }
+.sm-scope .sm-panel-itemLabel { display: block; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; will-change: transform; transform-origin: 50% 100%; }
+.sm-scope .sm-panel-itemMarker { flex: 0 0 auto; width: 0.45rem; height: 0.45rem; border-radius: 1px; background: var(--ds-accent); opacity: 0; transform: scale(0.6); transition: opacity 0.2s ease, transform 0.2s ease; }
+.sm-scope .sm-panel-item:hover { color: var(--ds-accent); }
 .sm-scope .sm-panel-item[aria-current="page"],
-.sm-scope .sm-panel-item[aria-current="page"]:hover { color: var(--sm-accent, var(--ds-accent)); }
-.sm-scope .sm-panel-item:focus-visible { outline: 2px solid var(--sm-accent, var(--ds-accent)); outline-offset: 4px; border-radius: 4px; }
-.sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
-.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.14em; right: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(0.7rem, 2.2vw, 0.9rem); font-weight: 400; color: var(--sm-accent, var(--ds-accent)); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
+.sm-scope .sm-panel-item[aria-current="page"]:hover { color: var(--ds-accent); }
+.sm-scope .sm-panel-item[aria-current="page"] .sm-panel-itemMarker { opacity: 1; transform: scale(1); }
+.sm-scope .sm-panel-item:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: -2px; border-radius: 4px; }
+.sm-scope .sm-panel-footer { margin-top: auto; padding-top: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; border-top: 1px solid var(--ds-line); }
+.sm-scope .sm-socials { display: flex; flex-direction: column; gap: 0.65rem; }
+.sm-scope .sm-socials-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.sm-scope .sm-socials-item { display: inline-flex; }
+.sm-scope .sm-socials-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--ds-line); border-radius: 999px; background: transparent; color: var(--ds-fg); font-size: 0.82rem; font-weight: 600; line-height: 1; text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+.sm-scope .sm-socials-arrow { font-size: 0.78em; color: var(--ds-fg-subtle); transition: color 0.2s ease; }
+.sm-scope .sm-socials-link:hover,
+.sm-scope .sm-socials-link:focus-visible { color: var(--ds-accent); border-color: color-mix(in srgb, var(--ds-accent) 55%, transparent); background-color: color-mix(in srgb, var(--ds-accent) 6%, transparent); }
+.sm-scope .sm-socials-link:hover .sm-socials-arrow,
+.sm-scope .sm-socials-link:focus-visible .sm-socials-arrow { color: var(--ds-accent); }
+.sm-scope .sm-socials-link:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.sm-scope .sm-panel-theme { flex-direction: column; gap: 0.55rem; }
+.sm-scope .sm-panel-theme [role='group'] { display: flex; width: 100%; }
+.sm-scope .sm-panel-theme [role='group'] button { flex: 1 1 0; padding-inline: 0.5rem; }
 @media (max-width: 767px) {
-  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; border-right: 0; }
+  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; border-right: 0; border-top: 0; border-bottom: 0; padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
   .sm-scope .sm-prelayers { width: 100%; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .sm-scope .staggered-menu-panel { padding-inline: 2rem; }
 }
       `}</style>
     </div>

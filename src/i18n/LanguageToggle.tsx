@@ -12,7 +12,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label={t(TOGGLE_LABELS.group)}
-      className="glass-control pointer-events-auto inline-flex h-11 shrink-0 items-center overflow-hidden rounded-full border border-line"
+      className="glass-control pointer-events-auto inline-flex h-11 shrink-0 items-center overflow-hidden rounded-full shadow-[inset_0_0_0_1px_var(--ds-line)]"
     >
       {LANGUAGES.map((code: Language) => {
         const active = language === code;

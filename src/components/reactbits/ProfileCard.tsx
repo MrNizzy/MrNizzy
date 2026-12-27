@@ -458,6 +458,7 @@ const ProfileCard = ({
   return (
     <div
       ref={rootRef}
+      data-profile-card=""
       className={`${ROOT} ${className}`.trim()}
       style={
         {

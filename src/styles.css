@@ -232,6 +232,12 @@
   --glass-blur-control: none;
 }
 
+:root[data-perf="low"] [data-profile-card] > div:first-child {
+  background: var(--ds-glass-panel-bg) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --ds-glass-panel-bg: color-mix(in srgb, var(--ds-surface) 95%, transparent);
@@ -241,6 +247,12 @@
     --ds-spotlight-surface: color-mix(in srgb, var(--ds-surface) 95%, transparent);
     --glass-blur-panel: none;
     --glass-blur-control: none;
+  }
+
+  [data-profile-card] > div:first-child {
+    background: var(--ds-glass-panel-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 

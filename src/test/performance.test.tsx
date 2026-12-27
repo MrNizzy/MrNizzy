@@ -91,6 +91,15 @@ describe('performance detection', () => {
     expect(hasHardwareWebGL2()).toBe(true);
   });
 
+  it('treats exactly 40 ms as normal and slower than 40 ms as slow', () => {
+    const at40 = Array.from({ length: 100 }, () => 0.04);
+    const over40 = Array.from({ length: 100 }, () => 0.0401);
+
+    expect(averageTrimmedFrameSeconds(at40)).toBeCloseTo(0.04, 6);
+    expect(isSlowFrameSample(at40)).toBe(false);
+    expect(isSlowFrameSample(over40)).toBe(true);
+  });
+
   it('treats a 30fps cap as normal but slower frames as low performance', () => {
     const capped30 = Array.from({ length: 60 }, () => 1 / 30);
     const slow22 = Array.from({ length: 60 }, () => 1 / 22);

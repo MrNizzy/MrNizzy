@@ -77,26 +77,37 @@ export function hasHardwareWebGL2(doc: Document | null = typeof document === 'un
   }
 }
 
+function trimmedFrameSeconds(
+  deltas: readonly number[],
+  stallSeconds = STALL_FRAME_SECONDS,
+): number[] {
+  const valid = deltas.filter(
+    (delta) => Number.isFinite(delta) && delta > 0 && delta <= stallSeconds,
+  );
+  if (valid.length === 0) return [];
+
+  const sorted = [...valid].sort((a, b) => a - b);
+  const trim = Math.floor(sorted.length * 0.1);
+  return sorted.slice(0, sorted.length - trim);
+}
+
 /** Typical frame time from a sample, ignoring stalls and the slowest 10%. */
 export function averageTrimmedFrameSeconds(
   deltas: readonly number[],
   stallSeconds = STALL_FRAME_SECONDS,
 ): number | null {
-  const valid = deltas.filter(
-    (delta) => Number.isFinite(delta) && delta > 0 && delta <= stallSeconds,
-  );
-  if (valid.length === 0) return null;
-
-  const sorted = [...valid].sort((a, b) => a - b);
-  const trim = Math.floor(sorted.length * 0.1);
-  const kept = sorted.slice(0, sorted.length - trim);
+  const kept = trimmedFrameSeconds(deltas, stallSeconds);
   if (kept.length === 0) return null;
   return kept.reduce((total, delta) => total + delta, 0) / kept.length;
 }
 
 export function isSlowFrameSample(deltas: readonly number[]): boolean {
-  const average = averageTrimmedFrameSeconds(deltas);
-  return average !== null && average > SLOW_FRAME_SECONDS;
+  const kept = trimmedFrameSeconds(deltas);
+  if (kept.length === 0) return false;
+  const total = kept.reduce((sum, delta) => sum + delta, 0);
+  const threshold = SLOW_FRAME_SECONDS * kept.length;
+  // A tiny tolerance keeps an exact 40 ms sample (float summation) normal.
+  return total - threshold > 1e-9;
 }
 
 export function readStoredPerformanceTier(

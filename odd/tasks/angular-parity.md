@@ -33,3 +33,4 @@ User scope (approved): "el del dialogo descartemoslo"
 - L3 (decision): The three approved items are the proposed CI/lint/tests, light theme + System/Light/Dark selector, and low-performance mode. The resources detail dialog is explicitly discarded.
 - L4 (scope detail): T2 default preference is system and the selector has three explicit states; T3 low mode skips Dither and turns glass solid. Worker implemented T2/T3 integration; parent added 15 theme/performance tests and verified light/dark/low-perf screenshots.
 - L5 (commit note): T2 and T3 share src/styles.css, index.html and main providers, so they ship together in commit 1323cc5.
+- L6 (verify): Independent verification found low-mode gaps: ProfileCard kept its 20px blur, exact 40 ms frames were flagged due to float rounding, and FluidGlass still mounted on /404 in low mode. Fixed with a solid/no-blur ProfileCard rule, threshold tolerance and a NotFoundPage perf guard, plus regression tests (25 total).

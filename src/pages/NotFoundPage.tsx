@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import FluidGlass from '../components/reactbits/FluidGlass';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { localized, useI18n } from '../i18n';
+import { usePerformanceTier } from '../performance/PerformanceTierContext';
 import { THEME_PALETTES } from '../theme/theme';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -30,8 +31,10 @@ function detectWebGL2(): boolean {
 export function NotFoundPage() {
   const { t } = useI18n();
   const { resolved } = useTheme();
+  const { isLow } = usePerformanceTier();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [webgl2Available, setWebgl2Available] = useState(true);
+  const showGlass = webgl2Available && !isLow;
   const glassTextColor = THEME_PALETTES[resolved].fg;
   const glassColor =
     resolved === 'light'
@@ -39,8 +42,9 @@ export function NotFoundPage() {
       : THEME_PALETTES.dark.accent;
 
   useEffect(() => {
+    if (isLow) return;
     setWebgl2Available(detectWebGL2());
-  }, []);
+  }, [isLow]);
 
   return (
     <section
@@ -55,7 +59,7 @@ export function NotFoundPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
-        {webgl2Available ? (
+        {showGlass ? (
           <FluidGlass
             text="404"
             textColor={glassTextColor}

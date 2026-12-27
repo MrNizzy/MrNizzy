@@ -20,11 +20,21 @@ import {
   type SortOrder,
 } from '../data/resources';
 import { localized, useI18n } from '../i18n';
+import { isModalLayerOpen } from '../search/modalLayer';
 
 const ALL = 'All' as const;
 
 type TypeFilter = typeof ALL | ResourceType;
 type CategoryFilter = typeof ALL | ResourceCategory;
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (target.isContentEditable) return true;
+  const editable = target.closest('[contenteditable]');
+  return editable !== null && editable.getAttribute('contenteditable') !== 'false';
+}
 
 const RESOURCES_COPY = {
   eyebrow: localized('04 / Resources', '04 / Recursos'),
@@ -277,6 +287,21 @@ export function ResourcesPage() {
       searchInputRef.current?.focus();
     }
   }, [focusSearchRequest]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/') return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.defaultPrevented) return;
+      if (isEditableTarget(event.target)) return;
+      if (isModalLayerOpen()) return;
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const clearSearch = () => {
     setSearch('');

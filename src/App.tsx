@@ -1,8 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AmbientBackground } from './components/AmbientBackground';
 import { BackToTopButton } from './components/BackToTopButton';
+import { CommandPalette } from './components/CommandPalette';
+import { SearchIcon } from './components/Icons';
 import StaggeredMenu from './components/reactbits/StaggeredMenu';
+import { isStaggeredMenuOpen } from './search/modalLayer';
 import { SOCIAL_ITEMS, getMenuItems } from './data/home';
 import { RouteMetadata } from './seo/RouteMetadata';
 import { localized, useI18n } from './i18n';
@@ -26,6 +29,7 @@ const APP_COPY = {
   footerNav: localized('Footer', 'Pie de página'),
   about: localized('About', 'Sobre mí'),
   privacy: localized('Privacy', 'Privacidad'),
+  search: localized('Search', 'Buscar'),
 };
 
 function ScrollToTop() {
@@ -45,6 +49,20 @@ export default function App() {
   const palette = THEME_PALETTES[resolved];
   const isHome = pathname === '/';
   const menuItems = useMemo(() => getMenuItems(language), [language]);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey)) return;
+      if (event.key.toLowerCase() !== 'k') return;
+      if (isStaggeredMenuOpen()) return;
+      event.preventDefault();
+      setSearchOpen((open) => !open);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <div id="top" className="relative flex min-h-svh flex-col bg-canvas">
@@ -76,6 +94,7 @@ export default function App() {
         className="staggered-menu"
         items={menuItems}
         socialItems={SOCIAL_ITEMS}
+        onSearch={() => setSearchOpen(true)}
       />
 
       <main id="main" className="relative z-10 flex-1">
@@ -92,7 +111,7 @@ export default function App() {
       </main>
 
       <footer className="relative z-10 border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-8 pb-24 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-8 lg:px-8">
           <p>{t(APP_COPY.builtBy)}</p>
           <div className="flex items-center justify-between gap-6 sm:justify-end">
             <nav aria-label={t(APP_COPY.footerNav)}>
@@ -118,7 +137,23 @@ export default function App() {
         </div>
       </footer>
 
+      <button
+        type="button"
+        onClick={() => setSearchOpen(true)}
+        aria-label={t(APP_COPY.search)}
+        title={t(APP_COPY.search)}
+        className="glass-control fixed bottom-5 left-5 z-30 grid size-11 min-h-11 min-w-11 cursor-pointer place-items-center rounded-full border border-line-strong text-fg shadow-[var(--ds-shadow-soft)] transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:bottom-7 sm:left-7 sm:hidden"
+        style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <SearchIcon className="size-5" />
+      </button>
+
       <BackToTopButton />
+
+      <CommandPalette
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
     </div>
   );
 }

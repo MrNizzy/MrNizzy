@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 import { Link, useLocation } from 'react-router-dom';
 import { LanguageToggle, localized, useI18n } from '../../i18n';
 import { ThemeSelector } from '../../theme/ThemeSelector';
+import { SearchIcon } from '../Icons';
 
 const SM_COPY = {
   header: localized(
@@ -16,6 +17,7 @@ const SM_COPY = {
   logoHome: localized('MrNizzy, home', 'MrNizzy, inicio'),
   openMenu: localized('Open menu', 'Abrir menú'),
   closeMenu: localized('Close menu', 'Cerrar menú'),
+  search: localized('Search', 'Buscar'),
   menu: localized('Menu', 'Menú'),
   close: localized('Close', 'Cerrar'),
   noItems: localized('No items', 'Sin elementos'),
@@ -57,6 +59,7 @@ export interface StaggeredMenuProps {
   closeOnClickAway?: boolean;
   onMenuOpen?: () => void;
   onMenuClose?: () => void;
+  onSearch?: () => void;
 }
 
 const prefersReducedMotion = () =>
@@ -96,7 +99,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
-  onMenuClose
+  onMenuClose,
+  onSearch
 }: StaggeredMenuProps) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -694,6 +698,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             ref={headerActionsRef}
             className="sm-header-actions flex shrink-0 items-center gap-2 pointer-events-auto"
           >
+            {onSearch ? (
+              <button
+                type="button"
+                onClick={onSearch}
+                aria-label={t(SM_COPY.search)}
+                title={t(SM_COPY.search)}
+                className="glass-control hidden size-11 min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-fg transition-colors hover:border-line-strong hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:inline-flex"
+              >
+                <SearchIcon className="size-5" />
+              </button>
+            ) : null}
             <LanguageToggle />
             <button
               ref={toggleBtnRef}

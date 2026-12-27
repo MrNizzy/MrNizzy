@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/hero-dark.svg" />
-  <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/hero-light.svg" width="100%" alt="Brallan Hernandez, systems engineer shipping Angular, React and Android products" />
+  <img src="https://raw.githubusercontent.com/MrNizzy/MrNizzy/main/.github/readme/hero-light.svg" width="100%" alt="Brallan Hernandez, Systems Engineer · Full-Stack Developer" />
 </picture>
 
 <p>

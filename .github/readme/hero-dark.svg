@@ -35,7 +35,7 @@
 
   <!-- Text column -->
   <text x="380" y="130" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5" fill="#E6EDF3">Brallan Hernandez</text>
-  <text x="380" y="185" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#8B949E">Systems engineer shipping Angular, React and Android products</text>
+  <text x="380" y="185" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#8B949E">Systems Engineer · Full-Stack Developer</text>
 
   <!-- Status pill -->
   <rect x="380" y="220" width="414" height="44" rx="22" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="1" />

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="ngx-icons-extra">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170b1a"/>
+      <stop offset="0.55" stop-color="#0a0a0f"/>
+      <stop offset="1" stop-color="#24103d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.65">
+      <stop offset="0" stop-color="#f472b6" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <g transform="translate(96 104)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#f472b6"/>
+    <rect x="20" y="0" width="12" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="40" y="0" width="12" height="12" rx="2" fill="#fbcfe8"/>
+    <text x="72" y="12" fill="#9ca3af" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="4">OPEN SOURCE · ANGULAR LIBRARY</text>
+  </g>
+  <text x="96" y="296" fill="#f4f4f5" font-family="'Segoe UI', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-4">ngx-icons-extra</text>
+  <text x="98" y="360" fill="#f9a8d4" font-family="ui-monospace, Consolas, monospace" font-size="24" letter-spacing="2">ANGULAR · TYPESCRIPT · NPM · 100,000+ ICONS</text>
+  <text x="98" y="478" fill="#b4b4bb" font-family="'Segoe UI', Arial, sans-serif" font-size="30">Signals, standalone components and OnPush</text>
+  <text x="98" y="522" fill="#b4b4bb" font-family="'Segoe UI', Arial, sans-serif" font-size="30">change detection for 100,000+ Iconify icons.</text>
+  <g transform="translate(870 140)">
+    <rect width="320" height="400" rx="28" fill="#0f0d16" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+    <g fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(44 42)">
+        <rect width="74" height="74" rx="18" fill="#f472b6" fill-opacity="0.12"/>
+        <circle cx="37" cy="37" r="18"/>
+        <path d="M37 27v20M27 37h20"/>
+      </g>
+      <g transform="translate(140 42)">
+        <rect width="74" height="74" rx="18" fill="#7c3aed" fill-opacity="0.18"/>
+        <path d="M22 52l15-32 15 32M28 42h18"/>
+      </g>
+      <g transform="translate(236 42)">
+        <rect width="44" height="74" rx="14" fill="#ffffff" fill-opacity="0.06"/>
+        <path d="M14 22h16M14 37h16M14 52h12"/>
+      </g>
+      <g transform="translate(44 150)">
+        <rect width="106" height="74" rx="18" fill="#ffffff" fill-opacity="0.06"/>
+        <path d="M22 48l14-18 12 14 16-24 20 28"/>
+      </g>
+      <g transform="translate(166 150)">
+        <rect width="114" height="74" rx="18" fill="#f472b6" fill-opacity="0.1"/>
+        <circle cx="57" cy="37" r="22"/>
+        <path d="M57 23v28M43 37h28"/>
+      </g>
+      <g transform="translate(44 252)">
+        <rect width="50" height="74" rx="14" fill="#34d399" fill-opacity="0.15"/>
+        <path d="M17 24l18 32M35 24L17 56"/>
+      </g>
+      <g transform="translate(110 252)">
+        <rect width="170" height="74" rx="18" fill="#7c3aed" fill-opacity="0.18"/>
+        <path d="M35 37h100M55 22l-20 15 20 15M115 22l20 15-20 15"/>
+      </g>
+    </g>
+  </g>
+  <rect x="0" y="704" width="1280" height="16" fill="#f472b6" fill-opacity="0.5"/>
+</svg>

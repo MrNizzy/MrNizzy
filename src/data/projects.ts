@@ -77,12 +77,15 @@ export interface ScreenshotSources {
   srcset: string;
 }
 
-/** Derives the WebP renditions of a project's first screenshot from its path. */
+/**
+ * Derives the WebP renditions of a project's first screenshot from its path.
+ * Vector `.svg` screenshots and projects with a hover image are served directly.
+ */
 export function screenshotSources(
   project: Pick<Project, 'images' | 'screenshotWidths' | 'hoverImage'>
 ): ScreenshotSources {
   const src = project.images[0];
-  if (project.hoverImage || /\.webp$/i.test(src)) {
+  if (project.hoverImage || /\.(?:webp|svg)$/i.test(src)) {
     return { src, srcset: '' };
   }
   const base = src.replace(/\.[^./]+$/, '');
@@ -709,6 +712,94 @@ export const PROJECTS: Project[] = [
       {
         text: localized('View code', 'Ver código'),
         url: 'https://github.com/MrNizzy/Lenguaje-FLP',
+      },
+    ],
+  },
+  {
+    title: 'Froggy Cam',
+    slug: 'froggy-cam',
+    caseStudy: {
+      challenge: localized(
+        'Captures taken as evidence can be altered after the fact, so a camera needs a way to prove each image came from a trusted device and was not tampered with.',
+        'Las capturas tomadas como evidencia pueden alterarse después; una cámara necesita poder demostrar que cada imagen proviene de un dispositivo confiable y no fue manipulada.',
+      ),
+      approach: localized(
+        'Built with Kotlin, CameraX and Android Keystore, Froggy Cam seals every capture with Android Keystore attestation and links it into a signed evidence chain, verified offline by a pure-JVM CLI.',
+        'Construida con Kotlin, CameraX y Android Keystore, Froggy Cam sella cada captura con atestación de Android Keystore y la enlaza en una cadena de evidencia firmada, verificable sin conexión mediante una CLI en JVM pura.',
+      ),
+      highlights: localized(
+        [
+          'Seals each capture with Android Keystore attestation.',
+          'Links captures into a signed, tamper-evident evidence chain.',
+          'Pure-JVM offline verifier CLI checks the chain without a network connection.',
+          'Android camera built with Kotlin, CameraX and MapLibre.',
+        ],
+        [
+          'Sella cada captura con atestación de Android Keystore.',
+          'Enlaza las capturas en una cadena de evidencia firmada a prueba de manipulación.',
+          'CLI verificadora offline en JVM pura que comprueba la cadena sin conexión.',
+          'Cámara Android construida con Kotlin, CameraX y MapLibre.',
+        ],
+      ),
+    },
+    images: ['/screenshots/froggy-cam-banner.svg'],
+    categories: ['Mobile'],
+    status: localized('In private development', 'En desarrollo privado'),
+    tags: [
+      localized('Kotlin', 'Kotlin'),
+      localized('CameraX', 'CameraX'),
+      localized('Android Keystore', 'Android Keystore'),
+      localized('MapLibre', 'MapLibre'),
+    ],
+    description: localized(
+      'Tamper-evident Android camera that seals each capture with Android Keystore attestation into a signed evidence chain, with a pure-JVM offline verifier CLI; in private development.',
+      'Cámara Android a prueba de manipulación que sella cada captura con atestación de Android Keystore en una cadena de evidencia firmada, con una CLI verificadora offline en JVM pura; en desarrollo privado.',
+    ),
+    links: [],
+  },
+  {
+    title: 'ngx-icons-extra',
+    slug: 'ngx-icons-extra',
+    caseStudy: {
+      challenge: localized(
+        'Angular apps need a large, consistent icon set without bundling every icon or writing boilerplate wrappers.',
+        'Las apps Angular necesitan un conjunto amplio y consistente de iconos sin empaquetarlos todos ni escribir envoltorios repetitivos.',
+      ),
+      approach: localized(
+        'An open-source Angular library published on npm that renders 100,000+ Iconify icons using signals, standalone components and OnPush change detection.',
+        'Una librería Angular de código abierto publicada en npm que renderiza 100 000+ iconos de Iconify con signals, componentes standalone y detección de cambios OnPush.',
+      ),
+      highlights: localized(
+        [
+          'Renders 100,000+ Iconify icons.',
+          'Built with Angular signals and standalone components.',
+          'Uses OnPush change detection for predictable rendering.',
+          'Published as an open-source package on npm.',
+        ],
+        [
+          'Renderiza 100 000+ iconos de Iconify.',
+          'Construida con signals de Angular y componentes standalone.',
+          'Detección de cambios OnPush para un renderizado predecible.',
+          'Publicada como paquete de código abierto en npm.',
+        ],
+      ),
+    },
+    images: ['/screenshots/ngx-icons-extra-banner.svg'],
+    categories: ['Open Source'],
+    tags: [
+      localized('Angular', 'Angular'),
+      localized('TypeScript', 'TypeScript'),
+      localized('Npm', 'Npm'),
+      localized('Signals', 'Signals'),
+    ],
+    description: localized(
+      'Open-source Angular library published on npm that renders 100,000+ Iconify icons with signals, standalone components and OnPush change detection.',
+      'Librería Angular de código abierto publicada en npm que renderiza 100 000+ iconos de Iconify con signals, componentes standalone y detección de cambios OnPush.',
+    ),
+    links: [
+      {
+        text: localized('View on npm', 'Ver en npm'),
+        url: 'https://www.npmjs.com/package/ngx-icons-extra',
       },
     ],
   },

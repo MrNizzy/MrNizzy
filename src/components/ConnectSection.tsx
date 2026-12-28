@@ -107,7 +107,7 @@ export function ConnectSection() {
                   height="24"
                   loading="lazy"
                   decoding="async"
-                  className="size-6 shrink-0 object-contain"
+                  className={`size-6 shrink-0 object-contain${channel.monochrome ? ' monochrome-icon' : ''}`}
                 />
                 <span className="grid min-w-0 flex-1 gap-0.5">
                   <span className="font-semibold text-fg">{channel.name}</span>

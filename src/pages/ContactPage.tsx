@@ -328,7 +328,7 @@ export function ContactPage() {
                     height="24"
                     loading="lazy"
                     decoding="async"
-                    className="size-full object-contain"
+                    className={`size-full object-contain${channel.monochrome ? ' monochrome-icon' : ''}`}
                   />
                 </span>
 

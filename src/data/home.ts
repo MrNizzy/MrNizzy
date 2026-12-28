@@ -64,6 +64,7 @@ export interface ContactChannel {
   url: string;
   purpose: string;
   icon: string;
+  monochrome?: boolean;
 }
 
 export interface LocalizedContactChannel extends Omit<ContactChannel, 'purpose'> {
@@ -662,6 +663,7 @@ export const LOCALIZED_CONTACT_CHANNELS: readonly LocalizedContactChannel[] = [
     url: 'https://github.com/MrNizzy',
     purpose: localized('Code and open source', 'Código y open source'),
     icon: '/icons/github.svg',
+    monochrome: true,
   },
 ];
 

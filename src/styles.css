@@ -47,6 +47,8 @@
   --ds-card-hover-bg: rgb(255 255 255 / 0.06);
   --ds-card-hover-border: rgb(255 255 255 / 0.28);
   --ds-card-hover-fg: var(--ds-fg);
+  --ds-monochrome-icon-filter: none;
+  --ds-spotlight-shadow-hover: var(--ds-shadow-float);
   --ds-focus: #f472b6;
   --ds-danger: #f87171;
 
@@ -113,6 +115,10 @@
   --ds-card-hover-bg: rgb(190 24 93 / 0.07);
   --ds-card-hover-border: rgb(190 24 93 / 0.45);
   --ds-card-hover-fg: var(--ds-accent);
+  --ds-monochrome-icon-filter: invert(1);
+  --ds-spotlight-shadow-hover:
+    0 22px 50px -28px rgb(190 24 93 / 0.32),
+    0 0 0 1px rgb(190 24 93 / 0.24);
   --ds-focus: #db2777;
   --ds-danger: #b91c1c;
 
@@ -180,6 +186,10 @@
     --ds-card-hover-bg: rgb(190 24 93 / 0.07);
     --ds-card-hover-border: rgb(190 24 93 / 0.45);
     --ds-card-hover-fg: var(--ds-accent);
+    --ds-monochrome-icon-filter: invert(1);
+    --ds-spotlight-shadow-hover:
+      0 22px 50px -28px rgb(190 24 93 / 0.32),
+      0 0 0 1px rgb(190 24 93 / 0.24);
     --ds-focus: #db2777;
     --ds-danger: #b91c1c;
 
@@ -337,9 +347,18 @@
     backdrop-filter: var(--glass-blur-control);
   }
 
+  .monochrome-icon {
+    filter: var(--ds-monochrome-icon-filter);
+  }
+
   .spotlight-panel {
     -webkit-backdrop-filter: var(--glass-blur-panel);
     backdrop-filter: var(--glass-blur-panel);
+    transition: box-shadow 240ms ease;
+  }
+
+  .spotlight-panel:hover {
+    --spotlight-card-shadow-hover: var(--ds-spotlight-shadow-hover);
   }
 
   .ambient-overlay-home {

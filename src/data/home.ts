@@ -101,6 +101,11 @@ export const MENU_ITEMS: readonly LocalizedMenuItem[] = [
     link: '/',
   },
   {
+    label: localized('Now', 'Ahora'),
+    ariaLabel: localized('Go to Now', 'Ir a Ahora'),
+    link: '/now',
+  },
+  {
     label: localized('Projects', 'Proyectos'),
     ariaLabel: localized('Go to projects', 'Ir a proyectos'),
     link: '/projects',
@@ -109,6 +114,11 @@ export const MENU_ITEMS: readonly LocalizedMenuItem[] = [
     label: localized('About', 'Sobre mí'),
     ariaLabel: localized('Go to about', 'Ir a Sobre mí'),
     link: '/about',
+  },
+  {
+    label: localized('CV', 'CV'),
+    ariaLabel: localized('Go to CV', 'Ir a CV'),
+    link: '/cv',
   },
   {
     label: localized('Resources', 'Recursos'),

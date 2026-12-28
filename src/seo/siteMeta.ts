@@ -100,6 +100,20 @@ const ROUTE_COPY = {
       'Cómo tratan tus datos mis aplicaciones Android: almacenamiento local, permisos y tus derechos.',
     ),
   },
+  now: {
+    title: localized('Now | MrNizzy', 'Ahora | MrNizzy'),
+    description: localized(
+      'What Brallan Hernandez (MrNizzy) is focused on now: offline-first Android apps with Kotlin and Jetpack Compose, open-source work and writing.',
+      'En qué está enfocado Brallan Hernandez (MrNizzy) ahora: apps Android offline-first con Kotlin y Jetpack Compose, código abierto y escritura.',
+    ),
+  },
+  cv: {
+    title: localized('CV | MrNizzy', 'CV | MrNizzy'),
+    description: localized(
+      'Online CV of Brallan Hernandez (MrNizzy), Systems Engineer · Full-Stack Developer: experience, education, certification, skills, languages and selected projects.',
+      'CV en línea de Brallan Hernandez (MrNizzy), Ingeniero de Sistemas · Desarrollador Full-Stack: experiencia, educación, certificación, habilidades, idiomas y proyectos seleccionados.',
+    ),
+  },
   notFound: {
     title: localized('Page not found | MrNizzy', 'Página no encontrada | MrNizzy'),
     description: localized(
@@ -117,6 +131,8 @@ export type MetadataRouteKind =
   | 'resources'
   | 'contact'
   | 'privacy'
+  | 'now'
+  | 'cv'
   | 'not-found';
 
 export interface OpenGraphMetadata {
@@ -276,6 +292,20 @@ function resolveRoute(pathname: string, language: Language): ResolvedRoute {
         pathname: normalized,
         title: translate(ROUTE_COPY.privacy.title, language),
         description: translate(ROUTE_COPY.privacy.description, language),
+      };
+    case '/now':
+      return {
+        kind: 'now',
+        pathname: normalized,
+        title: translate(ROUTE_COPY.now.title, language),
+        description: translate(ROUTE_COPY.now.description, language),
+      };
+    case '/cv':
+      return {
+        kind: 'cv',
+        pathname: normalized,
+        title: translate(ROUTE_COPY.cv.title, language),
+        description: translate(ROUTE_COPY.cv.description, language),
       };
     default:
       return {

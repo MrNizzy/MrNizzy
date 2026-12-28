@@ -56,7 +56,7 @@ export function AmbientBackground({ variant = 'page' }: AmbientBackgroundProps) 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden ${
+      className={`pointer-events-none print:hidden absolute inset-x-0 top-0 z-0 overflow-hidden ${
         isHome
           ? 'h-[100svh] lg:h-[calc(100svh-4rem)]'
           : 'h-[clamp(320px,60svh,560px)]'

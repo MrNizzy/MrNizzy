@@ -44,6 +44,9 @@
   --ds-iris: #7c3aed;
   --ds-line: rgb(255 255 255 / 0.1);
   --ds-line-strong: rgb(255 255 255 / 0.2);
+  --ds-card-hover-bg: rgb(255 255 255 / 0.06);
+  --ds-card-hover-border: rgb(255 255 255 / 0.28);
+  --ds-card-hover-fg: var(--ds-fg);
   --ds-focus: #f472b6;
   --ds-danger: #f87171;
 
@@ -107,6 +110,9 @@
   --ds-iris: #6d28d9;
   --ds-line: rgb(0 0 0 / 0.1);
   --ds-line-strong: rgb(0 0 0 / 0.18);
+  --ds-card-hover-bg: rgb(190 24 93 / 0.07);
+  --ds-card-hover-border: rgb(190 24 93 / 0.45);
+  --ds-card-hover-fg: var(--ds-accent);
   --ds-focus: #db2777;
   --ds-danger: #b91c1c;
 
@@ -171,6 +177,9 @@
     --ds-iris: #6d28d9;
     --ds-line: rgb(0 0 0 / 0.1);
     --ds-line-strong: rgb(0 0 0 / 0.18);
+    --ds-card-hover-bg: rgb(190 24 93 / 0.07);
+    --ds-card-hover-border: rgb(190 24 93 / 0.45);
+    --ds-card-hover-fg: var(--ds-accent);
     --ds-focus: #db2777;
     --ds-danger: #b91c1c;
 

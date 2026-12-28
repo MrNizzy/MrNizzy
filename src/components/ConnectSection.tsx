@@ -98,7 +98,7 @@ export function ConnectSection() {
                 href={channel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-control group flex h-full items-center gap-3 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-line-strong hover:bg-fg/5"
+                className="glass-control group flex h-full items-center gap-3 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-[var(--ds-card-hover-border)] hover:bg-[var(--ds-card-hover-bg)]"
               >
                 <img
                   src={channel.icon}
@@ -115,7 +115,7 @@ export function ConnectSection() {
                     {channel.purpose}
                   </span>
                 </span>
-                <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-fg" />
+                <ArrowUpRightIcon className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-[var(--ds-card-hover-fg)]" />
                 <span className="sr-only">{t(CONNECT_COPY.opensNewTab)}</span>
               </a>
             </li>

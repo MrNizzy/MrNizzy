@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -125,6 +125,7 @@ function StatusChip({ label }: { label: string }) {
 
 export function ProjectCaseStudyPage() {
   const { t } = useI18n();
+  const { search } = useLocation();
   const { slug } = useParams<{ slug: string }>();
   const project = PROJECTS.find((item) => item.slug === slug);
 
@@ -154,7 +155,7 @@ export function ProjectCaseStudyPage() {
       aria-labelledby="case-study-title"
       className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:px-8"
     >
-      <Link to="/projects" className={SECONDARY_LINK_CLASS}>
+      <Link to={`/projects${search}`} className={SECONDARY_LINK_CLASS}>
         <ArrowLeftIcon className="size-4 shrink-0" />
         {t(CASE_STUDY_COPY.back)}
       </Link>
@@ -347,7 +348,7 @@ export function ProjectCaseStudyPage() {
         >
           {previousProject ? (
             <Link
-              to={`/projects/${previousProject.slug}`}
+              to={`/projects/${previousProject.slug}${search}`}
               className={`${NAV_LINK_CLASS} sm:col-start-1`}
             >
               <ArrowLeftIcon className="size-4 shrink-0" />
@@ -364,7 +365,7 @@ export function ProjectCaseStudyPage() {
 
           {nextProject ? (
             <Link
-              to={`/projects/${nextProject.slug}`}
+              to={`/projects/${nextProject.slug}${search}`}
               className={`${NAV_LINK_CLASS} sm:col-start-2`}
             >
               <span className="grid min-w-0 gap-1">

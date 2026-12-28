@@ -192,7 +192,7 @@ describe('search index', () => {
 
     const index = buildSearchIndex('en');
     expect(index.filter((doc) => doc.group === 'pages')).toHaveLength(6);
-    expect(index.filter((doc) => doc.group === 'projects')).toHaveLength(13);
+    expect(index.filter((doc) => doc.group === 'projects')).toHaveLength(15);
   });
 
   it('returns no groups when nothing matches', () => {
@@ -259,8 +259,8 @@ describe('CommandPalette', () => {
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
     const { input } = openPalette();
 
-    fireEvent.change(input, { target: { value: 'iconify' } });
-    const option = screen.getByRole('option');
+    fireEvent.change(input, { target: { value: 'iconify icon sets' } });
+    const option = screen.getByRole('option', { name: /^Iconify/ });
     expect(option).toHaveTextContent('Iconify');
     expect(option).toHaveTextContent('(opens in a new tab)');
 

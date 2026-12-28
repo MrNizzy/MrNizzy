@@ -4,14 +4,15 @@ import { PROJECTS } from '../data/projects';
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 describe('project case study data', () => {
-  it('has 13 projects with unique stable kebab-case slugs', () => {
-    expect(PROJECTS).toHaveLength(13);
+  it('has 15 projects with unique stable kebab-case slugs', () => {
+    expect(PROJECTS).toHaveLength(15);
 
     const slugs = PROJECTS.map((project) => project.slug);
     for (const slug of slugs) {
       expect(slug).toMatch(KEBAB_CASE);
     }
     expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs).toEqual(expect.arrayContaining(['froggy-cam', 'ngx-icons-extra']));
   });
 
   it('provides required bilingual case study copy and substantial highlights', () => {

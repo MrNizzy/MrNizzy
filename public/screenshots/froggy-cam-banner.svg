@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Froggy Cam">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07130f"/>
+      <stop offset="0.55" stop-color="#0a0a0f"/>
+      <stop offset="1" stop-color="#103326"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.22" r="0.65">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <g transform="translate(96 104)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#f472b6"/>
+    <rect x="20" y="0" width="12" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="40" y="0" width="12" height="12" rx="2" fill="#34d399"/>
+    <text x="72" y="12" fill="#9ca3af" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="4">ANDROID · PRIVATE BUILD</text>
+  </g>
+  <text x="96" y="296" fill="#f4f4f5" font-family="'Segoe UI', Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Froggy Cam</text>
+  <text x="98" y="360" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="24" letter-spacing="2">KOTLIN · CAMERAX · ANDROID KEYSTORE · MAPLIBRE</text>
+  <text x="98" y="478" fill="#b4b4bb" font-family="'Segoe UI', Arial, sans-serif" font-size="30">Tamper-evident camera that seals each capture with</text>
+  <text x="98" y="522" fill="#b4b4bb" font-family="'Segoe UI', Arial, sans-serif" font-size="30">Keystore attestation into a signed evidence chain.</text>
+  <g transform="translate(900 130)">
+    <rect width="290" height="420" rx="38" fill="#0d1714" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+    <rect x="26" y="34" width="238" height="280" rx="18" fill="#123328"/>
+    <circle cx="145" cy="174" r="92" fill="#0a0a0f" stroke="#34d399" stroke-width="4"/>
+    <circle cx="145" cy="174" r="52" fill="#34d399" fill-opacity="0.22"/>
+    <circle cx="145" cy="174" r="24" fill="#34d399"/>
+    <circle cx="168" cy="154" r="9" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="70" y="348" width="58" height="12" rx="6" fill="#34d399" fill-opacity="0.8"/>
+    <rect x="142" y="348" width="86" height="12" rx="6" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="70" y="374" width="128" height="10" rx="5" fill="#ffffff" fill-opacity="0.14"/>
+  </g>
+  <rect x="0" y="704" width="1280" height="16" fill="#34d399" fill-opacity="0.5"/>
+</svg>

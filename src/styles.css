@@ -482,3 +482,66 @@
     }
   }
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  :root,
+  :root[data-theme],
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --ds-canvas: #ffffff;
+    --ds-surface: #ffffff;
+    --ds-fg: #18181b;
+    --ds-fg-muted: #3f3f46;
+    --ds-fg-subtle: #52525b;
+    --ds-accent: #be185d;
+    --ds-iris: #6d28d9;
+    --ds-line: #d4d4d8;
+    --ds-line-strong: #a1a1aa;
+    --ds-glass-panel-bg: #ffffff;
+    --ds-glass-control-bg: #ffffff;
+    --ds-glass-panel-shadow: none;
+    --ds-shadow-soft: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+
+  .sm-scope,
+  .sm-root,
+  .staggered-menu-wrapper,
+  footer,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  #main {
+    padding: 0 !important;
+  }
+
+  .cv-page {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .cv-page .glass-panel,
+  .cv-page .cv-card {
+    border-color: #d4d4d8 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .cv-page a {
+    color: #18181b !important;
+    text-decoration: underline !important;
+  }
+}

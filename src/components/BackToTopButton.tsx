@@ -42,7 +42,7 @@ export function BackToTopButton() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={[
-        'glass-control fixed right-5 bottom-5 z-30 grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full border border-line-strong text-fg shadow-[var(--ds-shadow-soft)] transition-[opacity,transform,border-color,color] duration-200 hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:right-7 sm:bottom-7',
+        'glass-control print:hidden fixed right-5 bottom-5 z-30 grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full border border-line-strong text-fg shadow-[var(--ds-shadow-soft)] transition-[opacity,transform,border-color,color] duration-200 hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent sm:right-7 sm:bottom-7',
         visible
           ? 'pointer-events-auto translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-2 opacity-0',

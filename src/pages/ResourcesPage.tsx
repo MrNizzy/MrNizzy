@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
 import {
   ArrowUpRightIcon,
@@ -23,9 +24,41 @@ import { localized, useI18n } from '../i18n';
 import { isModalLayerOpen } from '../search/modalLayer';
 
 const ALL = 'All' as const;
+const DEFAULT_SORT: SortOrder = 'A–Z';
 
 type TypeFilter = typeof ALL | ResourceType;
 type CategoryFilter = typeof ALL | ResourceCategory;
+type QueryParamKey = 'q' | 'type' | 'category' | 'sort';
+type QueryParamUpdates = Partial<Record<QueryParamKey, string | null>>;
+
+const RESOURCE_TYPE_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(RESOURCE_TYPE_LABELS),
+);
+const RESOURCE_CATEGORY_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(RESOURCE_CATEGORY_LABELS),
+);
+const SORT_ORDER_KEYS: ReadonlySet<string> = new Set(SORT_ORDERS);
+
+function parseTypeFilter(value: string | null): TypeFilter {
+  if (value && RESOURCE_TYPE_KEYS.has(value)) {
+    return value as ResourceType;
+  }
+  return ALL;
+}
+
+function parseCategoryFilter(value: string | null): CategoryFilter {
+  if (value && RESOURCE_CATEGORY_KEYS.has(value)) {
+    return value as ResourceCategory;
+  }
+  return ALL;
+}
+
+function parseSortOrder(value: string | null): SortOrder {
+  if (value && SORT_ORDER_KEYS.has(value)) {
+    return value as SortOrder;
+  }
+  return DEFAULT_SORT;
+}
 
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -209,12 +242,30 @@ function ResourceCard({
 
 export function ResourcesPage() {
   const { language, t } = useI18n();
-  const [search, setSearch] = useState('');
-  const [type, setType] = useState<TypeFilter>(ALL);
-  const [category, setCategory] = useState<CategoryFilter>(ALL);
-  const [sort, setSort] = useState<SortOrder>('A–Z');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('q') ?? '';
+  const type = parseTypeFilter(searchParams.get('type'));
+  const category = parseCategoryFilter(searchParams.get('category'));
+  const sort = parseSortOrder(searchParams.get('sort'));
   const [focusSearchRequest, setFocusSearchRequest] = useState(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const updateParams = (updates: QueryParamUpdates) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        for (const [key, value] of Object.entries(updates)) {
+          if (value) {
+            next.set(key, value);
+          } else {
+            next.delete(key);
+          }
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const types = useMemo<TypeFilter[]>(() => {
     const set = new Set<ResourceType>();
@@ -304,14 +355,12 @@ export function ResourcesPage() {
   }, []);
 
   const clearSearch = () => {
-    setSearch('');
+    updateParams({ q: null });
     searchInputRef.current?.focus();
   };
 
   const clearFilters = () => {
-    setSearch('');
-    setType(ALL);
-    setCategory(ALL);
+    updateParams({ q: null, type: null, category: null });
     setFocusSearchRequest((value) => value + 1);
   };
 
@@ -385,7 +434,10 @@ export function ResourcesPage() {
                 autoComplete="off"
                 placeholder={t(RESOURCES_COPY.searchPlaceholder)}
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  updateParams({ q: value === '' ? null : value });
+                }}
                 className={`${CONTROL_CLASS} search-input pr-11 placeholder:text-fg-subtle`}
               />
               {search ? (
@@ -410,7 +462,10 @@ export function ResourcesPage() {
                 id="resources-type"
                 name="type"
                 value={type}
-                onChange={(event) => setType(event.target.value as TypeFilter)}
+                onChange={(event) => {
+                  const value = event.target.value as TypeFilter;
+                  updateParams({ type: value === ALL ? null : value });
+                }}
                 className={`${CONTROL_CLASS} select-dark cursor-pointer appearance-none pr-10`}
               >
                 {types.map((option) => (
@@ -436,9 +491,10 @@ export function ResourcesPage() {
                 id="resources-category"
                 name="category"
                 value={category}
-                onChange={(event) =>
-                  setCategory(event.target.value as CategoryFilter)
-                }
+                onChange={(event) => {
+                  const value = event.target.value as CategoryFilter;
+                  updateParams({ category: value === ALL ? null : value });
+                }}
                 className={`${CONTROL_CLASS} select-dark cursor-pointer appearance-none pr-10`}
               >
                 {categories.map((option) => (
@@ -464,7 +520,10 @@ export function ResourcesPage() {
                 id="resources-sort"
                 name="sort"
                 value={sort}
-                onChange={(event) => setSort(event.target.value as SortOrder)}
+                onChange={(event) => {
+                  const value = event.target.value as SortOrder;
+                  updateParams({ sort: value === DEFAULT_SORT ? null : value });
+                }}
                 className={`${CONTROL_CLASS} select-dark cursor-pointer appearance-none pr-10`}
               >
                 {SORT_ORDERS.map((option) => (

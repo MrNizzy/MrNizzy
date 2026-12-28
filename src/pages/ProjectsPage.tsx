@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import GlyphLottery from '../components/GlyphLottery';
 import {
   ArrowRightIcon,
@@ -33,6 +33,17 @@ function isGithubUrl(url: string) {
 const ALL = 'All' as const;
 
 type CategoryFilter = typeof ALL | ProjectCategory;
+
+const PROJECT_CATEGORY_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(PROJECT_CATEGORY_LABELS),
+);
+
+function parseCategoryFilter(value: string | null): CategoryFilter {
+  if (value && PROJECT_CATEGORY_KEYS.has(value)) {
+    return value as ProjectCategory;
+  }
+  return ALL;
+}
 
 const PROJECTS_COPY = {
   eyebrow: localized('02 / Archive', '02 / Archivo'),
@@ -73,9 +84,11 @@ const PROJECTS_COPY = {
 function ProjectScreenshot({
   project,
   eager,
+  search,
 }: {
   project: Project;
   eager: boolean;
+  search: string;
 }) {
   const { t } = useI18n();
   const [failed, setFailed] = useState(false);
@@ -87,7 +100,7 @@ function ProjectScreenshot({
 
   return (
     <Link
-      to={`/projects/${project.slug}`}
+      to={`/projects/${project.slug}${search}`}
       aria-label={`${t(PROJECTS_COPY.viewCaseStudy)}: ${project.title}`}
       className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
     >
@@ -146,10 +159,12 @@ function ProjectCard({
   project,
   eager,
   index,
+  search,
 }: {
   project: Project;
   eager: boolean;
   index: number;
+  search: string;
 }) {
   const { t } = useI18n();
   const tags = (project.tags ?? []).map((tag) => t(tag));
@@ -178,7 +193,7 @@ function ProjectCard({
           className="line-clamp-2 min-h-[3.4rem] font-display text-xl font-bold leading-[1.2] tracking-[-0.02em] break-words text-fg sm:min-h-[3.5rem] sm:text-[1.35rem]"
         >
           <Link
-            to={`/projects/${project.slug}`}
+            to={`/projects/${project.slug}${search}`}
             className="rounded-sm transition-colors hover:text-accent"
           >
             {project.title}
@@ -192,7 +207,7 @@ function ProjectCard({
           {description}
         </p>
 
-        <ProjectScreenshot project={project} eager={eager} />
+        <ProjectScreenshot project={project} eager={eager} search={search} />
 
         <ul
           role="list"
@@ -249,7 +264,7 @@ function ProjectCard({
           })}
 
           <Link
-            to={`/projects/${project.slug}`}
+            to={`/projects/${project.slug}${search}`}
             className={
               hasLinks
                 ? 'glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-fg-subtle hover:bg-fg/10'
@@ -281,8 +296,24 @@ function ProjectCard({
 
 export function ProjectsPage() {
   const { language, t } = useI18n();
-  const [selectedCategory, setSelectedCategory] =
-    useState<CategoryFilter>(ALL);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
+  const selectedCategory = parseCategoryFilter(searchParams.get('category'));
+
+  const setSelectedCategory = (category: CategoryFilter) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        if (category === ALL) {
+          next.delete('category');
+        } else {
+          next.set('category', category);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const categoryKeys = useMemo(() => {
     const set = new Set<ProjectCategory>();
@@ -464,6 +495,7 @@ export function ProjectsPage() {
                 project={project}
                 eager={index < 3}
                 index={index}
+                search={search}
               />
             ))}
           </ul>

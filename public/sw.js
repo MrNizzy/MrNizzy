@@ -64,6 +64,10 @@ async function handleNavigationRequest(request) {
     return response;
   } catch (error) {
     console.warn('[sw] Navigation request failed, using offline fallback', error);
+    const exact = await matchCached(request);
+    if (exact) {
+      return exact;
+    }
     const shell = await matchCached(SPA_SHELL_URL);
     if (shell) {
       return shell;
@@ -105,6 +109,34 @@ async function handleAssetRequest(request) {
   }
 }
 
+async function cacheShellAssets(cache) {
+  try {
+    const shell = await cache.match(SPA_SHELL_URL);
+    if (!shell) return;
+    const html = await shell.clone().text();
+    const assetPaths = new Set();
+    const pattern = /(?:src|href)="(\/assets\/[^"]+)"/g;
+    let match;
+    while ((match = pattern.exec(html)) !== null) {
+      assetPaths.add(match[1]);
+    }
+    await Promise.all(
+      [...assetPaths].map(async (path) => {
+        try {
+          const response = await fetch(path);
+          if (isCacheableResponse(response)) {
+            await cache.put(path, response);
+          }
+        } catch (error) {
+          console.warn('[sw] Failed to precache shell asset', path, error);
+        }
+      }),
+    );
+  } catch (error) {
+    console.warn('[sw] Failed to precache shell assets', error);
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -119,6 +151,7 @@ self.addEventListener('install', (event) => {
             }
           }),
         );
+        await cacheShellAssets(cache);
       } catch (error) {
         console.warn('[sw] Unable to open cache for precaching', error);
       } finally {
@@ -166,12 +199,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.mode === 'navigate') {
-    event.respondWith(handleNavigationRequest(request));
+  if (isStaticAsset(url.pathname)) {
+    event.respondWith(handleAssetRequest(request));
     return;
   }
 
-  if (isStaticAsset(url.pathname)) {
-    event.respondWith(handleAssetRequest(request));
+  if (request.mode === 'navigate') {
+    event.respondWith(handleNavigationRequest(request));
   }
 });
